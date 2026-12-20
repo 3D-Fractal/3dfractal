@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-301 -336 602 672" fill="none" stroke="#8ac1ff" stroke-opacity=".48">
+  <defs>
+    <path id="cube" d="m0-320 277 160v320L0 320l-277-160v-320zm0 640V0l277-160M0 0l-277-160"/>
+  </defs>
+  <g transform="rotate(16)">
+    <use href="#cube" transform="scale(1.000) rotate(0)"/>
+    <use href="#cube" transform="scale(0.967) rotate(-2)"/>
+    <use href="#cube" transform="scale(0.934) rotate(-4)"/>
+    <use href="#cube" transform="scale(0.901) rotate(-6)"/>
+    <use href="#cube" transform="scale(0.868) rotate(-8)"/>
+    <use href="#cube" transform="scale(0.835) rotate(-10)"/>
+    <use href="#cube" transform="scale(0.802) rotate(-12)"/>
+    <use href="#cube" transform="scale(0.769) rotate(-14)"/>
+    <use href="#cube" transform="scale(0.736) rotate(-16)"/>
+    <use href="#cube" transform="scale(0.703) rotate(-18)"/>
+    <use href="#cube" transform="scale(0.670) rotate(-20)"/>
+    <use href="#cube" transform="scale(0.637) rotate(-22)"/>
+    <use href="#cube" transform="scale(0.604) rotate(-24)"/>
+    <use href="#cube" transform="scale(0.571) rotate(-26)"/>
+    <use href="#cube" transform="scale(0.538) rotate(-28)"/>
+    <use href="#cube" transform="scale(0.505) rotate(-30)"/>
+    <use href="#cube" transform="scale(0.472) rotate(-32)"/>
+    <use href="#cube" transform="scale(0.439) rotate(-34)"/>
+    <use href="#cube" transform="scale(0.406) rotate(-36)"/>
+    <use href="#cube" transform="scale(0.373) rotate(-38)"/>
+    <use href="#cube" transform="scale(0.340) rotate(-40)"/>
+    <use href="#cube" transform="scale(0.307) rotate(-42)"/>
+    <use href="#cube" transform="scale(0.274) rotate(-44)"/>
+    <use href="#cube" transform="scale(0.241) rotate(-46)"/>
+    <use href="#cube" transform="scale(0.208) rotate(-48)"/>
+    <use href="#cube" transform="scale(0.175) rotate(-50)"/>
+    <use href="#cube" transform="scale(0.142) rotate(-52)"/>
+    <use href="#cube" transform="scale(0.109) rotate(-54)"/>
+    <use href="#cube" transform="scale(0.076) rotate(-56)"/>
+  </g>
+</svg>

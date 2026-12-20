@@ -3,6 +3,12 @@
    ============================================================ */
 (function () {
   var STORAGE_KEY = '3df-consent';
+  var banner = document.getElementById('cookieBanner');
+  var panel = document.getElementById('cookieCustomizePanel');
+  var analytics = document.getElementById('consentAnalytics');
+  var customize = banner.querySelector('.cookie-btn--custom');
+  var saved = null;
+  var opener = null;
 
   /* ── Storage helpers — try localStorage, sessionStorage, cookie ── */
   function getConsent() {
@@ -32,7 +38,6 @@
       document.cookie = STORAGE_KEY + '=' + encodeURIComponent(val) +
         '; expires=' + exp.toUTCString() + '; path=/; SameSite=Lax; Secure';
     } catch (e) {}
-    document.documentElement.setAttribute('data-consent', 'given');
   }
 
   function applyConsent(obj) {
@@ -46,69 +51,65 @@
     }
   }
 
-  function hideBanner() {
-    var b = document.getElementById('cookieBanner');
-    if (!b) return;
-    b.style.opacity = '0';
-    setTimeout(function () { b.style.display = 'none'; }, 300);
+  function setExpanded(open) {
+    panel.style.display = open ? 'block' : 'none';
+    customize.setAttribute('aria-expanded', String(open));
   }
 
-  function showBanner() {
-    var b = document.getElementById('cookieBanner');
-    if (!b) return;
-    b.style.display = 'flex';
-    setTimeout(function () { b.style.opacity = '1'; }, 10);
+  // A saved choice hides the first-visit prompt, but never blocks reopening preferences.
+  function resetBanner() {
+    analytics.checked = !!(saved && saved.analytics);
+    setExpanded(false);
+    banner.classList.toggle('is-open', !saved);
+    if (saved) document.documentElement.setAttribute('data-consent', 'given');
+    else document.documentElement.removeAttribute('data-consent');
+  }
+
+  function closePreferences() {
+    resetBanner();
+    if (opener) opener.focus();
+    opener = null;
+  }
+
+  function choose(approved) {
+    saved = { analytics: approved };
+    saveConsent(saved);
+    applyConsent(saved);
+    closePreferences();
   }
 
   window.dfConsent = {
-    acceptAll: function () {
-      var obj = { analytics: true };
-      saveConsent(obj);
-      applyConsent(obj);
-      hideBanner();
-    },
-
-    rejectAll: function () {
-      var obj = { analytics: false };
-      saveConsent(obj);
-      applyConsent(obj);
-      hideBanner();
-    },
+    acceptAll: function () { choose(true); },
+    rejectAll: function () { choose(false); },
+    saveCustom: function () { choose(analytics.checked); },
 
     customize: function () {
-      var panel = document.getElementById('cookieCustomizePanel');
-      if (!panel) return;
-      var isOpen = panel.style.display === 'block';
-      panel.style.display = isOpen ? 'none' : 'block';
+      setExpanded(panel.style.display !== 'block');
     },
 
-    saveCustom: function () {
-      var el = document.getElementById('consentAnalytics');
-      var obj = { analytics: el ? el.checked : false };
-      saveConsent(obj);
-      applyConsent(obj);
-      hideBanner();
-    },
+    closePreferences: closePreferences,
 
     openPreferences: function () {
-      showBanner();
-      var panel = document.getElementById('cookieCustomizePanel');
-      if (panel) panel.style.display = 'block';
+      opener = document.activeElement;
+      analytics.checked = !!(saved && saved.analytics);
+      banner.classList.add('is-open');
+      setExpanded(true);
+      analytics.focus();
     }
   };
 
-  function checkConsent() {
-    var saved = getConsent();
-    var banner = document.getElementById('cookieBanner');
-    if (saved === null) {
-      showBanner();
-    } else {
-      applyConsent(saved);
-      // Force banner hidden — handles bfcache restore on iOS Safari
-      if (banner) { banner.style.display = 'none'; banner.style.opacity = '0'; }
-      var el = document.getElementById('consentAnalytics');
-      if (el && saved.analytics) el.checked = true;
+  banner.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && panel.style.display === 'block') {
+      if (!saved && !opener) customize.focus();
+      closePreferences();
     }
+  });
+
+  function checkConsent() {
+    opener = null;
+    saved = getConsent();
+    if (saved) applyConsent(saved);
+    resetBanner();
   }
 
   // Run immediately (fresh load — banner element already exists in DOM above this script)

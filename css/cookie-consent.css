@@ -1,218 +1,178 @@
-/* ============================================================
-   3D Fractal — Cookie Consent Banner
-   ============================================================ */
-
-/* Consent already given — hide banner immediately via CSS, before any JS runs */
-html[data-consent="given"] #cookieBanner { display: none !important; }
-
+/* The consent script shows the prompt only after checking all three storage layers. */
 .cookie-banner {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 9999;
-  background: #0f172a;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  padding: 20px 32px;
   display: none;
-  flex-direction: column;
-  gap: 16px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1000;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 13px 0 max(13px, env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -5px 24px rgb(12 25 50 / 4%);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.cookie-banner.is-open { display: block; }
+.cookie-banner-main, .cookie-customize-panel {
+  width: var(--wrap);
+  margin-inline: auto;
 }
 
 .cookie-banner-main {
   display: flex;
+  gap: 24px;
   align-items: center;
-  gap: 32px;
-  flex-wrap: wrap;
+  justify-content: space-between;
 }
 
 .cookie-text {
-  flex: 1;
-  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cookie-text::before {
+  content: "";
+  flex: 0 0 21px;
+  height: 21px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231658e9' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M21.6 11.6A9.6 9.6 0 1 1 12.4 2.4a4.5 4.5 0 0 0 4.4 4.8 4.5 4.5 0 0 0 4.8 4.4Z'/%3E%3Cpath d='M8 10h.1m5 3h.1m-4 3h.1' stroke-width='2.7'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .cookie-text p {
-  font-size: 0.88rem !important;
-  color: rgba(255,255,255,0.75) !important;
-  line-height: 1.6 !important;
-  margin: 0 !important;
+  margin: 0;
+  font: inherit;
+  color: var(--muted);
 }
 
 .cookie-text a {
-  color: rgba(255,255,255,0.55);
+  color: var(--blue);
+  font-weight: 650;
   text-decoration: underline;
-  transition: color 0.2s;
+  text-underline-offset: 3px;
 }
-.cookie-text a:hover { color: #fff; }
 
-.cookie-actions {
+.cookie-text a:hover { color: var(--ink); }
+.cookie-actions, .cookie-customize-save {
   display: flex;
-  gap: 10px;
-  flex-shrink: 0;
+  gap: 9px;
+  align-items: center;
   flex-wrap: wrap;
 }
+.cookie-actions { flex-shrink: 0; }
 
 .cookie-btn {
-  padding: 9px 20px;
-  border-radius: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
   cursor: pointer;
-  border: none;
-  transition: opacity 0.2s, background 0.2s;
-  white-space: nowrap;
-  font-family: inherit;
+  min-height: 38px;
+  padding: 6px 17px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
 }
-.cookie-btn:hover { opacity: 0.85; }
 
-.cookie-btn--accept {
-  background: #005BFF;
-  color: #fff;
-}
-.cookie-btn--reject {
-  background: rgba(255,255,255,0.08);
-  color: rgba(255,255,255,0.8);
-  border: 1px solid rgba(255,255,255,0.15);
-}
 .cookie-btn--custom {
-  background: transparent;
-  color: rgba(255,255,255,0.55);
-  border: 1px solid rgba(255,255,255,0.12);
-  text-decoration: underline;
+  color: var(--muted);
+  border-color: transparent;
+  padding-inline: 9px;
 }
 
-/* ── Customize panel ─────────────────────────────────────────── */
-.cookie-customize-panel {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 10px;
-  padding: 20px 24px;
+.cookie-btn:hover, .cookie-btn--custom[aria-expanded="true"] {
+  color: var(--blue);
+  background: #f0f6ff;
+  border-color: #c1d6ff;
 }
 
+/* When revisiting a saved choice, only show the settings and save/cancel controls. */
+[data-consent="given"] .cookie-banner-main,
+html:not([data-consent="given"]) .cookie-btn--cancel { display: none; }
+
+.cookie-customize-panel { max-width: 720px; }
+html:not([data-consent="given"]) .cookie-customize-panel {
+  border-top: 1px solid var(--line);
+  margin-top: 13px;
+}
 .cookie-toggle-row {
   display: flex;
-  align-items: flex-start;
-  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
   padding: 12px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-.cookie-toggle-row:last-of-type { border-bottom: none; }
-
-.cookie-toggle-info { flex: 1; }
-
-.cookie-toggle-info strong {
-  display: block;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: rgba(255,255,255,0.9);
-  margin-bottom: 3px;
-  font-family: inherit;
-}
-.cookie-toggle-info span {
-  font-size: 0.78rem;
-  color: rgba(255,255,255,0.45);
-  line-height: 1.5;
+  border-bottom: 1px solid var(--line);
 }
 
-/* Toggle switch */
+.cookie-toggle-info strong { display: block; color: var(--ink); }
+.cookie-toggle-info span { color: var(--muted); }
 .cookie-toggle {
   position: relative;
-  width: 40px;
-  height: 22px;
-  flex-shrink: 0;
-  margin-top: 2px;
-  cursor: pointer;
+  flex: 0 0 42px;
+  height: 40px;
 }
-.cookie-toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
 
-.cookie-toggle-slider {
+.cookie-toggle input {
   position: absolute;
   inset: 0;
-  background: rgba(255,255,255,0.18);
-  border-radius: 22px;
-  transition: background 0.25s;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
-.cookie-toggle input:checked + .cookie-toggle-slider { background: #005BFF; }
-.cookie-toggle input:disabled + .cookie-toggle-slider { background: rgba(0,91,255,0.4); cursor: not-allowed; }
+
+.cookie-toggle-slider {
+  pointer-events: none;
+  position: absolute;
+  inset: 8px 0;
+  background: #74839b;
+  border-radius: 24px;
+}
+
+.cookie-toggle input:checked + .cookie-toggle-slider { background: var(--blue); }
+.cookie-toggle input:disabled { cursor: not-allowed; }
+.cookie-toggle input:disabled + .cookie-toggle-slider { background: #a0b6e6; }
+.cookie-toggle input:focus-visible + .cookie-toggle-slider {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
 
 .cookie-toggle-slider::before {
-  content: '';
+  content: "";
   position: absolute;
-  width: 16px;
-  height: 16px;
-  left: 3px;
-  top: 3px;
+  width: 18px;
+  height: 18px;
+  inset: 3px auto auto 3px;
   background: #fff;
   border-radius: 50%;
-  transition: transform 0.25s;
 }
 .cookie-toggle input:checked + .cookie-toggle-slider::before { transform: translateX(18px); }
+.cookie-customize-save { margin-top: 14px; justify-content: flex-end; }
+.cookie-customize-save .cookie-btn--accept {
+  background: var(--blue);
+  border-color: transparent;
+  color: #fff;
+}
+.cookie-customize-save .cookie-btn--accept:hover { background: #1047be; }
 
-.cookie-customize-save {
-  margin-top: 16px;
-  display: flex;
-  justify-content: flex-end;
-}
-
-/* ── Floating preferences button ────────────────────────────── */
-.cookie-pref-btn {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 9998;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #0f172a;
-  border: 1px solid rgba(255,255,255,0.15);
-  color: rgba(255,255,255,0.7);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
-  transition: opacity 0.2s, transform 0.2s;
-  font-family: inherit;
-}
-.cookie-pref-btn:hover {
-  opacity: 0.85;
-  transform: scale(1.08);
-}
-.cookie-pref-btn[aria-label] {
-  position: relative;
-}
-.cookie-pref-btn::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  right: 52px;
-  bottom: 50%;
-  transform: translateY(50%);
-  background: #0f172a;
-  color: rgba(255,255,255,0.85);
-  font-size: 0.78rem;
-  font-weight: 500;
-  white-space: nowrap;
-  padding: 5px 10px;
-  border-radius: 5px;
-  border: 1px solid rgba(255,255,255,0.12);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s;
-}
-.cookie-pref-btn:hover::after { opacity: 1; }
-
-/* ── Responsive ──────────────────────────────────────────────── */
-@media (max-width: 768px) {
+@media (max-width: 760px) {
   .cookie-banner {
-    padding: 16px;
-    padding-bottom: max(16px, env(safe-area-inset-bottom, 16px));
+    padding: 11px 0 max(11px, env(safe-area-inset-bottom));
   }
-  .cookie-banner-main { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .cookie-actions { width: 100%; flex-direction: column; }
-  .cookie-btn { width: 100%; text-align: center; padding: 11px; }
-  /* Hide gear button on mobile — use footer "Endre samtykke" link instead.
-     The button overlaps Safari's toolbar and causes accidental taps. */
-  .cookie-pref-btn { display: none !important; }
+  .cookie-banner-main {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cookie-actions { gap: 6px; }
+  .cookie-actions .cookie-btn { flex: auto; padding-inline: 10px; }
+}
+
+@media (max-width: 480px) {
+  .cookie-banner-main, .cookie-customize-panel { width: calc(100% - 32px); }
+  .cookie-actions { width: 100%; }
+  .cookie-actions .cookie-btn { padding-inline: 5px; font-size: 0.78rem; }
+  .cookie-text { gap: 10px; }
 }

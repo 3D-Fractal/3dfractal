@@ -1,35 +1,110 @@
-// Mobile nav toggle
-const toggle = document.getElementById('navToggle');
-const navLinks = document.querySelector('.nav-links');
+(() => {
+  const root = document.documentElement;
+  const languages = ['no', 'sv', 'en'];
+  const requested = new URLSearchParams(location.search).get('lang');
+  const browser = navigator.language.split('-')[0].toLowerCase();
+  const fallback = ['nb', 'nn', 'no'].includes(browser) ? 'no' : browser === 'sv' ? 'sv' : 'en';
+  let saved;
+  try { saved = localStorage.getItem('3df-lang'); } catch {}
 
-if (toggle && navLinks) {
-  toggle.addEventListener('click', () => {
-    const open = navLinks.style.display === 'flex';
-    navLinks.style.display = open ? 'none' : 'flex';
-    navLinks.style.flexDirection = 'column';
-    navLinks.style.position = 'absolute';
-    navLinks.style.top = '75px';
-    navLinks.style.left = '0';
-    navLinks.style.right = '0';
-    navLinks.style.background = 'rgba(255,255,255,0.97)';
-    navLinks.style.padding = '20px 48px';
-    navLinks.style.borderBottom = '1px solid #DDE5F0';
-    navLinks.style.zIndex = '100';
-  });
-}
+  // Run before the first paint so only the requested language is visible.
+  function setLanguage(lang) {
+    root.dataset.lang = root.lang = lang;
+    const title = document.querySelector('title').dataset[lang];
+    const description = document.querySelector('meta[name="description"]').dataset[lang];
+    const canonical = document.querySelector('link[hreflang="' + lang + '"]').href;
+    document.title = title;
+    document.querySelector('link[rel="canonical"]').href = canonical;
+    document.querySelector('meta[property="og:url"]').content = canonical;
+    document.querySelector('meta[property="og:locale"]').content = {no: 'nb_NO', sv: 'sv_SE', en: 'en_GB'}[lang];
+    document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(el => el.content = title);
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')
+      .forEach(el => el.content = description);
+  }
 
-// Smooth active nav highlight on scroll
-const sections = document.querySelectorAll('section[id]');
-const links = document.querySelectorAll('.nav-links a');
+  setLanguage([requested, saved, fallback].find(value => languages.includes(value)));
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      links.forEach(l => l.style.opacity = '0.72');
-      const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-      if (active) active.style.opacity = '1';
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.nav');
+    const toggle = nav.querySelector('.nav-toggle');
+    const language = nav.querySelector('.language');
+
+    function syncLinks() {
+      const lang = root.lang;
+      language.querySelectorAll('button').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+      });
+      // Keep an explicit language when following internal links, even without storage.
+      document.querySelectorAll('a[href*=".html"]').forEach(link => {
+        const url = new URL(link.href);
+        if (url.origin !== location.origin) return;
+        url.searchParams.set('lang', lang);
+        link.href = url;
+      });
     }
-  });
-}, { threshold: 0.3 });
+    syncLinks();
+    language.querySelectorAll('button').forEach(button => {
+      button.addEventListener('click', () => {
+        const lang = button.dataset.lang;
+        setLanguage(lang);
+        syncLinks();
+        language.open = false;
+        language.querySelector('summary').focus({ preventScroll: true });
+        try { localStorage.setItem('3df-lang', lang); } catch {}
+        const url = new URL(location.href);
+        url.searchParams.set('lang', lang);
+        history.replaceState(null, '', url);
+      });
+    });
 
-sections.forEach(s => observer.observe(s));
+    const closeMenu = () => toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    });
+    matchMedia('(max-width: 960px)').addEventListener('change', closeMenu);
+    document.addEventListener('click', event => {
+      if (!language.contains(event.target)) language.open = false;
+      if (!toggle.contains(event.target)) closeMenu();
+    });
+    document.addEventListener('focusin', event => {
+      if (!nav.contains(event.target)) closeMenu();
+      if (!language.contains(event.target)) language.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (language.open) {
+        language.open = false;
+        language.querySelector('summary').focus();
+      } else if (toggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+
+    const sections = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    let current;
+    function markSection() {
+      const active = sections.find(link => {
+        const { top, bottom } = document.querySelector(link.hash).getBoundingClientRect();
+        return top <= 130 && bottom > 130;
+      });
+      if (active === current) return;
+      current?.removeAttribute('aria-current');
+      active?.setAttribute('aria-current', 'location');
+      current = active;
+    }
+    if (sections.length) {
+      markSection();
+      addEventListener('scroll', markSection, { passive: true });
+    }
+
+    document.querySelectorAll('[data-project]').forEach(button => {
+      const dialog = document.getElementById(button.dataset.project);
+      button.addEventListener('click', () => dialog.showModal());
+      dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+  });
+})();
