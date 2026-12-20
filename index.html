@@ -42,11 +42,11 @@
   <meta property="og:url" content="https://3dfractal.no/">
   <meta property="og:title" content="3D Fractal – Digitale produkter og investeringer">
   <meta property="og:description" content="3D Fractal er et norsk selskap som utvikler egne digitale produkter og investerer i utvalgte selskaper. Se One-sliders og de andre prosjektene våre.">
-  <meta property="og:image" content="https://3dfractal.no/images/fractal.webp">
+  <meta property="og:image" content="https://3dfractal.no/images/fractal-fjord.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="3D Fractal – Digitale produkter og investeringer">
   <meta name="twitter:description" content="3D Fractal er et norsk selskap som utvikler egne digitale produkter og investerer i utvalgte selskaper. Se One-sliders og de andre prosjektene våre.">
-  <meta name="twitter:image" content="https://3dfractal.no/images/fractal.webp">
+  <meta name="twitter:image" content="https://3dfractal.no/images/fractal-fjord.webp">
   <link rel="icon" href="icons/favicon.ico" sizes="any">
   <link rel="icon" href="icons/brand.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -60,7 +60,7 @@
     "alternateName": "3dfractal",
     "url": "https://3dfractal.no",
     "logo": "https://3dfractal.no/icons/brand.svg",
-    "image": "https://3dfractal.no/images/fractal.webp",
+    "image": "https://3dfractal.no/images/fractal-fjord.webp",
     "description": "3D Fractal er et norsk selskap som utvikler egne digitale produkter og investerer i utvalgte selskaper.",
     "email": "info@3dfractal.no",
     "address": {
@@ -71,7 +71,7 @@
   </script>
   <link rel="preload" as="font" type="font/woff2" href="fonts/manrope-latin-wght-normal.woff2" crossorigin>
   <script src="js/main.js?v=3"></script>
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
   <link rel="stylesheet" href="css/cookie-consent.css?v=4">
 </head>
 <body id="home">
@@ -108,7 +108,11 @@
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero home-hero">
+      <img class="hero-art" src="images/fractal-fjord.webp"
+           srcset="images/fractal-fjord-960.webp 960w, images/fractal-fjord-1280.webp 1280w, images/fractal-fjord.webp 1774w"
+           sizes="(max-width: 760px) min(176vw, 840px), max(100vw, 960px)"
+           width="1774" height="887" alt="" fetchpriority="high">
       <div class="wrap hero-inner">
         <div class="hero-content">
           <p class="eyebrow"><span class="lang-no">Norsk produkt- og investeringsselskap</span><span class="lang-sv">Norskt produkt- och investeringsbolag</span><span class="lang-en">Norwegian product &amp; investment company</span></p>
@@ -127,12 +131,6 @@
             <a class="btn btn-light" href="#about"><span class="lang-no">Mer om oss</span><span class="lang-sv">Mer om oss</span><span class="lang-en">About us</span> <svg class="icon icon-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <img src="images/fractal.webp"
-               srcset="images/fractal-400.webp 400w, images/fractal-704.webp 704w, images/fractal-1024.webp 1024w, images/fractal.webp 1254w"
-               sizes="(max-width: 760px) min(80vw, 385px), min(42vw, 600px)"
-               width="1254" height="1254" alt="" fetchpriority="high">
-        </div>
       </div>
     </section>
 
@@ -143,10 +141,16 @@
         <div class="projects">
           <article class="project" id="guides">
             <div class="preview one-sliders">
-              <img src="images/one-sliders.webp"
-                   srcset="images/one-sliders-640.webp 640w, images/one-sliders-800.webp 800w, images/one-sliders-1200.webp 1200w, images/one-sliders.webp 1672w"
-                   sizes="auto, (max-width: 760px) min(calc(148vw - 53px), 844px), min(42vw, 601px)"
-                   alt="" width="1672" height="941" loading="lazy">
+              <div class="laptop">
+                <img src="images/laptop.webp"
+                     srcset="images/laptop-480.webp 480w, images/laptop-800.webp 800w, images/laptop.webp 1200w"
+                     sizes="auto, (max-width: 760px) min(calc(100vw - 36px), 570px), min(28.5vw, 406px)"
+                     width="1200" height="800" alt="" loading="lazy">
+                <img class="screen" src="images/one-sliders.webp"
+                     srcset="images/one-sliders-640.webp 640w, images/one-sliders-800.webp 800w, images/one-sliders-1200.webp 1200w, images/one-sliders.webp 1672w"
+                     sizes="auto, (max-width: 760px) min(70vw, 423px), min(22vw, 301px)"
+                     alt="" width="1672" height="941" loading="lazy">
+              </div>
             </div>
             <p class="status"><span class="lang-no">Hovedsatsing</span><span class="lang-sv">Huvudprojekt</span><span class="lang-en">Flagship product</span></p>
             <h3>
@@ -158,10 +162,10 @@
           </article>
           <article class="project" id="audio">
             <div class="preview hifi">
-              <img src="images/hifi.webp"
-                   srcset="images/hifi-480.webp 480w, images/hifi-800.webp 800w, images/hifi.webp 1080w"
+              <img src="images/listening-room.webp"
+                   srcset="images/listening-room-480.webp 480w, images/listening-room-800.webp 800w, images/listening-room.webp 1200w"
                    sizes="auto, (max-width: 760px) min(calc(100vw - 36px), 570px), min(28.5vw, 406px)"
-                   alt="" width="1080" height="720" loading="lazy">
+                   alt="" width="1200" height="800" loading="lazy">
             </div>
             <p class="status"><span class="lang-no">Konsept</span><span class="lang-sv">Koncept</span><span class="lang-en">Concept</span></p>
             <h3>
@@ -173,10 +177,10 @@
           </article>
           <article class="project" id="family">
             <div class="preview planner">
-              <img src="images/planner.webp"
-                   srcset="images/planner-480.webp 480w, images/planner-800.webp 800w, images/planner.webp 1080w"
+              <img src="images/family-week.webp"
+                   srcset="images/family-week-480.webp 480w, images/family-week-800.webp 800w, images/family-week.webp 1200w"
                    sizes="auto, (max-width: 760px) min(calc(100vw - 36px), 570px), min(28.5vw, 406px)"
-                   alt="" width="1080" height="720" loading="lazy">
+                   alt="" width="1200" height="800" loading="lazy">
             </div>
             <p class="status"><span class="lang-no">Idéfase</span><span class="lang-sv">Idéstadium</span><span class="lang-en">Early idea</span></p>
             <h3>
@@ -209,10 +213,10 @@
             <button class="close" autofocus>
               <span class="sr-only"><span class="lang-no">Lukk</span><span class="lang-sv">Stäng</span><span class="lang-en">Close</span></span><svg class="icon icon-x" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
             </button>
-            <img src="images/hifi.webp"
-                 srcset="images/hifi-480.webp 480w, images/hifi-800.webp 800w, images/hifi.webp 1080w"
+            <img src="images/listening-room.webp"
+                 srcset="images/listening-room-480.webp 480w, images/listening-room-800.webp 800w, images/listening-room.webp 1200w"
                  sizes="min(91vw, 590px)"
-                 alt="" width="1080" height="720" loading="lazy">
+                 alt="" width="1200" height="800" loading="lazy">
             <div class="detail-copy">
               <p class="status"><span class="lang-no">Konsept</span><span class="lang-sv">Koncept</span><span class="lang-en">Concept</span></p>
               <h3 id="audio-title">Custom HiFi</h3>
@@ -226,10 +230,10 @@
             <button class="close" autofocus>
               <span class="sr-only"><span class="lang-no">Lukk</span><span class="lang-sv">Stäng</span><span class="lang-en">Close</span></span><svg class="icon icon-x" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
             </button>
-            <img src="images/planner.webp"
-                 srcset="images/planner-480.webp 480w, images/planner-800.webp 800w, images/planner.webp 1080w"
+            <img src="images/family-week.webp"
+                 srcset="images/family-week-480.webp 480w, images/family-week-800.webp 800w, images/family-week.webp 1200w"
                  sizes="min(91vw, 590px)"
-                 alt="" width="1080" height="720" loading="lazy">
+                 alt="" width="1200" height="800" loading="lazy">
             <div class="detail-copy">
               <p class="status"><span class="lang-no">Idéfase</span><span class="lang-sv">Idéstadium</span><span class="lang-en">Early idea</span></p>
               <h3 id="family-title"><span class="lang-no">Familiens hverdag</span><span class="lang-sv">Familjens vardag</span><span class="lang-en">Family Resource Planning</span></h3>
@@ -265,6 +269,10 @@
           <p><span class="lang-no">3D Fractal eies og drives fra Norge. Bak selskapet ligger over 20 års erfaring med å utvikle digitale produkter og få komplekse systemer til å fungere sammen.</span><span class="lang-sv">3D Fractal ägs och drivs från Norge. Bakom bolaget finns över 20 års erfarenhet av att utveckla digitala produkter och få komplexa system att fungera tillsammans.</span><span class="lang-en">We own and run 3D Fractal from Norway. We bring more than 20 years of experience in developing digital products and making complex systems work together.</span></p>
           <p><span class="lang-no">I tillegg til å utvikle egne produkter samarbeider vi med utvalgte partnere om nettsider og prototyper.</span><span class="lang-sv">Utöver våra egna produkter utvecklar vi webbplatser och prototyper tillsammans med utvalda företag.</span><span class="lang-en">We focus on our own products and also work with selected partners on websites and prototypes.</span></p>
           <a href="digital-web.html" class="inline-link"><span class="lang-no">Slik samarbeider vi</span><span class="lang-sv">Så samarbetar vi</span><span class="lang-en">How we work with partners</span> <svg class="icon icon-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <img class="studio-photo" src="images/prototype-session.webp"
+               srcset="images/prototype-session-480.webp 480w, images/prototype-session-800.webp 800w, images/prototype-session.webp 1200w"
+               sizes="auto, (max-width: 760px) min(92vw, 570px), min(41vw, 560px)"
+               width="1200" height="800" alt="" loading="lazy">
         </div>
         <ul id="services" class="expertise">
           <li>
