@@ -177,7 +177,7 @@ a:hover .icon-external { transform: translate(2px, -2px); }
   margin-bottom: 16px;
 }
 .eyebrow::before { content: ""; height: 2px; width: 30px; flex: none; background: currentColor; }
-.hero .eyebrow { margin-bottom: 24px; }
+.hero .eyebrow { margin-bottom: 24px; text-wrap: balance; }
 .lead {
   margin-top: 25px;
   max-width: 28em;
@@ -418,7 +418,7 @@ dialog::backdrop { background: rgb(5 17 42 / 53%); backdrop-filter: blur(5px); }
 .footer-base { padding-block: 24px; border-top: 1px solid var(--line); gap: 26px; font-size: .84rem; color: var(--muted); }
 .footer-base > span { margin-right: auto; }
 .footer-links a:hover, .footer-base a:hover, .footer-base button:hover { color: var(--blue); }
-body:has(.cookie-banner.is-open) .site-footer { padding-bottom: 80px; }
+.site-footer { padding-bottom: var(--cookie-banner-height, 0px); }
 
 
 @media (max-width: 1120px) {
@@ -427,7 +427,6 @@ body:has(.cookie-banner.is-open) .site-footer { padding-bottom: 80px; }
   .nav-links a { font-size: .88rem; }
   .brand { font-size: 1.4rem; gap: 8px; }
   .brand img { width: 35px; }
-  .hero .eyebrow { font-size: .71rem; }
   .hero .lead { max-width: 93%; }
   .split { gap: 6%; }
 }
@@ -438,18 +437,21 @@ body:has(.cookie-banner.is-open) .site-footer { padding-bottom: 80px; }
   .nav-toggle { display: grid; place-items: center; order: 1; width: 42px; height: 44px; margin-right: -8px; }
   .nav-toggle .icon { width: 25px; height: 25px; }
   .nav-toggle[aria-expanded="false"] .icon-x, .nav-toggle[aria-expanded="true"] .icon-menu { display: none; }
+  .nav-links, .language-options {
+    max-height: calc(100dvh - var(--header) - var(--cookie-banner-height, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
   .nav-links {
     display: none;
     position: absolute;
     background: white;
     inset: 100% 0 auto;
-    max-height: calc(100dvh - var(--header));
-    overflow-y: auto;
     box-shadow: 0 14px 20px #0c193210;
     border-top: 1px solid var(--line);
     padding: 10px 5% 18px;
   }
-  .nav-toggle[aria-expanded="true"] + .nav-links { display: grid; gap: 0; }
+  .nav-toggle[aria-expanded="true"] + .nav-links { display: grid; row-gap: 0; }
   .nav-links a { font-size: 1.05rem; }
   .nav-links a + a { border-top: 1px solid var(--line); }
   .hero-content { padding-block: 56px; }
@@ -476,7 +478,6 @@ body:has(.cookie-banner.is-open) .site-footer { padding-bottom: 80px; }
   .hero { background: linear-gradient(155deg, white 15%, #f8fbff 50%, #e9f3ff); }
   .hero-inner, .split, .projects, .steps { grid-template-columns: minmax(0, 1fr); }
   .hero-content { padding: clamp(42px, 8vw, 56px) 0 0; }
-  .hero .eyebrow { font-size: clamp(.59rem, 2.55vw, .7rem); }
   .eyebrow::before { width: 23px; }
   h1 { font-size: clamp(2rem, 10.15vw, 4rem); }
   .hero .lead { max-width: 31em; }
@@ -484,7 +485,7 @@ body:has(.cookie-banner.is-open) .site-footer { padding-bottom: 80px; }
   .hero-art::before { inset: -8% -34%; }
   .section { padding-block: 56px; }
   #portfolio { padding-top: 46px; }
-  .eyebrow { margin-bottom: 13px; font-size: .7rem; }
+  .eyebrow { margin-bottom: 13px; }
   .projects, .steps { gap: 36px; margin-top: 28px; }
   .project .status { margin-top: 18px; margin-bottom: 7px; }
   .project h3 { font-size: 1.4rem; }
@@ -505,11 +506,16 @@ body:has(.cookie-banner.is-open) .site-footer { padding-bottom: 80px; }
   .footer-links { grid-column: 1 / -1; margin: 0; flex-wrap: wrap; gap: 14px 22px; }
   .footer-base { gap: 12px 20px; flex-wrap: wrap; }
   .footer-base > span { width: 100%; }
-  body:has(.cookie-banner.is-open) .site-footer { padding-bottom: 135px; }
+}
+@media (min-width: 480px) and (max-width: 960px) and (max-height: 480px) {
+  .nav-links { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 6px; }
+  .nav-links a { padding-block: 9px; }
+  .nav-links a:nth-child(2) { border-top: 0; }
+  .mobile-contact { grid-column: 1 / -1; }
 }
 @media (max-width: 400px) {
   :root { --wrap: calc(100% - 36px); }
-  .hero .eyebrow { letter-spacing: .075em; gap: 8px; }
+  .hero .eyebrow { letter-spacing: .055em; gap: 8px; }
   .hero .eyebrow::before { width: 18px; }
   .hero-actions { gap: 9px; }
   .hero-actions .btn { gap: 9px; font-size: .86rem; padding-inline: 15px; }
@@ -517,7 +523,6 @@ body:has(.cookie-banner.is-open) .site-footer { padding-bottom: 80px; }
 }
 @media (max-width: 355px) {
   .hero-actions .btn { font-size: .8rem; padding-inline: 12px; }
-  .hero .eyebrow { font-size: .56rem; letter-spacing: .04em; }
   .detail-copy .btn { font-size: .79rem; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -57,6 +57,15 @@
       });
     });
 
+    // Keep the scrollable menu above the banner as it wraps, expands or closes.
+    const banner = document.getElementById('cookieBanner');
+    if (banner && 'ResizeObserver' in window) {
+      const observer = new ResizeObserver(() => {
+        root.style.setProperty('--cookie-banner-height', banner.offsetHeight + 'px');
+      });
+      observer.observe(banner, { box: 'border-box' });
+    }
+
     const closeMenu = () => toggle.setAttribute('aria-expanded', 'false');
     toggle.addEventListener('click', () => {
       toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));

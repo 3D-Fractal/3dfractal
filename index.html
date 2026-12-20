@@ -70,9 +70,9 @@
   }
   </script>
   <link rel="preload" as="font" type="font/woff2" href="fonts/manrope-latin-wght-normal.woff2" crossorigin>
-  <script src="js/main.js?v=2"></script>
-  <link rel="stylesheet" href="css/style.css?v=7">
-  <link rel="stylesheet" href="css/cookie-consent.css?v=3">
+  <script src="js/main.js?v=3"></script>
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/cookie-consent.css?v=4">
 </head>
 <body id="home">
   <a href="#main" class="skip"><span class="lang-no">Gå til innholdet</span><span class="lang-sv">Till innehållet</span><span class="lang-en">Skip to content</span></a>
@@ -128,7 +128,10 @@
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <img src="images/fractal.webp" width="1254" height="1254" alt="" fetchpriority="high">
+          <img src="images/fractal.webp"
+               srcset="images/fractal-400.webp 400w, images/fractal-704.webp 704w, images/fractal-1024.webp 1024w, images/fractal.webp 1254w"
+               sizes="(max-width: 760px) min(80vw, 385px), min(42vw, 600px)"
+               width="1254" height="1254" alt="" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -140,7 +143,10 @@
         <div class="projects">
           <article class="project" id="guides">
             <div class="preview one-sliders">
-              <img src="images/one-sliders.webp" alt="" width="1672" height="941" loading="lazy">
+              <img src="images/one-sliders.webp"
+                   srcset="images/one-sliders-640.webp 640w, images/one-sliders-800.webp 800w, images/one-sliders-1200.webp 1200w, images/one-sliders.webp 1672w"
+                   sizes="auto, (max-width: 760px) min(calc(148vw - 53px), 844px), min(42vw, 601px)"
+                   alt="" width="1672" height="941" loading="lazy">
             </div>
             <p class="status"><span class="lang-no">Hovedsatsing</span><span class="lang-sv">Huvudprojekt</span><span class="lang-en">Flagship product</span></p>
             <h3>
@@ -152,7 +158,10 @@
           </article>
           <article class="project" id="audio">
             <div class="preview hifi">
-              <img src="images/hifi.webp" alt="" width="1080" height="720" loading="lazy">
+              <img src="images/hifi.webp"
+                   srcset="images/hifi-480.webp 480w, images/hifi-800.webp 800w, images/hifi.webp 1080w"
+                   sizes="auto, (max-width: 760px) min(calc(100vw - 36px), 570px), min(28.5vw, 406px)"
+                   alt="" width="1080" height="720" loading="lazy">
             </div>
             <p class="status"><span class="lang-no">Konsept</span><span class="lang-sv">Koncept</span><span class="lang-en">Concept</span></p>
             <h3>
@@ -164,7 +173,10 @@
           </article>
           <article class="project" id="family">
             <div class="preview planner">
-              <img src="images/planner.webp" alt="" width="1080" height="720" loading="lazy">
+              <img src="images/planner.webp"
+                   srcset="images/planner-480.webp 480w, images/planner-800.webp 800w, images/planner.webp 1080w"
+                   sizes="auto, (max-width: 760px) min(calc(100vw - 36px), 570px), min(28.5vw, 406px)"
+                   alt="" width="1080" height="720" loading="lazy">
             </div>
             <p class="status"><span class="lang-no">Idéfase</span><span class="lang-sv">Idéstadium</span><span class="lang-en">Early idea</span></p>
             <h3>
@@ -180,7 +192,10 @@
             <button class="close" autofocus>
               <span class="sr-only"><span class="lang-no">Lukk</span><span class="lang-sv">Stäng</span><span class="lang-en">Close</span></span><svg class="icon icon-x" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
             </button>
-            <img src="images/one-sliders.webp" alt="" loading="lazy">
+            <img src="images/one-sliders.webp"
+                 srcset="images/one-sliders-640.webp 640w, images/one-sliders-800.webp 800w, images/one-sliders-1200.webp 1200w, images/one-sliders.webp 1672w"
+                 sizes="min(91vw, 590px)"
+                 alt="" width="1672" height="941" loading="lazy">
             <div class="detail-copy">
               <p class="status"><span class="lang-no">Hovedsatsing</span><span class="lang-sv">Huvudprojekt</span><span class="lang-en">Flagship product</span></p>
               <h3 id="guides-title">One-sliders.com</h3>
@@ -194,7 +209,10 @@
             <button class="close" autofocus>
               <span class="sr-only"><span class="lang-no">Lukk</span><span class="lang-sv">Stäng</span><span class="lang-en">Close</span></span><svg class="icon icon-x" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
             </button>
-            <img src="images/hifi.webp" alt="" loading="lazy">
+            <img src="images/hifi.webp"
+                 srcset="images/hifi-480.webp 480w, images/hifi-800.webp 800w, images/hifi.webp 1080w"
+                 sizes="min(91vw, 590px)"
+                 alt="" width="1080" height="720" loading="lazy">
             <div class="detail-copy">
               <p class="status"><span class="lang-no">Konsept</span><span class="lang-sv">Koncept</span><span class="lang-en">Concept</span></p>
               <h3 id="audio-title">Custom HiFi</h3>
@@ -208,7 +226,10 @@
             <button class="close" autofocus>
               <span class="sr-only"><span class="lang-no">Lukk</span><span class="lang-sv">Stäng</span><span class="lang-en">Close</span></span><svg class="icon icon-x" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
             </button>
-            <img src="images/planner.webp" alt="" loading="lazy">
+            <img src="images/planner.webp"
+                 srcset="images/planner-480.webp 480w, images/planner-800.webp 800w, images/planner.webp 1080w"
+                 sizes="min(91vw, 590px)"
+                 alt="" width="1080" height="720" loading="lazy">
             <div class="detail-copy">
               <p class="status"><span class="lang-no">Idéfase</span><span class="lang-sv">Idéstadium</span><span class="lang-en">Early idea</span></p>
               <h3 id="family-title"><span class="lang-no">Familiens hverdag</span><span class="lang-sv">Familjens vardag</span><span class="lang-en">Family Resource Planning</span></h3>
