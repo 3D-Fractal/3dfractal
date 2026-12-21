@@ -1,4 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 48">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 48" id="studio">
+  <defs>
+    <linearGradient id="crown" x1="0%" y1="50%" x2="82%" y2="50%">
+      <stop stop-color="#9beaff"/><stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="3%" y1="10%" x2="48%" y2="100%">
+      <stop stop-color="#91f2ff"/><stop offset="1" stop-color="#35a5fa"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="95%" y1="22%" x2="17%" y2="90%">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#92dfff"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="80%" y1="0%" x2="23%" y2="100%">
+      <stop stop-color="#fffbcb"/><stop offset="1" stop-color="#ffc265"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="85%" y2="100%">
+      <stop stop-color="#ff993d"/><stop offset="1" stop-color="#f36624"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#ffe7a1"/><stop offset="1" stop-color="#ff982d"/>
+    </linearGradient>
+  </defs>
+  <style>
+    /* The studio theme is opt-in. Plain brand.svg keeps the original colours. */
+    :target path:nth-of-type(1) { fill: url(#crown); }
+    :target path:nth-of-type(2) { fill: url(#blue); }
+    :target path:nth-of-type(3) { fill: url(#ice); }
+    :target path:nth-of-type(4) { fill: url(#gold); }
+    :target path:nth-of-type(5) { fill: url(#copper); }
+    :target path:nth-of-type(6) { fill: url(#amber); }
+  </style>
   <path fill="#1864fc" d="m22 0 17 9.7-8 4.7L22 9.2l-9 5.2-8-4.7z"/>
   <path fill="#0a36ad" d="m2 12 8 4.6V33l10 5.8V48L2 37.6z"/>
   <path fill="#1357ef" d="m42 12-8 4.6V33l-10 5.8V48l18-10.4z"/>
