@@ -1,5 +1,9 @@
 /* The consent script shows the prompt only after checking all three storage layers. */
 .cookie-banner {
+  --muted: #d7e9fa;
+  --ink: #f4faff;
+  --blue: #9ed6ff;
+  --line: #a4c9f045;
   display: none;
   position: fixed;
   inset: auto 0 0;
@@ -9,7 +13,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 13px 0 max(13px, env(safe-area-inset-bottom));
-  background: #fff;
+  background: #04172bf7;
   border-top: 1px solid var(--line);
   box-shadow: 0 -5px 24px rgb(12 25 50 / 4%);
   font-size: 0.8125rem;
@@ -69,8 +73,8 @@
   min-height: 38px;
   padding: 6px 17px;
   border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #fff;
+  border-radius: 24px;
+  background: var(--pill);
   color: var(--ink);
   font: inherit;
   font-weight: 700;
@@ -84,7 +88,7 @@
 
 .cookie-btn:hover, .cookie-btn--custom[aria-expanded="true"] {
   color: var(--blue);
-  background: #f0f6ff;
+  background: #0a2b49;
   border-color: #c1d6ff;
 }
 
@@ -132,7 +136,7 @@ html:not([data-consent="given"]) .cookie-customize-panel {
   border-radius: 24px;
 }
 
-.cookie-toggle input:checked + .cookie-toggle-slider { background: var(--blue); }
+.cookie-toggle input:checked + .cookie-toggle-slider { background: #237cc1; }
 .cookie-toggle input:disabled { cursor: not-allowed; }
 .cookie-toggle input:disabled + .cookie-toggle-slider { background: #a0b6e6; }
 .cookie-toggle input:focus-visible + .cookie-toggle-slider {
@@ -152,11 +156,11 @@ html:not([data-consent="given"]) .cookie-customize-panel {
 .cookie-toggle input:checked + .cookie-toggle-slider::before { transform: translateX(18px); }
 .cookie-customize-save { margin-top: 14px; justify-content: flex-end; }
 .cookie-customize-save .cookie-btn--accept {
-  background: var(--blue);
+  background: var(--frost);
   border-color: transparent;
-  color: #fff;
+  color: #020e1f;
 }
-.cookie-customize-save .cookie-btn--accept:hover { background: #1047be; }
+.cookie-customize-save .cookie-btn--accept:hover { background: #f0f6ff; }
 
 @media (max-width: 960px) {
   .cookie-btn { min-height: 44px; }

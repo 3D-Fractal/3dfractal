@@ -1,0 +1,89 @@
+@font-face {
+  font-family: Montserrat;
+  src: url("../fonts/montserrat-latin-300-normal.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url("../fonts/montserrat-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* The opening message uses the same glass surface as the other panels. */
+.interactive #home .scroll { container-type: size; }
+.pitch {
+  align-items: center;
+  text-align: center;
+  gap: clamp(22px, 4.3cqw, 44px);
+}
+.pitch h1 {
+  font: 300 11cqw/1.04 Montserrat, sans-serif;
+  letter-spacing: -.04em;
+}
+.pitch h1 span span {
+  color: #95d0fc;
+  font-weight: 400;
+}
+.pitch .intro {
+  max-width: 27em;
+  margin: 0;
+  font: 400 clamp(1rem, 3.05cqw, 1.8rem)/1.35 Montserrat, sans-serif;
+  text-wrap: balance;
+  letter-spacing: -.015em;
+}
+.home-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 29em);
+  gap: min(3.5cqw, 1.25em);
+}
+.home-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(44px, 7.3cqw, 72px);
+  font-size: clamp(.82rem, 2.48cqw, 1.42rem);
+  font-weight: 650;
+  line-height: 1.16;
+  letter-spacing: -.024em;
+  border-radius: 100px;
+  background: var(--pill);
+  border: var(--edge);
+  box-shadow: var(--depth);
+  transition: filter .2s, transform .2s;
+}
+.home-actions a:first-child {
+  background: var(--frost);
+  border-color: #f4faffce;
+  color: #020e1f;
+  text-shadow: none;
+  font-weight: 760;
+  box-shadow: var(--shine);
+}
+.home-actions a:focus-visible { outline-color: white; }
+@media (hover: hover) {
+  .home-actions a:hover { filter: brightness(1.14); transform: translateY(-2px); }
+}
+@container (max-width: 655px) {
+  .pitch { gap: min(7cqw, 5cqh, 36px); padding-block: min(5.5cqw, 4cqh); }
+  .pitch h1 { font-size: min(17.3cqw, 18cqh, 5.6rem); line-height: 1; }
+  .pitch h1 span span { display: block; }
+  .pitch .intro { font-size: clamp(1rem, 4.75cqw, 1.45rem); }
+  .home-actions a { min-height: clamp(44px, 13cqw, 62px); font-size: clamp(.8rem, 4cqw, 1.18rem); }
+}
+@container (min-width: 450px) and (max-height: 460px), (max-height: 330px) {
+  .pitch { gap: 5cqh; padding-block: 4cqh; }
+  .pitch h1 { font-size: min(11cqw, 20cqh); }
+  .pitch h1 span span { display: inline; }
+  .pitch .intro { font-size: clamp(1rem, 4.2cqw, 5.7cqh); }
+  .home-actions a { min-height: clamp(44px, 14cqh, 60px); font-size: clamp(.9rem, 4.8cqh, 1.2rem); }
+}
+@container (max-height: 280px) {
+  .pitch { padding-block: 12px; gap: 14px; }
+  .pitch h1 { font-size: min(11cqw, 16cqh); }
+  .pitch h1 span span { display: inline; }
+  .pitch .intro { font-size: clamp(.89rem, 4.3cqw, 1.1rem); }
+  .home-actions a { min-height: 44px; font-size: .88rem; }
+}

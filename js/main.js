@@ -76,6 +76,24 @@
     let position;
     let drag;
 
+    // Detail pages use the same icon as their parent in the navigation.
+    for (const panel of panels) {
+      if (panel.id === 'home') continue;
+      const section = panel.dataset.parent || panel.id;
+      const icon = links[ids.indexOf(section)]?.querySelector('.icon');
+      const heading = document.getElementById(panel.getAttribute('aria-labelledby'));
+      if (icon && heading) heading.prepend(icon.cloneNode(true));
+    }
+
+    function syncWings() {
+      for (const [i, wing] of wings.entries()) {
+        const source = links[(position + (i ? 1 : -1) + links.length) % links.length];
+        wing.href = source.hash;
+        wing.title = source.querySelector('.lang-' + root.lang).textContent;
+        wing.setAttribute('aria-label', wing.title);
+      }
+    }
+
     function syncLinks() {
       const lang = root.lang;
       language.querySelectorAll('button').forEach(button => {
@@ -88,6 +106,7 @@
         url.searchParams.set('lang', lang);
         link.href = url;
       });
+      syncWings();
       syncStructuredData(lang);
     }
     function restoreLanguage() {
@@ -146,8 +165,6 @@
       for (const side of ['previous', 'next']) {
         const wing = document.createElement('a');
         wing.className = 'wing ' + side;
-        wing.tabIndex = -1;
-        wing.setAttribute('aria-hidden', 'true');
         display.parentElement.append(wing);
         wings.push(wing);
       }
@@ -177,11 +194,7 @@
         if (link.hash === '#' + section) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       }
-      for (const [i, wing] of wings.entries()) {
-        const source = links[(position + (i ? 1 : -1) + links.length) % links.length];
-        wing.href = source.hash;
-        wing.replaceChildren(...source.cloneNode(true).childNodes);
-      }
+      syncWings();
       const scroller = panel.querySelector('.scroll');
       scroller.scrollTop = 0;
       if (focus) scroller.focus({preventScroll: true});
@@ -328,6 +341,11 @@
           display.style.transform = 'perspective(1150px) translateX(' + tilt*15 + '%) rotateY(' + tilt*24 + 'deg)';
         }
       });
+      // A native fling can swallow the next tap after a horizontal panel swipe.
+      // Leave vertical scrolling and multi-touch zoom to the browser.
+      display.addEventListener('touchmove', event => {
+        if (drag && dragged && event.touches.length === 1 && event.cancelable) event.preventDefault();
+      }, {passive: false});
       function end(event) {
         if (drag?.pointer !== event.pointerId) return;
         const dx = event.clientX - drag.x;

@@ -1,32 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="-5 -3 54 54">
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <title>3D Fractal</title>
   <defs>
-    <linearGradient id="night" x1="0%" y1="0%" x2="85%" y2="100%">
-      <stop stop-color="#153e6b"/><stop offset="1" stop-color="#03162e"/>
+    <linearGradient id="rim" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#648eb9"/><stop offset=".23" stop-color="#fff"/>
+      <stop offset=".49" stop-color="#8eb8e1"/><stop offset=".56" stop-color="#f3fdff"/>
+      <stop offset=".79" stop-color="#7399c2"/><stop offset="1" stop-color="#e1f1ff"/>
     </linearGradient>
-    <linearGradient id="crown" x1="0%" y1="50%" x2="82%" y2="50%">
-      <stop stop-color="#9beaff"/><stop offset="1" stop-color="#ffffff"/>
+    <linearGradient id="side" x1=".4" y1="0" x2=".6" y2="1">
+      <stop stop-color="#b4d5f1"/><stop offset=".09" stop-color="#fff"/>
+      <stop offset=".24" stop-color="#416a97"/><stop offset=".56" stop-color="#112d51"/>
+      <stop offset=".79" stop-color="#7fa3c2"/><stop offset=".85" stop-color="#effbff"/>
+      <stop offset="1" stop-color="#5c81aa"/>
     </linearGradient>
-    <linearGradient id="blue" x1="3%" y1="10%" x2="48%" y2="100%">
-      <stop stop-color="#91f2ff"/><stop offset="1" stop-color="#35a5fa"/>
+    <linearGradient id="edge" x1="0" y1=".1" x2=".92" y2=".68">
+      <stop stop-color="#1c4269"/><stop offset=".14" stop-color="#85b9ec"/>
+      <stop offset=".26" stop-color="#fff"/><stop offset=".38" stop-color="#93badf"/>
+      <stop offset=".62" stop-color="#244467"/><stop offset=".79" stop-color="#9ec7e7"/>
+      <stop offset=".83" stop-color="#fff"/><stop offset="1" stop-color="#547aa2"/>
     </linearGradient>
-    <linearGradient id="ice" x1="95%" y1="22%" x2="17%" y2="90%">
-      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#92dfff"/>
+    <linearGradient id="interior" x1=".1" y1="0" x2=".85" y2="1">
+      <stop stop-color="#bfdcf7"/><stop offset=".25" stop-color="#274c71"/>
+      <stop offset=".6" stop-color="#081d39"/><stop offset=".85" stop-color="#76a4d4"/>
+      <stop offset="1" stop-color="#e8f5ff"/>
     </linearGradient>
-    <linearGradient id="gold" x1="80%" y1="0%" x2="23%" y2="100%">
-      <stop stop-color="#fffbcb"/><stop offset="1" stop-color="#ffc265"/>
+    <linearGradient id="cube" x1=".4" y1="0" x2=".65" y2=".98">
+      <stop stop-color="#e6f7ff"/><stop offset=".32" stop-color="#84a8d2"/>
+      <stop offset=".49" stop-color="#4a6a93"/><stop offset=".8" stop-color="#30547d"/>
+      <stop offset="1" stop-color="#aad1f8"/>
     </linearGradient>
-    <linearGradient id="copper" x1="0%" y1="0%" x2="85%" y2="100%">
-      <stop stop-color="#ff993d"/><stop offset="1" stop-color="#f36624"/>
-    </linearGradient>
-    <linearGradient id="amber" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop stop-color="#ffe7a1"/><stop offset="1" stop-color="#ff982d"/>
-    </linearGradient>
+    <radialGradient id="night" cx=".5" cy=".47" r=".64"><stop stop-color="#12355f"/><stop offset="1" stop-color="#020e1f"/></radialGradient>
   </defs>
-  <rect x="-5" y="-3" width="54" height="54" rx="8" fill="url(#night)"/>
-  <path fill="url(#crown)" d="m22 0 17 9.7-8 4.7L22 9.2l-9 5.2-8-4.7z"/>
-  <path fill="url(#blue)" d="m2 12 8 4.6V33l10 5.8V48L2 37.6z"/>
-  <path fill="url(#ice)" d="m42 12-8 4.6V33l-10 5.8V48l18-10.4z"/>
-  <path fill="url(#gold)" d="m22 15 8.6 5-8.6 5-8.6-5z"/>
-  <path fill="url(#copper)" d="m13.4 20 8.6 5v10l-8.6-5z"/>
-  <path fill="url(#amber)" d="M22 25v10l8.6-5V20Z"/>
+  <rect width="96" height="96" rx="16" fill="url(#night)"/>
+  <g transform="translate(12 8)" stroke-linejoin="round" stroke-width=".7" stroke="#e1f3ff">
+    <!-- Six cut faces of the outer prism. -->
+    <path fill="url(#edge)" d="M36 .7 1.1 20.3l7.5 4.4L36 9.3Z"/>
+    <path fill="url(#side)" d="M1.1 20.3v39.4l7.5-4.4V24.7Z"/>
+    <path fill="url(#rim)" d="m1.1 59.7 7.5-4.4L36 70.7v8.6Z"/>
+    <path fill="url(#edge)" d="M36 79.3v-8.6l27.4-15.4 7.5 4.4Z"/>
+    <path fill="url(#side)" d="M70.9 59.7V20.3l-7.5 4.4v30.6Z"/>
+    <path fill="url(#interior)" d="m36 .7 34.9 19.6-7.5 4.4L36 9.3Z"/>
+    <!-- The inner bevel and reflections. -->
+    <path fill="url(#interior)" fill-rule="evenodd" d="m36 9.3 27.4 15.4v30.6L36 70.7 8.6 55.3V24.7Zm0 6.1-22 12.4v24.4l22 12.4 22-12.4V27.8Z"/>
+    <path fill="url(#edge)" d="M8.6 55.3 14 52.2l22 12.4v6.1Zm54.8 0L58 52.2V27.8l5.4-3.1Z"/>
+    <path fill="url(#side)" stroke-width=".4" d="m36 9.3 27.4 15.4-5.4 3.1-22-12.4Z"/>
+    <path fill="#deefff" fill-opacity=".7" stroke="none" d="M1 20.4 34 2.1l-9.5 7.5-14 7.2 6.2-.3-8 8.1ZM1.6 59l6.7-11.2.4 7.6 9 5-4.2 1.1-8.4-2.9ZM71 20.4l-.3 14.4-4-10.2-2.4 4.6-.9-4.5ZM64 55.3l-1.1-9.2 5.7 9.2-13.1 11.8.9-6.8Z"/>
+    <path fill="#0f2b53" fill-opacity=".72" stroke="none" d="m37 1 4.5 7.3 20.8 11.3-8.7-7.8ZM2.1 22l5 4.1.7 19.6-4 8.6.4-19.6ZM35 78.2 10.1 62.8 26 68l7 4.2ZM68.9 57.2l-3.7-3.1.8-27.4 2.6 9.6Z"/>
+    <path fill="#001936" fill-opacity=".7" stroke="none" d="m9.1 25.1 5.1-2.3 21-11.6v3.4L14 27.2l-5.1 12.9ZM9 54.8l5-2.3 13.9 10.4L36 66l-.4 4ZM36.8 65l20.9-11.8 3-.9-4.9 5.3-10 4.2-7.2 6.2ZM63 25l-4.5 4.5.2 9.3 2.5 10.8Zm-26-14 19.8 10.4-5.4-.1L37 14.8Z"/>
+    <path fill="#113451" fill-opacity=".5" stroke="none" d="m4.1 21.8 24.1-13-10 8.2-11.3 5.2ZM7 58.2l4.1-.5 7.8 5.8 13.8 8.9Zm29 20.9 4.5-5.5 20.3-10.1-8.4 6.6Z"/>
+    <path fill="none" stroke="url(#rim)" stroke-width=".8" d="m36 4.2 31.9 17.9v35.8L36 75.8 4.1 57.9V22.1ZM36 9.3v6.1M8.6 24.7l5.4 3.1M36 64.6v6.1"/>
+    <path fill="#fff" stroke="none" d="m.8 20.3 13.4-7-7.5 7.1 9 1.2-7 2.9ZM39.5 2.8 50 8.7l-7.9-2ZM1 59.7l6.5-3.9 13.6 9-12-5.1Zm30.7 8.7 5.7 2 9.2-4.8-9.9 9.2L36 79ZM54 62.5l10-6.6 6.7 3.8-8.2-1.9ZM68 22.1l3-2.2-2 9.3Z"/>
+    <path fill="none" stroke-width=".5" stroke="#9abfe2" d="M2.2 20.8v37.9m3.9-36L29 9l6-2m-25 49 26 12 26-13.4m7.5 4.9L36 77.2M63 23.9 37.1 7v-5m28 23.4v27.3"/>
+    <path fill="#fff" fill-opacity=".9" stroke="none" d="M8.7 24.8 13 26l11-5-10 7ZM3 55l2-6-.2 7.4L1.1 60Zm7-36 19-9.5-9 6.5ZM29 70.7l6.5 1.3 3 1.4-2.2 3.8-1-2.8ZM39 64l17-11 2.3-.4-9.8 6.5Z"/>
+    <!-- A second, solid cube suspended in the aperture. -->
+    <path fill="url(#cube)" d="m36 26.7 11.9 6.8v13.4L36 53.6l-11.9-6.7V33.5Z"/>
+    <path fill="url(#rim)" d="m36 26.7 11.9 6.8L36 40.2l-11.9-6.7Z"/>
+    <path fill="#416690" fill-opacity=".55" d="m24.1 33.5 11.9 6.7v13.4l-11.9-6.7Z"/>
+    <path stroke="#d4edff" stroke-opacity=".5" fill="#c9e2fa" fill-opacity=".35" d="m24.1 46.9 11.9-6.7 11.9 6.7L36 53.6ZM36 26.7v13.5"/>
+    <path fill="#17395e" fill-opacity=".6" stroke="none" d="m24.6 34.7 4.4 5.2 5.7 1.3-9.3 4.4Zm12 6.2 7.5 1.6 3.1 3.8V34.7Z"/>
+    <path fill="#e3f6ff" fill-opacity=".75" stroke="none" d="m36 26.7 6.3 3.6-6.3.3-10 3.1Zm1.3 24.8 10.4-6.1-.7-5.8-2.7 5.6Zm-11.7-4.8 9.9 5-6-4.3Z"/>
+    <path fill="#fff" stroke="none" d="m31 37 5 2.1 6.7-2.7-5.9 4.4-.8 6.8-.8-6.7ZM24.1 35v-1.8l7.9-3.9-5.7 4.4Z"/>
+  </g>
 </svg>
