@@ -41,6 +41,7 @@
 
 .cookie-text::before {
   content: "";
+  filter: grayscale(1) brightness(2);
   flex: 0 0 21px;
   height: 21px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231658e9' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M21.6 11.6A9.6 9.6 0 1 1 12.4 2.4a4.5 4.5 0 0 0 4.4 4.8 4.5 4.5 0 0 0 4.8 4.4Z'/%3E%3Cpath d='M8 10h.1m5 3h.1m-4 3h.1' stroke-width='2.7'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -164,11 +165,7 @@ html:not([data-consent="given"]) .cookie-customize-panel {
 
 @media (max-width: 960px) {
   .cookie-btn { min-height: 44px; }
-  .cookie-banner { max-height: calc(100dvh - var(--header)); }
-  /* Keep both panels reachable if the visitor opens a menu over cookie settings. */
-  body:has(.nav-toggle[aria-expanded="true"], .language[open]) .cookie-banner {
-    max-height: 45dvh;
-  }
+  .cookie-banner { max-height: calc(100dvh - max(62px, env(safe-area-inset-top))); }
 }
 
 @media (max-width: 760px) {

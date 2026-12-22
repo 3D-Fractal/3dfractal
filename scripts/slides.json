@@ -1,0 +1,564 @@
+{
+  "home": [
+    {
+      "id": "home",
+      "layout": "hero",
+      "title": {
+        "no": "Ditt neste ~trekk.",
+        "sv": "Ditt nästa ~drag.",
+        "en": "Your next ~move."
+      },
+      "body": {
+        "no": "Vi hjelper ledere med å ta bedre beslutninger, lede endring og utvikle morgendagens produkter.",
+        "sv": "Vi hjälper företagsledare att fatta bättre beslut, leda förändring och utveckla morgondagens produkter.",
+        "en": "We help business leaders make better decisions, lead change and develop tomorrow’s products."
+      },
+      "action": {
+        "no": "Bedriftscoaching",
+        "sv": "Företagscoachning",
+        "en": "Business coaching"
+      },
+      "destination": "services"
+    }
+  ],
+  "products": [
+    {
+      "id": "products",
+      "layout": "products",
+      "title": {
+        "no": "Morgendagens ~produkter.",
+        "sv": "Morgondagens ~produkter.",
+        "en": "Tomorrow’s ~products."
+      },
+      "body": {
+        "no": "Hva kan gjøre reisen enklere, musikken mer levende eller hverdagen mer oversiktlig? Se hva vi utvikler.",
+        "sv": "Vad kan förenkla en resa, göra musiken mer levande eller få vardagen att gå ihop? Utforska det vi utvecklar.",
+        "en": "What could make a trip easier, bring music to life or help a family plan the week? Explore what we’re building."
+      }
+    },
+    {
+      "id": "guides",
+      "layout": "one-sliders",
+      "label": {
+        "no": "Hovedprodukt",
+        "sv": "Huvudprodukt",
+        "en": "Flagship product"
+      },
+      "title": "OneSliders",
+      "body": {
+        "no": "Når begynner kampen? Hvordan kommer dere dit? OneSliders samler program, steder og nyttige lenker i en guide på én side.",
+        "sv": "När börjar matchen? Hur tar ni er dit? OneSliders samlar program, platser och praktiska länkar i en guide på en sida.",
+        "en": "When does the match start? How do you get there? OneSliders puts schedules, venues and useful links in a one-page guide."
+      },
+      "action": {
+        "no": "Besøk OneSliders",
+        "sv": "Besök OneSliders",
+        "en": "Visit OneSliders"
+      },
+      "destination": "https://one-sliders.com"
+    },
+    {
+      "id": "audio",
+      "layout": "listening-room",
+      "label": {
+        "no": "Konsept",
+        "sv": "Koncept",
+        "en": "Concept"
+      },
+      "title": "Custom HiFi",
+      "body": {
+        "no": "Hvordan ville en høyttaler låte om vi tok utgangspunkt i rommet ditt, musikken din og måten du lytter på?",
+        "sv": "Hur skulle en högtalare låta om vi utgick från ditt rum, din musik och hur du lyssnar?",
+        "en": "What would a speaker sound like if we designed it around your room, your music and the way you listen?"
+      },
+      "action": {
+        "no": "Del dine tanker",
+        "sv": "Berätta vad du tycker",
+        "en": "Share your thoughts"
+      },
+      "destination": "mailto:info@3dfractal.no?subject=Custom%20HiFi"
+    },
+    {
+      "id": "family",
+      "layout": "family-week",
+      "label": {
+        "no": "Idéfase",
+        "sv": "Idéstadium",
+        "en": "Early idea"
+      },
+      "title": {
+        "no": "Familiens ~hverdag",
+        "sv": "Familjens ~vardag",
+        "en": "Family ~planner"
+      },
+      "body": {
+        "no": "Hvem henter? Hva skal vi handle? Ideen er å samle familiens avtaler, innkjøp og budsjett på ett sted.",
+        "sv": "Vem hämtar? Vad ska vi handla? Idén är att samla familjens tider, inköp och budget på ett ställe.",
+        "en": "Who’s picking up the kids? What do we need to buy? The idea is to keep family plans, shopping and a budget in one place."
+      },
+      "action": {
+        "no": "Del dine tanker",
+        "sv": "Dela dina tankar",
+        "en": "Share your thoughts"
+      },
+      "destination": "mailto:info@3dfractal.no?subject=Family%20Resource%20Planning"
+    },
+    {
+      "id": "idea",
+      "layout": "invitation",
+      "title": {
+        "no": "Neste ~idé.",
+        "sv": "Nästa ~idé.",
+        "en": "The next ~idea."
+      },
+      "body": {
+        "no": "Hvilken oppgave dukker stadig opp og tar mer tid enn den burde? Fortell hva du gjerne skulle gjort enklere.",
+        "sv": "Vilken uppgift återkommer hela tiden och tar mer tid än den borde? Berätta vad du skulle vilja kunna göra enklare.",
+        "en": "Which task keeps coming back and taking longer than it should? Tell us what you’d like to make easier."
+      },
+      "action": {
+        "no": "La oss ta en prat",
+        "sv": "Låt oss prata",
+        "en": "Talk to us"
+      },
+      "destination": "contact"
+    }
+  ],
+  "services": [
+    {
+      "id": "services",
+      "layout": "choices",
+      "title": {
+        "no": "Hva er deres ~neste trekk?",
+        "sv": "Vilket är ert ~nästa drag?",
+        "en": "What’s your ~next move?"
+      },
+      "body": {
+        "no": "Hva vil dere begynne med?",
+        "sv": "Vad vill ni börja med?",
+        "en": "Where would you like to start?"
+      }
+    },
+    {
+      "id": "advisory",
+      "label": {
+        "no": "Strategisk bedriftscoaching",
+        "sv": "Strategisk företagscoachning",
+        "en": "Strategic business coaching"
+      },
+      "title": {
+        "no": "En samtalepartner for ~vanskelige valg.",
+        "sv": "Ett bollplank för ~svåra beslut.",
+        "en": "A sounding board for ~tough decisions."
+      },
+      "body": {
+        "no": "Hva må stemme for at planen skal holde? Vi utfordrer antakelsene deres og vurderer alternativene opp mot målet.",
+        "sv": "Vad behöver stämma för att er plan ska hålla? Vi prövar era antaganden och väger alternativen mot det ni vill uppnå.",
+        "en": "What has to be true for your plan to work? We test your assumptions and weigh each option against what you want to achieve."
+      },
+      "action": {
+        "no": "Snakk med oss",
+        "sv": "Prata med oss",
+        "en": "Talk to us"
+      },
+      "destination": "contact"
+    },
+    {
+      "id": "strategy",
+      "label": {
+        "no": "Fra strategi til handling",
+        "sv": "Från strategi till handling",
+        "en": "From strategy to action"
+      },
+      "title": {
+        "no": "Hva skal dere ~velge bort?",
+        "sv": "Vad ska ni ~välja bort?",
+        "en": "What can ~wait?"
+      },
+      "body": {
+        "no": "Når alt haster, tar det tid å komme videre. Vi knytter hvert tiltak til et mål og hjelper dere å velge hva som skal starte, vente eller avsluttes.",
+        "sv": "När allt är prioriterat går det långsamt. Vi kopplar varje initiativ till ett mål och hjälper er välja vad ni ska göra först, pausa eller avsluta.",
+        "en": "When everything is a priority, progress slows. We connect each initiative to a goal and help you decide what to start, pause or stop."
+      },
+      "action": {
+        "no": "Slik jobber vi",
+        "sv": "Så arbetar vi",
+        "en": "How we work"
+      },
+      "destination": "partners"
+    },
+    {
+      "id": "change",
+      "label": {
+        "no": "Å lede endring",
+        "sv": "Att leda förändring",
+        "en": "Leading change"
+      },
+      "title": {
+        "no": "Når IT og virksomheten ~trekker i hver sin retning.",
+        "sv": "När IT och verksamheten ~drar åt olika håll.",
+        "en": "When business and IT ~pull in different directions."
+      },
+      "body": {
+        "no": "Hva trenger ledelsen å vite for å ta en trygg beslutning? Vi viser hvordan roller, arbeidsmåter og systemer påvirkes, og involverer dem det gjelder.",
+        "sv": "Vad behöver ledningen veta för att våga fatta beslut? Vi visar vilka arbetssätt, roller och system som påverkas och involverar dem som berörs.",
+        "en": "What does the leadership team need to know before it commits? We map the impact on people, processes and systems with those who will live with the change."
+      },
+      "action": {
+        "no": "Slik ledet Anders et IT-program",
+        "sv": "Så ledde Anders ett IT-program",
+        "en": "How Anders led an IT programme"
+      },
+      "destination": "program"
+    },
+    {
+      "id": "development",
+      "label": {
+        "no": "Produktutvikling",
+        "sv": "Produktutveckling",
+        "en": "Product development"
+      },
+      "title": {
+        "no": "Trenger kunden ~produktet?",
+        "sv": "Behöver kunden ~produkten?",
+        "en": "Does your customer ~need it?"
+      },
+      "body": {
+        "no": "Vi starter med det kunden vil få gjort. En enkel prototype gir dere noe å teste før dere bestemmer hva dere vil investere i.",
+        "sv": "Vi börjar med det kunden vill få gjort. En enkel prototyp ger er något att testa innan ni bestämmer vad ni ska investera i.",
+        "en": "We start with what your customer wants to do. A simple prototype lets you test the idea before you decide what to invest in."
+      },
+      "action": {
+        "no": "Se produktene våre",
+        "sv": "Se våra produkter",
+        "en": "Explore our products"
+      },
+      "destination": "products"
+    },
+    {
+      "id": "ai",
+      "label": {
+        "no": "KI-rådgivning",
+        "sv": "AI-rådgivning",
+        "en": "AI advisory"
+      },
+      "title": {
+        "no": "Hvor er KI ~nyttig?",
+        "sv": "Var gör AI ~nytta?",
+        "en": "Where could AI ~help?"
+      },
+      "body": {
+        "no": "Hvilken beslutning tar for lang tid i dag? Vi undersøker hvor KI kan hjelpe dere, og hvordan dere kan teste om beslutningsgrunnlaget blir bedre.",
+        "sv": "Vilket beslut tar för lång tid i dag? Vi undersöker var AI kan hjälpa er och hur ni kan testa om beslutsunderlaget blir bättre.",
+        "en": "Which decision takes too long today? We help you identify where AI could save time and test whether it gives you better information to act on."
+      },
+      "action": {
+        "no": "Diskuter spørsmålet",
+        "sv": "Diskutera frågan",
+        "en": "Discuss the question"
+      },
+      "destination": "contact"
+    },
+    {
+      "id": "web",
+      "layout": "prototype-session",
+      "title": {
+        "no": "Nettsider og ~digitale verktøy.",
+        "sv": "Webbplatser och ~digitala verktyg.",
+        "en": "Websites and ~digital tools."
+      },
+      "body": {
+        "no": "Hvor stopper det opp for kundene? Vi forbedrer nettsider og lager nye sider og verktøy som passer måten dere jobber på.",
+        "sv": "Var fastnar era kunder? Vi förbättrar webbplatser och bygger nya sidor och verktyg som passar ert sätt att arbeta.",
+        "en": "Where do customers get stuck? We improve existing websites and build new sites and tools around the way you work."
+      },
+      "action": {
+        "no": "Slik jobber vi",
+        "sv": "Så arbetar vi",
+        "en": "How we work"
+      },
+      "destination": "partners"
+    },
+    {
+      "id": "partners",
+      "layout": "process",
+      "title": {
+        "no": "Slik jobber ~vi.",
+        "sv": "Så arbetar ~vi.",
+        "en": "How we ~work."
+      },
+      "body": {
+        "no": "En kort prat er nok til å begynne. Vi velger et konkret mål, tester en første versjon og følger opp hva som faktisk er blitt bedre.",
+        "sv": "Ett kort samtal räcker för att börja. Vi väljer ett konkret mål, provar en första version och följer upp vad som faktiskt blivit bättre.",
+        "en": "A short conversation is enough to get started. We agree on a goal, test a first version and check what actually improved."
+      },
+      "action": {
+        "no": "Avtal en prat",
+        "sv": "Boka ett samtal",
+        "en": "Arrange a call"
+      },
+      "destination": "contact"
+    },
+    {
+      "id": "talk",
+      "layout": "invitation",
+      "title": {
+        "no": "La oss snakke om deres ~neste trekk.",
+        "sv": "Låt oss prata om ert ~nästa drag.",
+        "en": "Let’s talk about your ~next move."
+      },
+      "body": {
+        "no": "Fortell hva dere vil endre. For et avgrenset oppdrag får dere et forslag med omfang, fast pris og leveringstid.",
+        "sv": "Berätta vad ni vill förändra. För ett avgränsat uppdrag får ni ett förslag med omfattning, fast pris och leveranstid.",
+        "en": "Tell us what you’d like to change. For a clearly defined project, we’ll propose a scope, a fixed price and a delivery date."
+      },
+      "action": {
+        "no": "Foreslå et tidspunkt",
+        "sv": "Föreslå en tid",
+        "en": "Suggest a time"
+      },
+      "destination": "meeting"
+    }
+  ],
+  "investments": [
+    {
+      "id": "investments",
+      "title": {
+        "no": "Langsiktig ~verdiskaping.",
+        "sv": "Långsiktigt ~värdeskapande.",
+        "en": "Creating value ~over time."
+      },
+      "body": {
+        "no": "Vi investerer i selskaper der vi kan bidra til å utvikle nye produkter. Hvilket behov vil kundene fortsatt ha om fem år?",
+        "sv": "Vi investerar i bolag där vi kan bidra till att utveckla nya produkter. Vilket behov kommer att finnas kvar om fem år?",
+        "en": "We invest in companies where we can help develop new products. Which customer need will still matter five years from now?"
+      },
+      "action": {
+        "no": "Slik kan vi bidra",
+        "sv": "Så kan vi bidra",
+        "en": "How we can help"
+      },
+      "destination": "capital"
+    },
+    {
+      "id": "capital",
+      "title": {
+        "no": "Mer enn ~kapital.",
+        "sv": "Mer än ~kapital.",
+        "en": "Beyond ~capital."
+      },
+      "body": {
+        "no": "Hvilken idé er det verdt å gå videre med? Med erfaring fra produktutvikling og endringsledelse kan vi bidra til å teste ideen og velge neste steg.",
+        "sv": "Vilken idé är värd att ta vidare? Med erfarenhet av produktutveckling och förändringsledning kan vi hjälpa till att pröva idén och välja nästa steg.",
+        "en": "Which idea is worth pursuing? Our experience in product development and leading change can help a team test an idea and decide what to do next."
+      },
+      "action": {
+        "no": "Se investeringen vår",
+        "sv": "Se vår investering",
+        "en": "Explore our investment"
+      },
+      "destination": "accelerate"
+    },
+    {
+      "id": "accelerate",
+      "label": {
+        "no": "Aktiv investering · Norge",
+        "sv": "Aktiv investering · Norge",
+        "en": "Active investment · Norway"
+      },
+      "title": "Accelerate ~Strategy AS",
+      "body": {
+        "no": "Accelerate Strategy hjelper bedrifter med strategi og endringsarbeid.",
+        "sv": "Accelerate Strategy hjälper företag med strategi och förändringsarbete.",
+        "en": "Accelerate Strategy helps companies develop their strategy and lead organisational change."
+      },
+      "action": {
+        "no": "Besøk Accelerate Strategy",
+        "sv": "Besök Accelerate Strategy",
+        "en": "Visit Accelerate Strategy"
+      },
+      "destination": "https://accelerate-iver.com/no/"
+    },
+    {
+      "id": "opportunity",
+      "layout": "invitation",
+      "title": {
+        "no": "Hva kan vi utvikle ~sammen?",
+        "sv": "Vad kan vi utveckla ~tillsammans?",
+        "en": "What could we build ~together?"
+      },
+      "body": {
+        "no": "Har dere en produktidé og ser etter en langsiktig partner? Fortell hvem dere vil nå, og hva dere trenger for å komme videre.",
+        "sv": "Har ni en produktidé och söker en långsiktig partner? Berätta vilka ni vill nå och vad ni behöver för att komma vidare.",
+        "en": "Do you have a product idea and need a long-term partner? Tell us who it’s for and what you need to move forward."
+      },
+      "action": {
+        "no": "La oss ta en prat",
+        "sv": "Låt oss prata",
+        "en": "Talk to us"
+      },
+      "destination": "contact"
+    }
+  ],
+  "about": [
+    {
+      "id": "about",
+      "label": {
+        "no": "Bak 3D Fractal",
+        "sv": "Bakom 3D Fractal",
+        "en": "Behind 3D Fractal"
+      },
+      "title": "Anders ~Eriksson.",
+      "body": {
+        "no": "Jeg hjelper ledere med å se hva som må endres i virksomheten for at strategien skal fungere i praksis.",
+        "sv": "Jag hjälper ledare att se vad som behöver förändras i verksamheten för att deras strategi ska fungera i praktiken.",
+        "en": "I help leaders see what needs to change in their organisation for their strategy to work in practice."
+      },
+      "action": {
+        "no": "Min erfaring",
+        "sv": "Min erfarenhet",
+        "en": "My experience"
+      },
+      "destination": "experience"
+    },
+    {
+      "id": "experience",
+      "title": {
+        "no": "Over 20 års ~erfaring.",
+        "sv": "Över 20 års ~erfarenhet.",
+        "en": "Over 20 years of ~experience."
+      },
+      "body": {
+        "no": "Jeg har utviklet produkter og virksomheter, innført smidige arbeidsformer og ledet store IT-endringer. Ofte starter arbeidet med å få ledelsen og teamene til å enes om målet.",
+        "sv": "Jag har utvecklat produkter och verksamheter, infört agila arbetssätt och lett stora IT-förändringar. Ofta börjar arbetet med att få ledningen och teamen att enas om målet.",
+        "en": "I’ve developed products, helped organisations adopt agile ways of working and led major IT programmes. The work often starts by getting leaders and teams to agree on the goal."
+      },
+      "action": {
+        "no": "Slik ledet jeg en IT-endring",
+        "sv": "Så ledde jag en IT-förändring",
+        "en": "How I led an IT programme"
+      },
+      "destination": "program"
+    },
+    {
+      "id": "program",
+      "layout": "case",
+      "label": {
+        "no": "Programledelse",
+        "sv": "Programledning",
+        "en": "Programme leadership"
+      },
+      "title": {
+        "no": "En egen ~IT-plattform.",
+        "sv": "En egen ~IT-plattform.",
+        "en": "An independent ~IT platform."
+      },
+      "body": {
+        "no": "Ved en utskilling ledet jeg arbeidet med å skille ut systemene og bygge en egen IT-organisasjon sammen med fagmiljøene.",
+        "sv": "Vid en avknoppning ledde jag arbetet med att skilja ut systemen och bygga en egen IT-organisation tillsammans med verksamheten.",
+        "en": "During a carve-out, I led the separation of the IT systems and worked with business teams to build an independent IT organisation."
+      },
+      "aside": {
+        "no": "Etter den vellykkede overgangen til nytt forretningssystem trakk direktøren frem hvordan virksomhetens behov hadde påvirket IT-beslutningene.",
+        "sv": "Efter den lyckade övergången till det nya affärssystemet lyfte vd:n fram hur verksamhetens behov hade påverkat IT-besluten.",
+        "en": "After the successful launch of the new business system, the CEO highlighted how the needs of the business had shaped IT decisions."
+      },
+      "action": {
+        "no": "Slik ser jeg helheten",
+        "sv": "Så ser jag på helheten",
+        "en": "How I see the bigger picture"
+      },
+      "destination": "architecture"
+    },
+    {
+      "id": "architecture",
+      "label": {
+        "no": "Virksomhetsarkitektur",
+        "sv": "Verksamhetsarkitektur",
+        "en": "Enterprise architecture"
+      },
+      "title": {
+        "no": "Hvordan henger ~alt sammen?",
+        "sv": "Hur hänger ~allt ihop?",
+        "en": "How does it ~all fit together?"
+      },
+      "body": {
+        "no": "Hva skal til for å holde et løfte til kunden? Jeg kartlegger hvilke mennesker, arbeidsmåter og systemer som må spille sammen. Da ser vi hvor en endring vil ha størst effekt.",
+        "sv": "Vad krävs för att hålla ett löfte till kunden? Jag kartlägger vilka människor, arbetssätt och system som behöver samverka. Då ser vi var en förändring gör störst nytta.",
+        "en": "What does it take to keep a promise to a customer? I map the people, processes and systems behind it. That shows us where a change would make the biggest difference."
+      },
+      "action": {
+        "no": "Se hvorfor vi valgte sjakk",
+        "sv": "Se varför vi valt schack",
+        "en": "Why chess?"
+      },
+      "destination": "perspectives"
+    },
+    {
+      "id": "perspectives",
+      "title": {
+        "no": "Ett trekk. ~Tre perspektiver.",
+        "sv": "Ett drag. ~Tre perspektiv.",
+        "en": "One move. ~Three perspectives."
+      },
+      "body": {
+        "no": "Ett trekk på ett nivå kan påvirke spillet på de to andre. Hva vinner kunden? Hva må virksomheten gjøre? Hva krever det av teknologien?",
+        "sv": "Ett drag på ett schackbräde påverkar spelet på de andra två. Vad vinner kunden? Vad behöver företaget göra? Vad kräver det av tekniken?",
+        "en": "A move on one board can change the game on the other two. What does the customer gain? What must the business do? What does the technology need to do?"
+      },
+      "action": {
+        "no": "Ta en prat med meg",
+        "sv": "Prata med mig",
+        "en": "Talk to me"
+      },
+      "destination": "personal"
+    },
+    {
+      "id": "personal",
+      "layout": "invitation",
+      "title": {
+        "no": "Hvordan kan jeg ~hjelpe dere?",
+        "sv": "Hur kan jag ~hjälpa er?",
+        "en": "How can I ~help?"
+      },
+      "body": {
+        "no": "Hvilken beslutning går dere og tenker på? Ta med det spørsmålet til den første praten. Dere trenger ingen ferdig plan.",
+        "sv": "Vilket beslut går ni och funderar på? Ta med den frågan till vårt första samtal. Ni behöver inte ha en färdig plan.",
+        "en": "What decision is on your mind? Bring that question to our first conversation. You don’t need a plan in place."
+      },
+      "action": {
+        "no": "Foreslå et tidspunkt",
+        "sv": "Föreslå en tid",
+        "en": "Suggest a time"
+      },
+      "destination": "meeting"
+    }
+  ],
+  "contact": [
+    {
+      "id": "contact",
+      "layout": "contact",
+      "label": {
+        "no": "3D Fractal AS · Norge",
+        "sv": "3D Fractal AS · Norge",
+        "en": "3D Fractal AS · Norway"
+      },
+      "title": {
+        "no": "La oss snakke om deres ~neste trekk.",
+        "sv": "Låt oss prata om ert ~nästa drag.",
+        "en": "Let’s talk about your ~next move."
+      },
+      "body": {
+        "no": "Fortell hva dere står overfor. Sammen kan vi se på mulighetene og finne ut hva neste steg kan være.",
+        "sv": "Berätta vad ni står inför. Tillsammans kan vi utforska vilka möjligheter som finns och vad nästa steg skulle kunna vara.",
+        "en": "Tell us about the decision you’re facing. Together we can explore your options and work out what to do next."
+      },
+      "action": {
+        "no": "Foreslå et tidspunkt for en prat",
+        "sv": "Föreslå en tid för ett samtal",
+        "en": "Suggest a time for a call"
+      },
+      "destination": "meeting"
+    }
+  ]
+}

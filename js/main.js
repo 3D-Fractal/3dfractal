@@ -1,370 +1,331 @@
 (() => {
+  'use strict';
   const root = document.documentElement;
-  const languages = ['no', 'sv', 'en'];
-  const locales = {no: 'nb_NO', sv: 'sv_SE', en: 'en_GB'};
-  const browser = navigator.language.split('-')[0].toLowerCase();
-  const fallback = ['nb', 'nn', 'no'].includes(browser) ? 'no' : browser === 'sv' ? 'sv' : 'en';
+  const $ = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const routes = JSON.parse($('#routes').textContent);
+  const start = root.dataset.start;
+  const locales = { no: 'nb_NO', sv: 'sv_SE', en: 'en_GB' };
+  const languages = Object.keys(locales);
+  const tr = (no, sv, en) => ({ no, sv, en })[root.dataset.lang];
 
   function readLanguage() {
     const requested = new URLSearchParams(location.search).get('lang');
     if (languages.includes(requested)) return requested;
     let saved;
     try { saved = localStorage.getItem('3df-lang'); } catch {}
-    return languages.includes(saved) ? saved : fallback;
+    if (languages.includes(saved)) return saved;
+    const browser = navigator.language.split('-')[0].toLowerCase();
+    return ['nb', 'nn', 'no'].includes(browser) ? 'no' : browser === 'sv' ? 'sv' : 'en';
   }
 
-  // Run before the first paint so only the requested language is visible.
-  function setLanguage(lang) {
-    root.dataset.lang = root.lang = lang;
-    const title = document.querySelector('title').dataset[lang];
-    const description = document.querySelector('meta[name="description"]').dataset[lang];
-    const canonical = document.querySelector('link[hreflang="' + lang + '"]').href;
+  function language(lang) {
+    root.dataset.lang = lang;
+    root.lang = lang === 'no' ? 'nb' : lang;
+    const title = $('title').dataset[lang];
+    const description = $('meta[name="description"]').dataset[lang];
+    const url = $('link[hreflang="' + lang + '"]').href;
     document.title = title;
-    document.querySelector('link[rel="canonical"]').href = canonical;
-    document.querySelector('meta[property="og:url"]').content = canonical;
-    document.querySelector('meta[property="og:locale"]').content = locales[lang];
-    const otherLanguages = languages.filter(code => code !== lang);
-    document.querySelectorAll('meta[property="og:locale:alternate"]').forEach((el, i) => {
-      el.content = locales[otherLanguages[i]];
-    });
-    const imageAlt = document.querySelector('meta[property="og:image:alt"]');
-    imageAlt.content = imageAlt.dataset[lang];
-    document.querySelector('meta[name="twitter:image:alt"]').content = imageAlt.content;
-    document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(el => el.content = title);
-    document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')
+    $('link[rel="canonical"]').href = url;
+    $('meta[property="og:url"]').content = url;
+    $('meta[property="og:locale"]').content = locales[lang];
+    const others = languages.filter(key => key !== lang);
+    all('meta[property="og:locale:alternate"]').forEach((el, i) => el.content = locales[others[i]]);
+    all('meta[property="og:title"],meta[name="twitter:title"]').forEach(el => el.content = title);
+    all('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]')
       .forEach(el => el.content = description);
+    all('meta[property="og:image:alt"],meta[name="twitter:image:alt"]').forEach(el => el.content = el.dataset[lang]);
+    const schema = $('script[type="application/ld+json"]');
+    const page = JSON.parse(schema.textContent);
+    Object.assign(page, { name: title, description, url, inLanguage: lang });
+    if (page.mainEntity?.['@type'] === 'Service') Object.assign(page.mainEntity, { name: title, description, url });
+    schema.textContent = JSON.stringify(page);
   }
 
-  setLanguage(readLanguage());
-
-  // Use the visible headings for translated entity names. Keep IDs stable across languages.
-  function syncStructuredData(lang) {
-    const node = document.querySelector('script[type="application/ld+json"]');
-    if (!node) return;
-    const page = JSON.parse(node.textContent);
-    page.name = document.title;
-    page.description = document.querySelector('meta[name="description"]').content;
-    page.url = document.querySelector('link[rel="canonical"]').href;
-    page.inLanguage = lang;
-    for (const entity of [...(page.mentions || []), page.mainEntity]) {
-      if (!entity?.['@id']) continue;
-      const id = entity['@id'].split('#')[1];
-      const panel = id === 'service' ? 'web' : id;
-      const label = document.getElementById(panel + '-title')?.querySelector('.lang-' + lang);
-      if (label) entity.name = label.textContent;
-      if (id === 'service') {
-        entity.url = new URL('digital-web.html', page.url).href + new URL(page.url).search;
-        if (entity === page.mainEntity) entity.description = page.description;
-      }
-      if (id === 'advisory') {
-        entity.serviceType = {no: 'Virksomhetsarkitektur', sv: 'Verksamhetsarkitektur', en: 'Enterprise architecture'}[lang];
-      }
-    }
-    node.textContent = JSON.stringify(page);
+  // Support bookmarks from the single-page site without treating user input as a URL.
+  function routeId(hash) {
+    const id = hash.replace(/-detail$/, '');
+    const current = { portfolio: 'products', challenges: 'services', service: 'web' }[id] || id;
+    return Object.hasOwn(routes, current) ? current : null;
   }
+
+  function address(id) {
+    const route = routes[id];
+    const url = new URL((route === 'home' ? 'index' : route) + '.html', location.href);
+    url.searchParams.set('lang', root.dataset.lang);
+    if (route !== id && id !== 'web') url.hash = id;
+    return url;
+  }
+
+  function redirectLegacy() {
+    const id = routeId(location.hash.slice(1));
+    if (!id || routes[id] === routes[start]) return false;
+    // Both entry points share the services presentation.
+    if (['services', 'digital-web'].includes(routes[start]) &&
+        ['services', 'digital-web'].includes(routes[id])) return false;
+    const url = address(id);
+    url.search = location.search;
+    location.replace(url);
+    return true;
+  }
+
+  language(readLanguage());
+  if (redirectLegacy()) return;
 
   document.addEventListener('DOMContentLoaded', () => {
-    const language = document.querySelector('.language');
-    const display = document.querySelector('.display');
-    const panels = [...display.querySelectorAll('.panel')];
-    const links = [...document.querySelectorAll('.dock a')];
-    const ids = links.map(link => link.hash.slice(1));
-    const single = panels.length === 1;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const wings = [];
-    let current;
-    let position;
-    let drag;
-
-    // Detail pages use the same icon as their parent in the navigation.
-    for (const panel of panels) {
-      if (panel.id === 'home') continue;
-      const section = panel.dataset.parent || panel.id;
-      const icon = links[ids.indexOf(section)]?.querySelector('.icon');
-      const heading = document.getElementById(panel.getAttribute('aria-labelledby'));
-      if (icon && heading) heading.prepend(icon.cloneNode(true));
-    }
-
-    function syncWings() {
-      for (const [i, wing] of wings.entries()) {
-        const source = links[(position + (i ? 1 : -1) + links.length) % links.length];
-        wing.href = source.hash;
-        wing.title = source.querySelector('.lang-' + root.lang).textContent;
-        wing.setAttribute('aria-label', wing.title);
-      }
-    }
+    const slides = all('.slide');
+    const area = $('.slides');
+    const sheet = $('.sheet');
+    const pager = $('.pager');
+    const chooser = $('#chooser');
+    const select = $('#lang');
+    const banner = $('#cookieBanner');
+    let index = -1;
+    let lastWidth;
+    const title = slide => slide.querySelector('h1,h2');
+    const name = slide => title(slide).querySelector('.lang-' + root.dataset.lang).textContent;
+    const current = () => slides[index] || $('#privacy');
+    const step = delta => { if (slides[index + delta]) go(slides[index + delta].id); };
 
     function syncLinks() {
-      const lang = root.lang;
-      language.querySelectorAll('button').forEach(button => {
-        button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
-      });
-      // Keep an explicit language when following internal links, even without storage.
-      document.querySelectorAll('a[href*=".html"]').forEach(link => {
-        const url = new URL(link.href);
-        if (url.origin !== location.origin) return;
-        url.searchParams.set('lang', lang);
-        link.href = url;
-      });
-      syncWings();
-      syncStructuredData(lang);
-    }
-    function restoreLanguage() {
-      const lang = readLanguage();
-      if (lang === root.lang) return;
-      setLanguage(lang);
-      syncLinks();
-    }
-
-    syncLinks();
-    language.querySelectorAll('button').forEach(button => {
-      button.addEventListener('click', () => {
-        const lang = button.dataset.lang;
-        setLanguage(lang);
-        syncLinks();
-        language.open = false;
-        language.querySelector('summary').focus({ preventScroll: true });
-        try { localStorage.setItem('3df-lang', lang); } catch {}
-        const url = new URL(location.href);
-        url.searchParams.set('lang', lang);
-        history.replaceState(history.state, '', url);
-      });
-    });
-
-    // Keep the navigation above the banner as it wraps, expands or closes.
-    const banner = document.getElementById('cookieBanner');
-    if (banner && 'ResizeObserver' in window) {
-      const observer = new ResizeObserver(() => {
-        root.style.setProperty('--cookie-banner-height', banner.offsetHeight + 'px');
-      });
-      observer.observe(banner, { box: 'border-box' });
-    }
-
-    document.addEventListener('click', event => {
-      if (!language.contains(event.target)) language.open = false;
-    });
-    document.addEventListener('focusin', event => {
-      if (!language.contains(event.target)) language.open = false;
-    });
-
-    function routeId(hash) {
-      const id = hash.replace(/-detail$/, '');
-      return id === 'portfolio' ? 'products' : id;
-    }
-
-    // The privacy page may have been opened from any main or detail panel.
-    if (single) {
-      const panel = panels[0];
       const from = routeId(new URLSearchParams(location.search).get('from') || '');
-      const back = panel.querySelector('.back');
-      const details = ['guides', 'audio', 'family', 'web', 'advisory', 'challenges', 'partners', 'program'];
-      if (panel.id === 'privacy' && back && (ids.includes(from) || details.includes(from))) {
-        back.hash = from;
-      }
-    } else {
-      for (const side of ['previous', 'next']) {
-        const wing = document.createElement('a');
-        wing.className = 'wing ' + side;
-        display.parentElement.append(wing);
-        wings.push(wing);
-      }
-    }
-
-    function show(focus = false) {
-      const id = routeId(location.hash.slice(1));
-      const panel = panels.find(el => el.id === id) || panels[0];
-      const section = panel.dataset.parent || panel.id;
-      const back = panel.querySelector('.back');
-      if (!single && back && panel.dataset.parent) {
-        // Follow the visitor's route through related panels. Direct links start
-        // without a history entry, so their back link leads to the overview.
-        const origin = panels.find(el => el.id === history.state?.from && el !== panel);
-        back.href = '#' + (origin?.id || section);
-      }
-      if (current === panel) {
-        if (focus) panel.querySelector('.scroll').focus({preventScroll: true});
-        return;
-      }
-      const last = position;
-      position = ids.indexOf(section);
-      const previous = current;
-      current = panel;
-      for (const el of panels) el.hidden = el !== current;
-      for (const link of links) {
-        if (link.hash === '#' + section) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
-      }
-      syncWings();
-      const scroller = panel.querySelector('.scroll');
-      scroller.scrollTop = 0;
-      if (focus) scroller.focus({preventScroll: true});
-      if (panel.id !== 'privacy') {
-        for (const anchor of document.querySelectorAll('a[href*="privacy.html"]')) {
-          const url = new URL(anchor.href);
-          url.searchParams.set('from', panel.id);
-          anchor.href = url;
+      const back = $('[data-return]');
+      if (back) back.href = address(from && from !== 'privacy' ? from : 'contact');
+      for (const anchor of all('a[data-go]')) {
+        const id = anchor.dataset.go;
+        const url = address(id);
+        if (id === 'privacy') {
+          if (start === 'privacy') url.searchParams.set('from', from || 'contact');
+          else url.searchParams.set('from', current().id);
         }
-      }
-      if (previous && !reduced.matches) {
-        const delta = (position - last + ids.length) % ids.length;
-        const dir = delta === 0 ? (ids.includes(panel.id) ? -1 : 1) : delta <= ids.length / 2 ? 1 : -1;
-        display.getAnimations().forEach(animation => animation.cancel());
-        display.animate([
-          {transform: 'perspective(1150px) translateX(' + dir*6 + '%) rotateY(' + dir*12 + 'deg) scale(.96)'},
-          {transform: 'none'}
-        ], {duration: 480, easing: 'cubic-bezier(.17,.78,.2,1)'});
-        panel.animate([{opacity: .22}, {opacity: 1}], {duration: 280});
+        anchor.href = url.href;
       }
     }
 
-    function go(hash, focus = true) {
-      if (location.hash !== hash) {
-        const url = new URL(location.href);
-        url.searchParams.delete('view');
-        url.hash = hash;
-        history.pushState({from: current.id}, '', url);
-      }
-      show(focus);
+    function controls() {
+      select.value = root.dataset.lang;
+      $('.lang-code').textContent = select.value.toUpperCase();
+      select.setAttribute('aria-label', tr('Språk', 'Språk', 'Language'));
+      if (!pager) return;
+      const section = $('.section-label .lang-' + select.value).textContent;
+      pager.setAttribute('aria-label', tr('Bla i ', 'Bläddra inom ', 'Browse ') + section);
+      const dots = slides.map((page, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot';
+        dot.title = name(page);
+        dot.setAttribute('aria-controls', page.id);
+        dot.setAttribute('aria-label', (i + 1) + ' / ' + slides.length + ' · ' + dot.title);
+        dot.addEventListener('click', () => go(page.id));
+        return dot;
+      });
+      $('.dots').replaceChildren(...dots);
     }
 
-    function step(delta) {
-      const link = links[(position + delta + links.length) % links.length];
-      go(link.hash);
+    // Measure the tallest slide at the current width. The browser can still grow
+    // the page for larger text, without introducing a second vertical scroller.
+    function measure() {
+      if (!pager) return;
+      lastWidth = area.clientWidth;
+      area.style.removeProperty('--content-height');
+      area.classList.add('sizing');
+      slides.forEach(el => el.classList.add('measure'));
+      const height = area.scrollHeight;
+      slides.forEach(el => el.classList.remove('measure'));
+      area.classList.remove('sizing');
+      area.style.setProperty('--content-height', height + 'px');
     }
 
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && language.open) {
-        language.open = false;
-        language.querySelector('summary').focus();
-        return;
+    function show(refresh = false) {
+      const previous = index;
+      const requested = routeId(location.hash.slice(1)) || start;
+      index = slides.findIndex(el => el.id === requested);
+      if (index < 0 && slides.length) index = 0;
+      if (previous === index && !refresh) return;
+      const page = current();
+      slides.forEach(el => el.hidden = el !== page);
+      if (refresh) controls();
+      syncLinks();
+      if (!pager) return;
+
+      $('.prev').disabled = index === 0;
+      $('.next').disabled = index === slides.length - 1;
+      for (const selector of ['.dots button', '.topic-list a']) {
+        all(selector).forEach((el, i) => {
+          if (i === index) el.setAttribute('aria-current', 'step');
+          else el.removeAttribute('aria-current');
+        });
       }
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
-        || event.target.closest('.language, #cookieBanner, input, textarea, select, .table-wrap')) return;
-      if (event.key === 'Escape') {
-        if (current.querySelector('.back')) current.querySelector('.back').click();
-        else document.querySelector('.brand').click();
+      const position = String(index + 1).padStart(2, '0');
+      $('.count').innerHTML = '<b>' + position + '</b> / ' + String(slides.length).padStart(2, '0');
+      if (refresh) measure();
+      if (previous < 0 || previous === index) return;
+
+      const active = document.activeElement;
+      if (!active || active === document.body || active.closest('[hidden]') || active.disabled) {
+        title(page).focus({ preventScroll: true });
+      } else {
+        $('#announce').textContent = name(page) + ' · ' + (index + 1) + ' / ' + slides.length;
       }
-      if (!single && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && page.animate) {
+        const dx = Math.sign(index - previous) * 18;
+        page.getAnimations().forEach(animation => animation.cancel());
+        page.animate([{ opacity: 0, transform: 'translateX(' + dx + 'px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 360, easing: 'cubic-bezier(.18,.68,.23,1)' });
+      }
+      if (sheet.getBoundingClientRect().top < 0) sheet.scrollIntoView({ block: 'start' });
+    }
+
+    function go(id) {
+      if (chooser?.open) chooser.close();
+      if (id === current().id) return;
+      const url = new URL(location.href);
+      url.hash = id === start ? '' : id;
+      history.pushState(null, '', url);
+      show();
+    }
+
+    function restore() {
+      if (redirectLegacy()) return;
+      chooser?.close();
+      const code = readLanguage();
+      const changed = code !== root.dataset.lang;
+      if (changed) language(code);
+      show(changed);
+    }
+
+    select.addEventListener('change', () => {
+      const code = select.value;
+      const url = new URL(location.href);
+      url.searchParams.set('lang', code);
+      history.replaceState(history.state, '', url);
+      try { localStorage.setItem('3df-lang', code); } catch {}
+      language(code);
+      if ($('output')) $('output').textContent = '';
+      show(true);
+    });
+    window.addEventListener('popstate', restore);
+    window.addEventListener('hashchange', restore);
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) { restore(); measure(); }
+    });
+
+    $('.skip').addEventListener('click', event => {
+      event.preventDefault();
+      title(current()).focus();
+    });
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[data-go]');
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      const id = link.dataset.go;
+      // Native links between sections, history entries within a presentation.
+      if (slides.some(el => el.id === id) && !(start === 'web' && link.closest('.dock'))) {
+        event.preventDefault();
+        go(id);
+      }
+    });
+    all('[data-settings]').forEach(button => {
+      button.addEventListener('click', () => window.dfConsent.openPreferences());
+    });
+    $('.copy')?.addEventListener('click', copyAddress);
+
+    function bannerHeight() {
+      root.style.setProperty('--cookie-banner-height', banner.offsetHeight + 'px');
+    }
+    bannerHeight();
+    if ('ResizeObserver' in window) new ResizeObserver(bannerHeight).observe(banner);
+
+    root.classList.add('ready');
+    show(true);
+    if (!pager) return;
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => { if (area.clientWidth !== lastWidth) measure(); }).observe(sheet);
+    }
+    document.fonts.ready.then(measure);
+    window.addEventListener('resize', measure);
+    $('.prev').addEventListener('click', () => step(-1));
+    $('.next').addEventListener('click', () => step(1));
+    $('.index-button').addEventListener('click', () => {
+      chooser.showModal();
+      chooser.querySelector('[aria-current]').focus();
+    });
+    $('[data-close]').addEventListener('click', () => chooser.close());
+    chooser.addEventListener('click', event => {
+      if (event.target !== chooser) return;
+      const r = chooser.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) chooser.close();
+    });
+    window.addEventListener('keydown', event => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || chooser.open ||
+          event.target.closest('select,input,textarea,#cookieBanner')) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         step(event.key === 'ArrowRight' ? 1 : -1);
       }
+      if (event.key === 'Escape' && index > 0) go(slides[0].id);
     });
-
-    // Back and Forward can restore a different language as well as a different panel.
-    window.addEventListener('popstate', () => {
-      restoreLanguage();
-      if (!single) show(true);
-    });
-    window.addEventListener('pageshow', event => {
-      if (event.persisted) restoreLanguage();
-    });
-
-    if (!single) {
-      // WebKit may report different modifier keys on a tap's synthetic click.
-      // Honour the original touch and keep modified mouse and keyboard clicks native.
-      const panelLink = 'a[href^="#"], a[data-panel]';
-      const modified = event => event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
-      let tappedLink;
-      document.addEventListener('pointerdown', event => {
-        tappedLink = event.pointerType === 'touch' && !modified(event)
-          ? event.target.closest(panelLink) : null;
-      });
-      document.addEventListener('pointercancel', () => { tappedLink = null; });
-      document.addEventListener('click', event => {
-        const link = event.target.closest(panelLink);
-        const tap = event.detail > 0 && link === tappedLink;
-        tappedLink = null;
-        if (!link || (!tap && modified(event))) return;
-        event.preventDefault();
-        if (link.hash === '#main') current.querySelector('.scroll').focus();
-        else if (link.matches('.back') && history.state?.from === link.hash.slice(1)) history.back();
-        else go(link.dataset.panel ? '#' + link.dataset.panel : link.hash, event.detail === 0 || current.contains(link));
-      });
-      window.addEventListener('hashchange', () => show(true));
-      enableSwipe();
-    }
-
-    // Keep expanded text visible on the standalone web page as well.
-    display.addEventListener('toggle', event => {
-      const item = event.target;
-      if (!item.open || !item.matches('.folds details')) return;
-      const scroller = item.closest('.scroll');
-      const cutoff = item.getBoundingClientRect().bottom - scroller.getBoundingClientRect().bottom + 22;
-      if (cutoff > 0) scroller.scrollBy({
-        top: Math.min(cutoff, item.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 16),
-        behavior: reduced.matches ? 'instant' : 'smooth'
-      });
-    }, true);
-    show();
-    root.classList.add('interactive');
-
-    // Fade the lower edge only when the pane has more text to scroll to.
-    if ('ResizeObserver' in window) {
-      for (const scroller of display.querySelectorAll('.scroll')) {
-        const update = () => scroller.classList.toggle('more',
-          scroller.scrollHeight > scroller.scrollTop + scroller.clientHeight + 3);
-        const observer = new ResizeObserver(update);
-        observer.observe(scroller);
-        observer.observe(scroller.firstElementChild);
-        scroller.addEventListener('scroll', update, {passive: true});
-      }
-    }
-
-    // Keep native vertical scrolling and pinch zoom on the sheet.
-    function enableSwipe() {
-      let dragged = false;
-      display.addEventListener('dragstart', event => {
-        if (drag) event.preventDefault();
-      });
-      display.addEventListener('pointerdown', event => {
-        if (!event.isPrimary || event.button !== 0) return;
-        dragged = false;
-        if (event.target.closest('input, textarea, select, .table-wrap')) return;
-        // Keep mouse selection native, including drags that start beside the email.
-        if (event.pointerType === 'mouse' &&
-            !event.target.matches('.display, .panel, .scroll, .content:not(.contact), img')) return;
-        event.target.setPointerCapture(event.pointerId);
-        drag = {pointer: event.pointerId, x: event.clientX, y: event.clientY};
-      });
-      display.addEventListener('pointermove', event => {
-        if (drag?.pointer !== event.pointerId) return;
-        const dx = event.clientX - drag.x;
-        const dy = event.clientY - drag.y;
-        if (!dragged) {
-          if (Math.max(Math.abs(dx), Math.abs(dy)) < 10) return;
-          if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
-          dragged = true;
-          display.setAttribute('data-dragging', '');
-        }
-        if (!reduced.matches) {
-          const tilt = Math.max(-1, Math.min(1, dx / display.offsetWidth));
-          display.style.transform = 'perspective(1150px) translateX(' + tilt*15 + '%) rotateY(' + tilt*24 + 'deg)';
-        }
-      });
-      // A native fling can swallow the next tap after a horizontal panel swipe.
-      // Leave vertical scrolling and multi-touch zoom to the browser.
-      display.addEventListener('touchmove', event => {
-        if (drag && dragged && event.touches.length === 1 && event.cancelable) event.preventDefault();
-      }, {passive: false});
-      function end(event) {
-        if (drag?.pointer !== event.pointerId) return;
-        const dx = event.clientX - drag.x;
-        drag = null;
-        display.removeAttribute('data-dragging');
-        display.style.transform = '';
-        if (dragged && event.type === 'pointerup' && Math.abs(dx) > Math.min(65, display.offsetWidth * .14)) {
-          step(dx < 0 ? 1 : -1);
-        }
-      }
-      display.addEventListener('pointerup', end);
-      display.addEventListener('pointercancel', end);
-      display.addEventListener('lostpointercapture', end);
-      display.addEventListener('click', event => {
-        if (dragged && event.detail) {
-          event.preventDefault();
-          event.stopPropagation();
-        }
-      }, true);
-    }
+    gestures(sheet, step);
   });
+
+  async function copyAddress() {
+    const address = $('.email');
+    const status = $('output');
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      status.textContent = tr('E-postadressen er kopiert', 'E-postadressen är kopierad', 'Email address copied');
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(address);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      status.textContent = tr('Adressen er merket. Velg Kopier.', 'Adressen är markerad. Välj Kopiera.', 'Address selected. Choose Copy.');
+    }
+  }
+
+  function gestures(sheet, step) {
+    let touch;
+    let suppressClick = false;
+    sheet.addEventListener('touchstart', event => {
+      touch = event.touches.length === 1 ? event.touches[0] : null;
+      suppressClick = false;
+    }, { passive: true });
+    sheet.addEventListener('touchcancel', () => { touch = null; });
+    sheet.addEventListener('touchend', event => {
+      if (!touch || event.touches.length) return;
+      const dx = touch.clientX - event.changedTouches[0].clientX;
+      const dy = touch.clientY - event.changedTouches[0].clientY;
+      touch = null;
+      if (Math.abs(dx) > Math.max(40, 1.45 * Math.abs(dy))) {
+        suppressClick = true;
+        step(Math.sign(dx));
+      }
+    }, { passive: true });
+    sheet.addEventListener('click', event => {
+      if (suppressClick && event.detail) {
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick = false;
+      }
+    }, true);
+
+    // Treat a trackpad swipe and its momentum events as a single step.
+    let distance = 0;
+    let latest = 0;
+    let locked = false;
+    sheet.addEventListener('wheel', event => {
+      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY) * 1.3) return;
+      event.preventDefault();
+      if (event.timeStamp - latest > 195) {
+        distance = 0;
+        locked = false;
+      }
+      latest = event.timeStamp;
+      if (locked) return;
+      distance += event.deltaX * (event.deltaMode === 1 ? 16 : 1);
+      if (Math.abs(distance) > 52) {
+        step(Math.sign(distance));
+        locked = true;
+      }
+    }, { passive: false });
+  }
 })();

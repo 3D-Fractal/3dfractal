@@ -9,6 +9,7 @@
   var customize = banner.querySelector('.cookie-btn--custom');
   var saved = null;
   var opener = null;
+  var analyticsStarted = false;
 
   /* ── Storage helpers — try localStorage, sessionStorage, cookie ── */
   function getConsent() {
@@ -40,15 +41,32 @@
     } catch (e) {}
   }
 
+  // Never load analytics on a local preview or before an explicit opt-in.
   function applyConsent(obj) {
-    if (typeof gtag === 'function') {
-      gtag('consent', 'update', {
-        analytics_storage:  obj.analytics ? 'granted' : 'denied',
-        ad_storage:         'denied',
-        ad_user_data:       'denied',
+    if (!['3dfractal.no', 'www.3dfractal.no'].includes(location.hostname)) return;
+    var approved = obj.analytics === true;
+    if (!approved && !analyticsStarted) return;
+    var measurement = 'G-PKXDRMNHRP';
+    window['ga-disable-' + measurement] = !approved;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    if (!analyticsStarted) {
+      window.gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
         ad_personalization: 'denied'
       });
     }
+    window.gtag('consent', 'update', { analytics_storage: approved ? 'granted' : 'denied' });
+    if (analyticsStarted) return;
+    analyticsStarted = true;
+    window.gtag('js', new Date());
+    window.gtag('config', measurement);
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurement;
+    document.head.append(script);
   }
 
   function setExpanded(open) {
@@ -85,6 +103,7 @@
 
     customize: function () {
       setExpanded(panel.style.display !== 'block');
+      if (panel.style.display === 'block') analytics.focus();
     },
 
     closePreferences: closePreferences,
@@ -98,8 +117,10 @@
     }
   };
 
-  banner.addEventListener('keydown', function (event) {
+  document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && panel.style.display === 'block') {
+      if (document.querySelector('dialog[open]')) return;
+      event.preventDefault();
       if (!saved && !opener) customize.focus();
       closePreferences();
     }

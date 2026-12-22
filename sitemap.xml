@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://3dfractal.no/</loc>
     <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/"/>
@@ -23,6 +22,48 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/"/>
   </url>
   <url>
+    <loc>https://3dfractal.no/products.html</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/products.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/products.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/products.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/products.html"/>
+  </url>
+  <url>
+    <loc>https://3dfractal.no/products.html?lang=sv</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/products.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/products.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/products.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/products.html"/>
+  </url>
+  <url>
+    <loc>https://3dfractal.no/products.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/products.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/products.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/products.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/products.html"/>
+  </url>
+  <url>
+    <loc>https://3dfractal.no/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/services.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/services.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/services.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/services.html"/>
+  </url>
+  <url>
+    <loc>https://3dfractal.no/services.html?lang=sv</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/services.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/services.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/services.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/services.html"/>
+  </url>
+  <url>
+    <loc>https://3dfractal.no/services.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/services.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/services.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/services.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/services.html"/>
+  </url>
+  <url>
     <loc>https://3dfractal.no/digital-web.html</loc>
     <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/digital-web.html"/>
     <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/digital-web.html?lang=sv"/>
@@ -42,6 +83,69 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/digital-web.html?lang=sv"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/digital-web.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/digital-web.html"/>
+  </url>
+  <url>
+    <loc>https://3dfractal.no/investments.html</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/investments.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/investments.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/investments.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/investments.html"/>
+  </url>
+  <url>
+    <loc>https://3dfractal.no/investments.html?lang=sv</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/investments.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/investments.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/investments.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/investments.html"/>
+  </url>
+  <url>
+    <loc>https://3dfractal.no/investments.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/investments.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/investments.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/investments.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/investments.html"/>
+  </url>
+  <url>
+    <loc>https://3dfractal.no/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/about.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/about.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/about.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/about.html"/>
+  </url>
+  <url>
+    <loc>https://3dfractal.no/about.html?lang=sv</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/about.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/about.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/about.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/about.html"/>
+  </url>
+  <url>
+    <loc>https://3dfractal.no/about.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/about.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/about.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/about.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/about.html"/>
+  </url>
+  <url>
+    <loc>https://3dfractal.no/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/contact.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/contact.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/contact.html"/>
+  </url>
+  <url>
+    <loc>https://3dfractal.no/contact.html?lang=sv</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/contact.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/contact.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/contact.html"/>
+  </url>
+  <url>
+    <loc>https://3dfractal.no/contact.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://3dfractal.no/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://3dfractal.no/contact.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dfractal.no/contact.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dfractal.no/contact.html"/>
   </url>
   <url>
     <loc>https://3dfractal.no/privacy.html</loc>
