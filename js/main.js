@@ -25,7 +25,7 @@
     const theme = preference || (deviceTheme.matches ? 'dark' : 'light');
     const light = theme === 'light';
     root.dataset.theme = theme;
-    $('meta[name="theme-color"]').content = light ? '#edf5fc' : '#020e1f';
+    $('meta[name="theme-color"]').content = light ? '#f4f8fc' : '#020e1f';
     const toggle = $('.theme-toggle');
     if (!toggle) return;
     toggle.title = light

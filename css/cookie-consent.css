@@ -164,22 +164,22 @@ html:not([data-consent="given"]) .cookie-customize-panel {
 .cookie-customize-save .cookie-btn--accept:hover { background: #f0f6ff; }
 
 [data-theme="light"] .cookie-banner {
-  --muted: #203e5b;
-  --ink: #0c2745;
-  --blue: #125788;
-  --line: #42749f55;
-  background: #f4fafffa;
+  --muted: var(--page-text);
+  --ink: inherit;
+  --blue: var(--ice);
+  --line: inherit;
+  background: #f4f8fcfa;
 }
 [data-theme="light"] .cookie-text::before { filter: none; }
 [data-theme="light"] .cookie-btn:is(:hover, [aria-expanded="true"]) {
-  background: #e0effc;
-  border-color: #82a5c7;
+  background: var(--pearl);
+  border-color: var(--steel);
 }
 [data-theme="light"] .cookie-customize-save .cookie-btn--accept {
   background: var(--frost);
   color: var(--on-frost);
 }
-[data-theme="light"] .cookie-customize-save .cookie-btn--accept:hover { background: #073865; }
+[data-theme="light"] .cookie-customize-save .cookie-btn--accept:hover { background: var(--night); }
 
 @media (max-width: 960px) {
   .cookie-btn { min-height: 44px; }
