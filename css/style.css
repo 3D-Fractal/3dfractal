@@ -31,17 +31,14 @@
 }
 
 :root {
-  /* One palette. Each theme assigns the same colours to opposite surfaces. */
+  /* Blue glass at night, silver glass in daylight. */
   --deep: #020914;
   --night: #031225;
   --navy: #061d35;
-  --marine: #123657;
   --glacier: #8ec8f3;
-  --steel: #9dbfdd;
   --mist: #c9ddee;
   --pearl: #e2eef9;
   --snow: #f4f8fc;
-  --frost-white: #f6faff;
 
   color-scheme: dark;
   --canvas: var(--deep);
@@ -66,10 +63,12 @@
   --control-line: #b6dafe59;
   --control-shadow: 0 1px 5px #030a1833, inset 0 1px 1px #d5eaff3b, inset 0 -1px 2px #e2f7ff11;
   --current-tab: linear-gradient(145deg, #bce2ff33, #a2d3ff0f), #37658c33;
+  --tab-shadow: inset 0 0 0 1px var(--divider), inset 0 1px 1px #fff1;
   --title-light: linear-gradient(172deg, #e8f4ff 4%, #a2c9ed 32%, #81b4e2 66%, #c6e6ff 89%);
   --rim: linear-gradient(135deg, #deefffd6, #94c3eb4d 24%, #73a8d067 50%, #beddf79c 81%, #d0edff73);
   --glass: linear-gradient(120deg, #8ec9ff0f, #09223c38 52%, #5ca9e51a);
   --edge: #c0ddff36;
+  --edge-light: linear-gradient(122deg, #fff9, transparent 14%, #aad9ff44 68%, transparent 84%, #fff7);
   --beam: #9fcfff3d;
   --shade: #0113264a;
   --pane-shadow: inset 0 1px 1px #ffffff1f, inset 0 -1px 5px #96cbff0e, 0 5px 24px #00081724;
@@ -86,35 +85,41 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --canvas: var(--snow);
-  --ink: var(--night);
-  --page-text: #09213d;
-  --silver: var(--marine);
-  --ice: #104c87;
-  --line: #12365740;
-  --divider: #12365735;
+  --canvas: #f5f6f7;
+  --steel: #a6b1bd;
+  --pearl: #e8ebef;
+  --ink: #0c1b2e;
+  --page-text: #203044;
+  --silver: #304053;
+  --ice: #214f7d;
+  --line: #182e4838;
+  --divider: #182e4833;
   --emphasis: var(--night);
-  --highlight: #12365712;
+  --highlight: #1e355414;
   --on-frost: var(--snow);
-  --dot: #12365799;
+  --dot: #304053a6;
   --active-dot: var(--night);
-  --viewer: radial-gradient(ellipse 66% 57% at 55% 26%, #4284c49c, transparent 96%),
-    linear-gradient(175deg, var(--pearl), var(--mist) 39%, var(--frost-white) 68%, #bfdef4);
-  --glass: linear-gradient(130deg, #f6fcff70, #f1f8ff47 65%, #deecfa36);
-  --edge: #ffffffa8;
-  --beam: #ffffff61;
-  --shade: #d0e8ff33;
-  --pane-shadow: inset 0 1px 1px #fffa, inset 0 -1px 5px #fff6, 0 8px 25px #092c541c;
+  --viewer: radial-gradient(ellipse 58% 55% at 50% 36%, #85909e, transparent 92%),
+    linear-gradient(155deg, #fff, var(--pearl) 48%, #c8cdd4 70%, var(--canvas) 89%);
+  --glass: linear-gradient(150deg, #fff7, #ffffff4d 28%, #fff8 55%, #f5f7f933 85%, #ffffff2e);
+  --edge: #ffffffbd;
+  --edge-light: linear-gradient(132deg, #fff, transparent 18%, #8393a233 49%, #fff 80%, #78849459);
+  --beam: #ffffff8c;
+  --shade: #7282930f;
+  --pane-shadow: inset 0 1px 2px #fff, inset 0 -1px 3px #fffb,
+    0 1px 2px #17283a1f, 0 14px 38px -9px #1e304033;
   --frost: var(--navy);
-  --primary-face: linear-gradient(150deg, #184c80ef, #0d3662f5 65%, #1f4b73f0);
-  --primary-shadow: 0 3px 9px #0626592b, inset 0 1px 1px #90baf980;
+  --primary-face: linear-gradient(150deg, #304f71, #172e49 65%, #365471);
+  --primary-shadow: 0 3px 9px #1e304033, inset 0 1px 1px #fff5;
   --primary-glass: url("../images/glass-crystal-blue.webp");
   --secondary-glass: url("../images/glass-crystal-ice.webp");
-  --control: linear-gradient(145deg, #fff7, #d2e7fc33), #d6e7ff40;
-  --control-line: #51709173;
-  --control-shadow: 0 2px 5px #1035650c, inset 0 1px 1px #fffa;
-  --current-tab: #204e7f1c;
-  --title-light: linear-gradient(165deg, #041e42 0%, #285e94 44%, #154f80 74%, #1d4b7d);
+  --control: linear-gradient(160deg, #ffffffe5, #ffffff59 50%, #c4ccd457 86%, #f3f5f7ad), #eff1f442;
+  --control-line: #60788f66;
+  --control-shadow: 0 2px 4px #172a3c0a, 0 6px 14px -6px #26385030,
+    inset 0 1px 1px #fff, inset 0 -1px 2px #fffc;
+  --current-tab: var(--control);
+  --tab-shadow: var(--control-shadow);
+  --title-light: linear-gradient(166deg, #132d4d 4%, #476d95 37%, #1a416b 70%, #192e47);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html:not([data-lang="sv"]) .lang-sv, html:not([data-lang="no"]) .lang-no,
@@ -158,14 +163,18 @@ body::after {
   background: radial-gradient(ellipse, #bde1ff6e, #78bafa42 18%, #5693cf19 57%, transparent 71%),
     radial-gradient(ellipse 43% 15% at 53% 48%, #92cdff36, transparent);
 }
+/* Neutralise only the studio lighting. The pieces keep their cobalt reflections. */
 [data-theme="light"] body::before {
   background: var(--studio),
-    radial-gradient(ellipse 45% 43% at 81% 32%, #437ebceb, #78a8d8b8 57%, transparent),
-    linear-gradient(149deg, #d4e4f7, #97bbdd 52%, #c3d9ed 71%, #a6c6e6);
+    radial-gradient(ellipse 42% 55% at 77% 33%, #788ca3c2, #91a0b344 53%, transparent 83%),
+    linear-gradient(149deg, #fff 2%, #e4e7ec 24%, #fff 38%, #e6e8ea 46%, #b1b8c2 67%, #eef0f4 85%, #a6b1bb);
   background-blend-mode: screen, normal, normal;
+  filter: saturate(.46);
 }
 [data-theme="light"] body::after {
-  opacity: .64;
+  opacity: .86;
+  top: -31%;
+  right: -32%;
   background: radial-gradient(ellipse, #ffffff8c, transparent 70%),
     radial-gradient(ellipse 41% 13% at 51% 53%, #ffffffbf, transparent),
     radial-gradient(ellipse 38% 7% at 46% 66%, #ffffff87, transparent);
@@ -245,9 +254,9 @@ header { gap: clamp(9px, 1.2vw, 20px); flex-wrap: wrap; }
   stroke-width: .15;
   stroke-linejoin: round;
 }
-[data-theme="light"] .brand { color: #0c2b53; }
+[data-theme="light"] .brand { color: #10243e; }
 [data-theme="light"] .brand img {
-  filter: saturate(1.1) brightness(.79);
+  filter: saturate(.7) brightness(.76);
 }
 .talk > span:last-child { display: none; }
 .talk, .language, .button, .priv-consent-btn, .theme-toggle, #chess-viewer button {
@@ -361,7 +370,7 @@ main { justify-content: space-between; position: relative; min-width: 0; }
   z-index: -1;
   border-radius: inherit;
   border: 1px solid transparent;
-  background: linear-gradient(122deg, #fff9, transparent 14%, #aad9ff44 68%, transparent 84%, #fff7) border-box;
+  background: var(--edge-light) border-box;
   mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
@@ -412,7 +421,8 @@ main { justify-content: space-between; position: relative; min-width: 0; }
   pointer-events: none;
   z-index: -1;
   background: url("../images/glass-daylight.webp") center 98.5% / 100% 40% no-repeat;
-  opacity: .8;
+  filter: saturate(.3) contrast(1.17);
+  opacity: .68;
   mask-image: linear-gradient(transparent 59.5%, #000 67% 83%, transparent 99%),
     linear-gradient(90deg, transparent, #000 18% 82%, transparent);
   mask-composite: intersect;
@@ -782,6 +792,7 @@ output {
 }
 .dock::before { opacity: .55; }
 [data-theme="dark"] .dock { background-color: #04182a70; }
+[data-theme="light"] .dock { background: linear-gradient(133deg, #fff6, #fafcfe37 64%, #fff6); }
 .dock a {
   color: var(--silver);
   display: flex;
@@ -800,7 +811,7 @@ output {
   color: var(--ink);
   font-weight: 760;
   background: var(--current-tab);
-  box-shadow: inset 0 0 0 1px var(--divider), inset 0 1px 1px #fff1;
+  box-shadow: var(--tab-shadow);
 }
 .dock a[aria-current] .icon { stroke-width: 1.9; color: var(--ice); }
 
@@ -818,7 +829,7 @@ dialog {
 }
 dialog::backdrop { background: #010918ac; backdrop-filter: blur(6px); }
 [data-theme="light"] #chooser {
-  --glass: linear-gradient(120deg, var(--frost-white), var(--pearl));
+  --glass: linear-gradient(120deg, #fff, var(--pearl));
   --rim: linear-gradient(150deg, #fff, var(--steel));
   box-shadow: 0 16px 55px #0312253d;
 }
@@ -928,11 +939,12 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
   }
   body:has(.cookie-banner.is-open) { --floor: 16%; }
   [data-theme="light"] body::before {
-    background: var(--studio), radial-gradient(ellipse 76% 30% at 56% 16%, #347cbeaa, transparent),
-      linear-gradient(169deg, #eef6ff, #b5d3ee 27%, #c7ddf2 48%, #bad4ed 89%);
+    background: var(--studio), radial-gradient(ellipse 72% 23% at 51% 21%, #667b92d1, transparent),
+      linear-gradient(158deg, #fff 2%, #c6cdd5 22%, #fafbfc 47%, #d5dae0 70%, #bbc4cd 89%, #f4f5f7);
     background-blend-mode: screen, normal, normal;
   }
   body::after { top: -3%; right: -24%; width: 98%; height: 19%; }
+  [data-theme="light"] body::after { top: -5%; right: -24%; }
   [data-theme="dark"] .sheet { background-color: #03182c4d; }
 }
 

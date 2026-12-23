@@ -168,9 +168,9 @@ html:not([data-consent="given"]) .cookie-customize-panel {
   --ink: inherit;
   --blue: var(--ice);
   --line: inherit;
-  background: #f4f8fcfa;
+  background: var(--canvas);
 }
-[data-theme="light"] .cookie-text::before { filter: none; }
+[data-theme="light"] .cookie-text::before { filter: saturate(.5) brightness(.8); }
 [data-theme="light"] .cookie-btn:is(:hover, [aria-expanded="true"]) {
   background: var(--pearl);
   border-color: var(--steel);
