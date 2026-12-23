@@ -1,7 +1,20 @@
+/* Static faces keep Manrope's button labels legible in WebKit as well. */
 @font-face {
   font-family: Manrope;
-  src: url(../fonts/manrope-latin-wght-normal.woff2) format('woff2');
-  font-weight: 200 800;
+  src: url(../fonts/manrope-latin-500.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(../fonts/manrope-latin-650.woff2) format('woff2');
+  font-weight: 650;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(../fonts/manrope-latin-760.woff2) format('woff2');
+  font-weight: 760;
   font-display: swap;
 }
 @font-face {
@@ -47,18 +60,22 @@
   --viewer: radial-gradient(ellipse, #092646, var(--night) 60%, var(--deep));
   --frost: var(--mist);
   --pill: var(--navy);
-  --primary-glass: url("../images/glass-silver-ice.webp");
-  --secondary-glass: url("../images/glass-silver-navy.webp");
+  --primary-glass: url("../images/glass-crystal-ice.webp");
+  --secondary-glass: url("../images/glass-crystal-night.webp");
   --round-glass: url("../images/glass-round-navy.webp");
-  --button-shadow: 0 2px 3px #000a1791, 0 8px 15px -4px #00061170;
+  --button-shadow: 0 2px 2px #000611e6, 0 6px 12px #00061187;
   --control: linear-gradient(142deg, #1236578c, #0312257a 60%, #153856a3);
   --rim: linear-gradient(135deg, #deefffd6, #94c3eb4d 24%, #73a8d067 50%, #beddf79c 81%, #d0edff73);
-  --glass: linear-gradient(135deg, #0d2c47a3, #04193366 32%, #03152bb8 70%, #0c2a4370);
+  --glass: linear-gradient(145deg, #0e253879, #02102291 38%, #041527cf 70%, #12345280);
+  --edge: #98ceff;
+  --reflection: #b8deff;
+  --beam: #9ccfff66;
+  --shade: #031223bc;
   --width: min(90vw, 1610px);
   --wrap: var(--width);
   --cookie-banner-height: 0px;
   scroll-padding-block: 12px calc(12px + var(--cookie-banner-height));
-  font: 475 100%/1.5 Manrope, Arial, sans-serif;
+  font: 500 100%/1.5 Manrope, Arial, sans-serif;
   color: var(--ink);
   background: var(--canvas);
   -webkit-font-smoothing: antialiased;
@@ -69,9 +86,9 @@
   color-scheme: light;
   --canvas: var(--snow);
   --ink: var(--night);
-  --page-text: var(--marine);
+  --page-text: #09213d;
   --silver: var(--marine);
-  --ice: color-mix(in srgb, var(--blue) 73%, var(--night));
+  --ice: #063e9a;
   --line: #12365740;
   --divider: #12365735;
   --emphasis: var(--night);
@@ -81,13 +98,17 @@
   --active-dot: var(--night);
   --viewer: radial-gradient(ellipse 66% 57% at 55% 26%, #4284c49c, transparent 96%),
     linear-gradient(175deg, var(--pearl), var(--mist) 39%, var(--frost-white) 68%, #bfdef4);
-  --glass: linear-gradient(133deg, #ffffffb0, #f4f8fc63 40%, #f4f8fc8c 65%, #c9ddee4f);
+  --glass: linear-gradient(136deg, #e1eef941, #ecf6ff83 54%, #d6e6fa5c);
+  --edge: #fff;
+  --reflection: #fff;
+  --beam: #ffffffba;
+  --shade: #b1ceeb8f;
   --frost: var(--navy);
   --pill: var(--mist);
-  --primary-glass: url("../images/glass-champagne-navy.webp");
-  --secondary-glass: url("../images/glass-champagne-ice.webp");
+  --primary-glass: url("../images/glass-crystal-blue.webp");
+  --secondary-glass: url("../images/glass-crystal-ice.webp");
   --round-glass: url("../images/glass-round-ice.webp");
-  --button-shadow: 0 2px 3px #0a254626, 0 8px 15px -4px #16374c33;
+  --button-shadow: 0 2px 3px #0a254638, 0 9px 14px -4px #24598957;
   --control: linear-gradient(144deg, #ffffffad, #f4f8fc4f 53%, #d8eefe97);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -118,29 +139,27 @@ body::before, body::after {
 }
 body::before {
   inset: 0;
-  background: radial-gradient(ellipse 41% 39% at 76% 66%, #12365777, transparent 80%),
-    radial-gradient(ellipse 67% 100% at 77% 46%, var(--navy) 0, var(--night) 52%, var(--deep) 100%);
+  background: radial-gradient(ellipse 54% 26% at 60% 85%, #21538254, transparent),
+    radial-gradient(ellipse 65% 95% at 79% 40%, #0a2440, var(--night) 55%, var(--deep));
 }
 body::after {
-  width: 88%;
-  height: 34%;
-  top: 0;
-  right: -19%;
-  transform: rotate(-33deg);
-  background: radial-gradient(ellipse, #77c0fd26, #2782ce14 39%, transparent 69%);
+  width: 86%;
+  height: 57%;
+  top: -28%;
+  right: -35%;
+  transform: rotate(-31deg);
+  background: radial-gradient(ellipse, #bde1ff6e, #78bafa42 18%, #5693cf19 57%, transparent 71%),
+    radial-gradient(ellipse 43% 15% at 53% 48%, #92cdff36, transparent);
 }
 [data-theme="light"] body::before {
-  background: radial-gradient(ellipse 45% 44% at 82% 27%, #4284c4bc, #77aad97d 48%, transparent 96%),
-    radial-gradient(ellipse 52% 24% at 77% 60%, #fff 7%, transparent),
-    radial-gradient(ellipse 48% 54% at 18% 52%, #c4dbedcc, transparent),
-    linear-gradient(156deg, var(--frost-white), var(--pearl) 41%, var(--snow) 63%, var(--mist) 94%);
+  background: radial-gradient(ellipse 44% 11% at 79% 68%, #f8fcff9e, transparent),
+    radial-gradient(ellipse 49% 45% at 84% 37%, #4781bddd, #78a9d8b8 57%, transparent),
+    linear-gradient(149deg, #d9e8f9, #a7c6e3 45%, #d2e3f6 65%, #b2cfea);
 }
 [data-theme="light"] body::after {
-  top: 5%;
-  right: 6%;
-  height: 19%;
-  width: 83%;
-  background: radial-gradient(ellipse, #ffffffce, #ffffff72 30%, transparent 70%);
+  background: radial-gradient(ellipse, #ffffff8c, transparent 70%),
+    radial-gradient(ellipse 41% 13% at 51% 53%, #ffffffbf, transparent),
+    radial-gradient(ellipse 38% 7% at 46% 66%, #ffffff87, transparent);
 }
 
 h1, h2, h3, p, ol, ul, figure { margin: 0; }
@@ -243,26 +262,32 @@ header { gap: clamp(9px, 1.2vw, 20px); flex-wrap: wrap; }
 }
 .talk, .language { font-size: clamp(.92rem, 1.15vw, 1.18rem); white-space: nowrap; }
 .talk {
-  background: var(--control);
-  border-color: #b3d4f17a;
-  box-shadow: inset 0 1px 1px #ffffff21, inset 0 -2px 8px #84b9ee1c;
+  border-radius: 9px;
+  background: radial-gradient(circle at 2% 90%, #f7fcffde, transparent 4%),
+    radial-gradient(circle at 98% 9%, #f7fcffde, transparent 4%), var(--control);
+  border-color: #ecf7ffce #b2d9fb9c #afd6f9b3;
+  box-shadow: inset 0 0 0 2px #143d6091, inset 0 0 0 3px #b5deff59,
+    inset 0 -3px 8px #84b9ee40, 0 2px 5px #000e232e;
 }
 [data-theme="light"] .talk {
-  border-color: #f5fcffbf #4c759b4a #38506c4a #fff9;
-  box-shadow: inset 0 1px 2px #fff9, inset 0 -2px 6px #ffffff77, 0 2px 6px #09254114;
+  border-color: #fff;
+  box-shadow: inset 0 0 0 2px #5a92c364, inset 0 0 0 3px #ffffffdc,
+    inset 0 -3px 9px #fff9, 0 3px 5px #12365726;
 }
-/* Stretch the centre of the artwork while keeping the curved glass ends intact. */
-.button {
-  border-image: var(--secondary-glass) 0 14% fill / 0 min(44%, clamp(30px, 4.9cqw, 43px));
+/* Scale only the centre so the cut corners keep their angle across languages. */
+.button, .priv-consent-btn {
+  border-radius: 12px;
+  border-image: var(--secondary-glass) 0 9% fill / 0 min(30%, clamp(20px, 3.35cqw, 30px));
   background: var(--pill) padding-box;
   box-shadow: var(--button-shadow);
 }
-.button.primary { border-image-source: var(--primary-glass); }
-.primary, .priv-consent-btn {
+.button.primary, .priv-consent-btn {
+  border-image-source: var(--primary-glass);
   background: var(--frost) padding-box;
   color: var(--on-frost);
   font-weight: 745;
 }
+.primary-actions .button { position: relative; }
 #chess-viewer button, .arrows button {
   background: var(--round-glass) center / 100% 100% no-repeat border-box, var(--pill) padding-box;
   box-shadow: 0 3px 8px #04132526;
@@ -307,16 +332,19 @@ header { gap: clamp(9px, 1.2vw, 20px); flex-wrap: wrap; }
 main { justify-content: space-between; position: relative; min-width: 0; }
 .sheet, .dock, dialog {
   border: 1px solid transparent;
-  box-shadow: inset 1px 1px 1px #f1faff26, inset 0 -3px 18px #76bfff1e, 0 16px 55px #00061747;
   position: relative;
   isolation: isolate;
 }
 .sheet, .dock {
+  --bevel: 3px;
   background: var(--glass);
-  border-color: #afd7fa7a;
-  border-top-color: #e4f5ffad;
-  border-left-color: #bfdcf592;
+  border-color: #beddf7ba;
+  border-top-color: #e4f5ffed;
+  box-shadow: inset 0 0 0 1px #020e22d9, inset 0 0 0 var(--bevel) #19477673,
+    inset 0 0 0 calc(var(--bevel) + 1px) #99cfff5e,
+    inset 0 -5px 22px #72b3ed21, 0 3px 3px #010b18ad, 0 18px 50px #020c1833;
 }
+/* Thin bands of reflected light along the cut edges of the glass. */
 .sheet::before, .dock::before {
   content: "";
   position: absolute;
@@ -324,13 +352,28 @@ main { justify-content: space-between; position: relative; min-width: 0; }
   pointer-events: none;
   z-index: -1;
   border-radius: inherit;
-  border: 1px solid transparent;
-  background: linear-gradient(117deg, #fff, #b3cbe791 12%, transparent 32% 66%, #b5d3fc63 86%, #f6fbffbf) border-box;
+  border: calc(var(--bevel) + 1px) solid transparent;
+  background:
+    radial-gradient(ellipse 7% 5px at 27% 0, #fff 15%, var(--edge) 24%, #228aff99 47%, transparent),
+    radial-gradient(ellipse 14% 5px at 70% 0, #fff 17%, transparent),
+    radial-gradient(ellipse 7px 9% at 0 37%, #fff 7%, var(--edge) 21%, #278fff88 38%, transparent),
+    radial-gradient(ellipse 6px 7% at 100% 22%, #fff 7%, #4eb5ff6b 41%, transparent),
+    radial-gradient(ellipse 12% 6px at 20% 100%, #fff 12%, #439fffdd 29%, transparent),
+    radial-gradient(ellipse 18% 6px at 61% 100%, #fff 11%, var(--edge) 19%, transparent),
+    radial-gradient(ellipse 10% 6px at 91% 100%, #fff 6%, #69bdffba 25%, transparent),
+    linear-gradient(130deg, #478dcd 1%, #fff 2%, transparent 3% 96%, #fff 98%, #619fda 99%),
+    linear-gradient(45deg, #71bcff 1%, #fff 2.6%, transparent 3.7% 95%, #fff 98%, #599de0 99%);
+  background-origin: border-box;
   mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
 .sheet {
-  width: 61%;
+  width: 60%;
+  background: radial-gradient(ellipse 12px 8% at 0 37%, var(--beam), transparent),
+    radial-gradient(ellipse 13% 14px at 70% 0, var(--beam), transparent),
+    linear-gradient(133deg, #e2f3ff04, transparent 24%, var(--shade) 49%, transparent 51.5% 53%, var(--shade) 75%),
+    radial-gradient(ellipse 47% 55% at 100% -6%, var(--beam), transparent),
+    var(--glass);
   min-width: 0;
   flex: none;
   container-type: inline-size;
@@ -338,38 +381,42 @@ main { justify-content: space-between; position: relative; min-width: 0; }
   display: grid;
   grid-template-rows: auto 1fr auto;
   grid-template-columns: minmax(0, 1fr);
-  min-height: clamp(460px, min(61dvh, 39vw), 640px);
+  min-height: clamp(460px, min(58.6dvh, 39vw), 640px);
   touch-action: pan-y pinch-zoom;
 }
-.sheet::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(123deg, #c9ddee08, transparent 27% 57%, #d8efff06 58%, transparent 77%),
-    radial-gradient(ellipse 80% 55% at 94% -5%, #8fcfff16, transparent 84%),
-    radial-gradient(ellipse 70% 46% at 5% 0%, #e2f3ff09, transparent 79%);
-  pointer-events: none;
+/* The top third of the reflection texture is empty. Align the glints to each base. */
+@supports (mask-mode: luminance) {
+  .sheet::after, .dock::after, .primary-actions .button::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    pointer-events: none;
+    background: var(--reflection);
+    mask: url("../images/glass-reflection.webp") center bottom / 103% 147% no-repeat;
+    mask-mode: luminance;
+    filter: drop-shadow(0 2px 3px var(--reflection));
+  }
+  .sheet::after { height: min(18cqw, 11dvh, 110px); }
+  .dock::after { height: calc(var(--page-bottom) - 1px); opacity: .78; }
+  .primary-actions .button::after { height: min(6cqw, 44px); opacity: .81; }
 }
 [data-theme="light"] :is(.sheet, .dock) {
-  border-color: #fff #739bc159 #5684b662 #ffffffd4;
-  box-shadow: inset 1px 1px 2px #fff, inset 0 -3px 11px #ffffff94,
-    0 0 0 1px #12365718, 0 2px 5px #12365708, 0 18px 36px -18px #1236574a;
+  border-color: #fff;
+  box-shadow: inset 0 0 0 1px #fffe, inset 0 0 0 var(--bevel) #548ec884,
+    inset 0 0 0 calc(var(--bevel) + 1px) #fff,
+    inset 0 0 8px #fffd, 0 3px 4px #20559066, 0 20px 36px -18px #32679766;
 }
-[data-theme="light"] :is(.sheet, .dock)::before {
-  background: linear-gradient(117deg, #fff, #f5d6a7a3 14%, #fff7 25%, transparent 40% 70%, #dab4839e 89%, #fff) border-box;
-}
-[data-theme="light"] .sheet::after {
-  background: linear-gradient(123deg, #ffedcf30 6%, transparent 29% 59%, #ffffff29 60%, transparent 74%),
-    radial-gradient(ellipse 79% 61% at 0% 0%, #fff7e674, transparent),
-    radial-gradient(ellipse 77% 50% at 96% -7%, #ffffff9c, transparent);
+@media (min-width: 1131px) and (min-height: 800px) and (orientation: landscape) {
+  main { padding-bottom: 3dvh; }
+  .landing::after { height: min(20cqw, 16dvh, 155px); }
+  .hero .copy-block { padding-top: 1.1cqw; }
+  .signature { left: .5%; top: 1.2dvh; }
 }
 .signature {
   position: relative;
   display: grid;
   place-items: center;
-  width: 39%;
+  width: 40%;
   flex: none;
   pointer-events: none;
   user-select: none;
@@ -377,24 +424,24 @@ main { justify-content: space-between; position: relative; min-width: 0; }
 .signature::before {
   content: "";
   position: absolute;
-  inset: 46% -3% -2%;
-  background: radial-gradient(ellipse, #3487cf2e, transparent 68%);
+  width: 100%;
+  aspect-ratio: 1;
+  background: radial-gradient(ellipse 49% 38% at 50% 39%, #000b1dbb 33%, transparent);
   z-index: -1;
 }
-/* Scale the floor reflections with the square board image, including in the viewer. */
+/* The floor occupies the bottom 40% of the original square board image.
+   Keep both at the same scale, including when the board is enlarged. */
 [data-theme="light"] .signature::before,
 [data-theme="light"] #chess-viewer::before {
   content: "";
   position: absolute;
-  inset: auto;
   aspect-ratio: 1;
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(ellipse 2.3% 11% at 50.4% 81%, #fff 8%, transparent),
-    radial-gradient(ellipse 2.5% 10% at 19.2% 70%, #ffffffeb, transparent),
-    radial-gradient(ellipse 2.5% 10% at 81.6% 70%, #ffffffeb, transparent),
-    radial-gradient(ellipse 41% 7% at 50% 73%, #235b922e, transparent),
-    radial-gradient(ellipse 49% 17% at 50% 76%, #72a6d3ad, transparent);
+  background: url("../images/glass-daylight.webp") center 98.5% / 100% 40% no-repeat;
+  mask-image: linear-gradient(transparent 59.5%, #000 67% 83%, transparent 99%),
+    linear-gradient(90deg, transparent, #000 18% 82%, transparent);
+  mask-composite: intersect;
 }
 .chess, #chess-viewer img {
   mix-blend-mode: lighten;
@@ -405,7 +452,7 @@ main { justify-content: space-between; position: relative; min-width: 0; }
 [data-theme="light"] :is(.chess, #chess-viewer img) {
   mix-blend-mode: normal;
   filter: brightness(1.06);
-  opacity: .9;
+  opacity: .97;
   -webkit-mask: url(chess-mask.svg?v=2) center / contain no-repeat;
   mask: url(chess-mask.svg?v=2) center / contain no-repeat;
 }
@@ -549,16 +596,18 @@ h1 em, h2 em { font-weight: 400; font-style: normal; color: var(--ice); }
   line-height: 1.42;
   max-width: 27em;
   margin-top: 1.14em;
-  font-weight: 430;
-  letter-spacing: -.02em;
 }
 .primary-actions { gap: 2.15cqw; margin-top: 4.7cqw; flex-wrap: wrap; }
+@container (min-width: 616px) {
+  .primary-actions { gap: 3.2cqw; }
+  .hero .button { padding-inline: 1.52em; font-size: min(2.46cqw, 1.4rem); }
+}
 .button, .priv-consent-btn {
   min-height: clamp(48px, 7.45cqw, 66px);
   font-size: clamp(.94rem, 2.32cqw, 1.3rem);
   padding-inline: 1.6em;
 }
-.hero .button { min-width: 34%; }
+.hero .button { min-width: 35.8%; }
 .text-link {
   display: inline-flex;
   color: var(--ice);
@@ -721,11 +770,12 @@ output {
 .arrows .icon { width: min(1.4rem, 28px); height: min(1.4rem, 28px); }
 .arrows button:disabled { opacity: .34; cursor: default; }
 .dock {
+  --bevel: 1px;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(4px, 1vw, 24px);
   padding: 6px 1.4vw;
-  border-radius: 24px;
+  border-radius: 20px;
 }
 .dock a {
   display: flex;
@@ -737,23 +787,21 @@ output {
   font-size: clamp(.875rem, 1.15vw, 1.18rem);
   line-height: 1.2;
   letter-spacing: -.02em;
-  border-radius: 18px;
+  border-radius: 13px;
 }
 .dock a .icon { width: 1.55em; height: 1.45em; }
 .dock a[aria-current] {
   color: var(--on-frost);
   font-weight: 745;
-  background: linear-gradient(150deg, var(--frost-white), #cedfee 30%, var(--steel) 74%, #bfdef4);
-  box-shadow: inset 0 1px 2px #fff9, inset 0 -2px 6px #eefaff69, 0 4px 12px #00102754;
-}
-[data-theme="light"] .dock a[aria-current] {
-  background: linear-gradient(150deg, #315f89, var(--marine) 32%, var(--navy) 78%, #214d78);
-  box-shadow: inset 0 0 0 1px #dbbd8fcf, inset 0 1px 2px #fffffff7, inset 0 -2px 6px #8ec8f340, 0 3px 9px #12365728;
+  background: var(--frost) padding-box;
+  border-image: var(--primary-glass) 0 9% fill / 0 min(24%, 23px);
+  box-shadow: 0 2px 5px #00102735;
 }
 .dock a[aria-current] .icon { stroke-width: 1.9; }
 
 /* Section contents dialog */
 dialog {
+  box-shadow: inset 1px 1px 1px #f1faff26, inset 0 -3px 18px #76bfff1e, 0 16px 55px #00061747;
   width: min(92vw, 520px);
   max-height: 88dvh;
   padding: 24px;
@@ -868,7 +916,7 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
     object-fit: contain;
     transform: translateY(3.5%);
   }
-  .signature::before { inset: 43% 0 -9%; }
+  [data-theme="dark"] .signature::before { width: auto; height: 113%; }
   body::before {
     background: radial-gradient(ellipse 86% 49% at 61% 35%, #0b3153 0, #031225 55%, #020914 100%);
   }
@@ -876,8 +924,9 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
     background: radial-gradient(ellipse 71% 23% at 56% 16%, #4284c495, transparent),
       linear-gradient(168deg, var(--frost-white), var(--mist) 18%, var(--snow) 34%, var(--mist) 61%, var(--pearl) 92%);
   }
-  body::after { right: -24%; width: 98%; height: 19%; }
-  [data-theme="light"] body::after { right: 47%; width: 85%; height: 13%; }
+  body::after { top: -3%; right: -24%; width: 98%; height: 19%; }
+  .sheet { --bevel: 2px; }
+  .sheet::after { height: 3.4dvh; }
 }
 
 @container (max-width: 615px) {
@@ -1054,6 +1103,7 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
 }
 @container (max-width: 18rem) {
   .primary-actions { grid-template-columns: minmax(0, 1fr); }
+  .primary-actions .button::after { content: none; }
   .button, .contact-info .button, .priv-consent-btn { padding-inline: .5em; }
   .pager .count { display: none; }
   .sheet-head { gap: 0; }
