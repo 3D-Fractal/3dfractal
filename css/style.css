@@ -62,8 +62,8 @@
   --control: linear-gradient(153deg, #c5e3ff30, #a0d1f90a 60%, #85b9ee29), #37557528;
   --control-line: #b6dafe59;
   --control-shadow: 0 1px 5px #030a1833, inset 0 1px 1px #d5eaff3b, inset 0 -1px 2px #e2f7ff11;
-  --current-tab: linear-gradient(145deg, #bce2ff33, #a2d3ff0f), #37658c33;
-  --tab-shadow: inset 0 0 0 1px var(--divider), inset 0 1px 1px #fff1;
+  --accent-glass: linear-gradient(145deg, #bce2ff33, #a2d3ff0f), #37658c33;
+  --accent-shadow: inset 0 0 0 1px var(--divider), inset 0 1px 1px #fff1;
   --title-light: linear-gradient(172deg, #e8f4ff 4%, #a2c9ed 32%, #81b4e2 66%, #c6e6ff 89%);
   --rim: linear-gradient(135deg, #deefffd6, #94c3eb4d 24%, #73a8d067 50%, #beddf79c 81%, #d0edff73);
   --glass: linear-gradient(120deg, #8ec9ff0f, #09223c38 52%, #5ca9e51a);
@@ -117,8 +117,11 @@
   --control-line: #60788f66;
   --control-shadow: 0 2px 4px #172a3c0a, 0 6px 14px -6px #26385030,
     inset 0 1px 1px #fff, inset 0 -1px 2px #fffc;
-  --current-tab: var(--control);
-  --tab-shadow: var(--control-shadow);
+  --sapphire: #073977;
+  --accent-ink: #082854;
+  --accent-glass: linear-gradient(155deg, #ffffffaf 2%, #d8edfd57 39%, #8eb0d855 84%, #eef8ffb3), #d7eafd85;
+  --accent-shadow: inset 0 1px 2px #fff, inset 0 -1px 2px #fffc,
+    0 2px 4px #122d540f, 0 6px 14px -6px #21457742;
   --title-light: linear-gradient(166deg, #132d4d 4%, #476d95 37%, #1a416b 70%, #192e47);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -254,10 +257,11 @@ header { gap: clamp(9px, 1.2vw, 20px); flex-wrap: wrap; }
   stroke-width: .15;
   stroke-linejoin: round;
 }
-[data-theme="light"] .brand { color: #10243e; }
+[data-theme="light"] .brand { color: var(--sapphire); }
 [data-theme="light"] .brand img {
-  filter: saturate(.7) brightness(.76);
+  filter: saturate(1.85) hue-rotate(7deg) brightness(.91);
 }
+[data-theme="light"] .brand svg { fill-opacity: .84; }
 .talk > span:last-child { display: none; }
 .talk, .language, .button, .priv-consent-btn, .theme-toggle, #chess-viewer button {
   display: inline-flex;
@@ -289,6 +293,15 @@ header { gap: clamp(9px, 1.2vw, 20px); flex-wrap: wrap; }
   backdrop-filter: blur(6px);
 }
 .talk { --radius: 15px; }
+/* A faint reflection is always visible on the two light-theme home actions. */
+[data-theme="light"] .primary-actions {
+  --control: var(--accent-glass);
+  --control-line: #6080a984;
+  --control-shadow: var(--accent-shadow);
+  --glint-rest: .38;
+  --glint-active: .7;
+  color: var(--accent-ink);
+}
 .button.primary, .priv-consent-btn {
   --glint: var(--primary-glass);
   background: var(--primary-face);
@@ -306,11 +319,11 @@ header { gap: clamp(9px, 1.2vw, 20px); flex-wrap: wrap; }
   pointer-events: none;
   border-image: var(--glint) 0 9% fill / 0 22px / 2px;
   clip-path: inset(0 round var(--radius));
-  opacity: 0;
+  opacity: var(--glint-rest, 0);
   transition: opacity .22s ease;
 }
 :is(.button, .talk, .priv-consent-btn):is(:active, :focus-visible)::before {
-  opacity: .44;
+  opacity: var(--glint-active, .44);
 }
 .theme-toggle { color: var(--silver); font-size: 1.04rem; }
 .theme-toggle, #chess-viewer button {
@@ -808,12 +821,12 @@ output {
 }
 .dock a .icon { width: 1.55em; height: 1.45em; }
 .dock a[aria-current] {
-  color: var(--ink);
+  color: var(--accent-ink, var(--ink));
   font-weight: 760;
-  background: var(--current-tab);
-  box-shadow: var(--tab-shadow);
+  background: var(--accent-glass);
+  box-shadow: var(--accent-shadow);
 }
-.dock a[aria-current] .icon { stroke-width: 1.9; color: var(--ice); }
+.dock a[aria-current] .icon { stroke-width: 1.9; color: var(--sapphire, var(--ice)); }
 
 /* Section contents dialog */
 dialog {
@@ -889,7 +902,7 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
 .legal > a { display: inline-flex; align-items: center; }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.button, .talk, .priv-consent-btn):hover::before { opacity: .44; }
+  :is(.button, .talk, .priv-consent-btn):hover::before { opacity: var(--glint-active, .44); }
   #chess-viewer button:hover { filter: brightness(1.07); }
   .index-button:hover, .text-link:hover, .shortcuts a:hover, .email:hover, .legal > *:hover {
     color: var(--emphasis);
