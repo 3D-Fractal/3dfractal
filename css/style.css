@@ -353,12 +353,13 @@ main { justify-content: space-between; position: relative; min-width: 0; }
   mask-image: radial-gradient(ellipse closest-side, #000 85%, transparent);
   max-width: none;
 }
-/* The same photograph has a navy backdrop. Reveal the light page through
-   the spaces between the boards without changing the pieces or the crop. */
+/* The light theme uses the same board, with translucent glass and softer shadows. */
 [data-theme="light"] :is(.chess, #chess-viewer img) {
   mix-blend-mode: normal;
-  -webkit-mask: url(chess-mask.svg) center / contain no-repeat;
-  mask: url(chess-mask.svg) center / contain no-repeat;
+  filter: brightness(1.06);
+  opacity: .9;
+  -webkit-mask: url(chess-mask.svg?v=2) center / contain no-repeat;
+  mask: url(chess-mask.svg?v=2) center / contain no-repeat;
 }
 .chess {
   width: min(117%, 71dvh, 720px);

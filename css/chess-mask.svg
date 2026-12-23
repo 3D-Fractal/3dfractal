@@ -5,8 +5,8 @@
     <linearGradient id="floor" gradientUnits="userSpaceOnUse" x1="0" y1="-36" x2="0" y2="218">
       <stop stop-color="white" stop-opacity="0"/>
       <stop offset=".1" stop-color="white" stop-opacity=".06"/>
-      <stop offset=".17" stop-color="white" stop-opacity=".31"/>
-      <stop offset=".34" stop-color="white" stop-opacity=".15"/>
+      <stop offset=".17" stop-color="white" stop-opacity=".25"/>
+      <stop offset=".34" stop-color="white" stop-opacity=".12"/>
       <stop offset="1" stop-color="white" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="151" x2="1106">
@@ -17,12 +17,22 @@
     </linearGradient>
     <filter id="edge"><feGaussianBlur stdDeviation=".75"/></filter>
     <mask id="sides"><rect width="1254" height="1254" fill="url(#fade)"/></mask>
+    <!-- Let more light through the supports and bevels than the pieces. -->
+    <mask id="glass" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
+      <rect width="1254" height="1254" fill="white"/>
+      <path fill="none" stroke="black" stroke-opacity=".43" stroke-width="46"
+        d="M243 312V544 M243 585V808 M632 398V640 M632 684V924 M1014 309V535 M1014 580V800"/>
+      <path fill="black" fill-opacity=".21" d="
+        M212 274 632 365 1043 270 V307 L632 403 212 309Z
+        M212 546 632 654 1043 538 V575 L632 688 212 582Z
+        M212 811 632 940 1043 802 V845 L632 984 212 849Z"/>
+    </mask>
   </defs>
   <g mask="url(#sides)">
     <path fill="url(#floor)" transform="matrix(1 .306 0 1 107 810)" d="M0 -36H526V218H0Z"/>
     <path fill="url(#floor)" transform="matrix(-1 .318 0 1 1157 805)" d="M0 -36H524V218H0Z"/>
   </g>
-  <path fill="white" fill-rule="evenodd" filter="url(#edge)" d="
+  <path fill="white" fill-rule="evenodd" filter="url(#edge)" mask="url(#glass)" d="
     M212 277 L215 273 267 262 Q267 253 276 250 Q270 244 278 240 L282 201
     274 197 V181 L282 178 285 181 287 176 H297 V181 H302 V176 H312 L314 180 318 177 324 180
     V197 L316 202 320 240 Q328 244 323 250 L326 251 380 240
