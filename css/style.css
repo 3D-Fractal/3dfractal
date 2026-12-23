@@ -219,7 +219,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Shared controls and site header */
 header, main, .section-label, .index-button, .sheet-head, .pager, .arrows, .dots,
-.email-line, .dialog-top, .legal, .primary-actions {
+.email-line, .dialog-top, .legal {
   display: flex;
   align-items: center;
 }
@@ -597,16 +597,21 @@ h1 em, h2 em { font-weight: 400; font-style: normal; color: var(--ice); }
   max-width: 27em;
   margin-top: 1.14em;
 }
-.primary-actions { gap: clamp(8px, 2.3cqw, 22px); margin-top: 4.7cqw; flex-wrap: wrap; }
+.primary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2.3cqw, 22px);
+  max-width: max(63cqw, 25rem);
+  margin-top: 4.7cqw;
+}
 @container (min-width: 616px) {
-  .hero .button { padding-inline: 1.72em; font-size: clamp(1rem, 2.38cqw, 1.35rem); }
+  .hero .button { padding-inline: 1em; font-size: clamp(1rem, 2.38cqw, 1.35rem); }
 }
 .button, .priv-consent-btn {
   min-height: clamp(48px, 7.45cqw, 66px);
   font-size: clamp(.94rem, 2.32cqw, 1.3rem);
   padding-inline: 1.6em;
 }
-.hero .button { min-width: 31%; }
 .text-link {
   display: inline-flex;
   color: var(--ice);
@@ -945,7 +950,7 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
   }
   .hero h1 { font-size: 13cqw; }
   .hero .button {
-    padding-inline: 1.24em;
+    padding-inline: .6em;
     min-height: 48px;
     font-size: clamp(.875rem, 3.3cqw, 1.08rem);
   }
@@ -1013,11 +1018,11 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
   .hero { padding: 6.5cqw; }
   .hero h1 { font-size: 15cqw; line-height: 1.02; }
   .hero .copy-block p { font-size: clamp(1rem, 4.55cqw, 1.2rem); line-height: 1.45; }
-  .primary-actions { display: grid; grid-template-columns: 1.22fr 1fr; margin-top: 6cqw; }
+  .primary-actions { margin-top: 6cqw; }
   .hero .button {
-    font-size: clamp(.8rem, 3.93cqw, 1.08rem);
+    font-size: clamp(.8rem, 3.8cqw, 1.08rem);
     min-height: 46px;
-    padding-inline: .38em;
+    padding-inline: .25em;
   }
   .slide:has(.visual) { grid-template-columns: 1fr; gap: 3.4cqw; }
   .slide:has(.visual) h2 { font-size: clamp(1.65rem, 7.8cqw, 2.75rem); }
@@ -1051,6 +1056,7 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
 }
 
 @media (max-width: 345px) {
+  .primary-actions { margin-inline: -2cqw; }
   .pager.long { margin-inline: 1.33cqw; }
 }
 
@@ -1100,7 +1106,7 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
   .hero em { display: inline; }
   .hero .copy-block p { font-size: .96rem; margin-top: .65em; }
   .primary-actions { margin-top: 1em; }
-  .hero .button { min-height: 44px; font-size: .86rem; padding-inline: 1em; }
+  .hero .button { min-height: 44px; font-size: clamp(.8rem, 4.1cqw, .86rem); padding-inline: .3em; }
   .chess, .signature::before { width: min(110%, 57dvh); }
   .zoom-chess { width: min(94%, 49dvh); }
   .sheet-head { padding-top: .3rem; }
