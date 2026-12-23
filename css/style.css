@@ -64,10 +64,10 @@
 :root[data-theme="light"] {
   color-scheme: light;
   --canvas: var(--snow);
-  --ink: var(--deep);
-  --page-text: var(--navy);
+  --ink: var(--night);
+  --page-text: var(--marine);
   --silver: var(--marine);
-  --ice: color-mix(in srgb, var(--blue) 68%, var(--night));
+  --ice: color-mix(in srgb, var(--blue) 73%, var(--night));
   --line: #12365740;
   --divider: #12365735;
   --emphasis: var(--night);
@@ -75,11 +75,12 @@
   --on-frost: var(--snow);
   --dot: #12365799;
   --active-dot: var(--night);
-  --viewer: radial-gradient(ellipse, var(--frost-white), var(--pearl) 60%, var(--mist));
-  --glass: linear-gradient(135deg, #f6faffd6, #f4f8fc80 32%, #f4f8fcbc 70%, #bfdef470);
-  --pill: linear-gradient(142deg, #f6faffdb, #f4f8fc7a 60%, #cedfeea3);
-  --frost: linear-gradient(150deg, #153856, var(--navy) 30%, var(--night) 74%, var(--marine));
-  --inlay: inset 0 1px 2px #8ec8f380, inset 0 -2px 6px #8ec8f326, 0 4px 12px #03122535;
+  --viewer: radial-gradient(ellipse 66% 57% at 55% 26%, #4284c49c, transparent 96%),
+    linear-gradient(175deg, var(--pearl), var(--mist) 39%, var(--frost-white) 68%, #bfdef4);
+  --glass: linear-gradient(133deg, #ffffffb0, #f4f8fc63 40%, #f4f8fc8c 65%, #c9ddee4f);
+  --pill: linear-gradient(144deg, #ffffffeb, #f4f8fc78 58%, #bfdef489);
+  --frost: linear-gradient(150deg, #315f89, var(--marine) 32%, var(--navy) 78%, #214d78);
+  --inlay: inset 0 1px 2px #8ec8f3ac, inset 0 -2px 8px #8ec8f338, 0 4px 10px #12365724;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html:not([data-lang="sv"]) .lang-sv, html:not([data-lang="no"]) .lang-no,
@@ -121,11 +122,17 @@ body::after {
   background: radial-gradient(ellipse, #77c0fd26, #2782ce14 39%, transparent 69%);
 }
 [data-theme="light"] body::before {
-  background: radial-gradient(ellipse 41% 39% at 76% 66%, #9dbfdd55, transparent 80%),
-    radial-gradient(ellipse 67% 100% at 77% 46%, var(--frost-white) 0, var(--pearl) 52%, var(--mist) 100%);
+  background: radial-gradient(ellipse 45% 44% at 82% 27%, #4284c4bc, #77aad97d 48%, transparent 96%),
+    radial-gradient(ellipse 52% 24% at 77% 60%, #fff 7%, transparent),
+    radial-gradient(ellipse 48% 54% at 18% 52%, #c4dbedcc, transparent),
+    linear-gradient(156deg, var(--frost-white), var(--pearl) 41%, var(--snow) 63%, var(--mist) 94%);
 }
 [data-theme="light"] body::after {
-  background: radial-gradient(ellipse, #ffffffaa, #f4f8fc5c 39%, transparent 69%);
+  top: 5%;
+  right: 6%;
+  height: 19%;
+  width: 83%;
+  background: radial-gradient(ellipse, #ffffffce, #ffffff72 30%, transparent 70%);
 }
 
 h1, h2, h3, p, ol, ul, figure { margin: 0; }
@@ -244,8 +251,8 @@ header { gap: clamp(9px, 1.2vw, 20px); flex-wrap: wrap; }
 [data-theme="dark"] .theme-toggle svg:last-child,
 [data-theme="light"] .theme-toggle svg:first-child { display: none; }
 [data-theme="light"] :is(.talk, .secondary, .theme-toggle, #chess-viewer button) {
-  border-color: #12365740;
-  box-shadow: inset 0 1px 1px #fff, inset 0 -2px 9px #9dbfdd40, 0 3px 10px #03122510;
+  border-color: #12365736;
+  box-shadow: inset 0 1px 2px #fff, inset 0 -1px 5px #9dbfdd54, 0 3px 7px #1236570c;
 }
 [data-theme="light"] :is(.primary, .language, .dock a[aria-current], .priv-consent-btn) { border-color: var(--marine); }
 .language {
@@ -321,15 +328,16 @@ main { justify-content: space-between; position: relative; min-width: 0; }
   pointer-events: none;
 }
 [data-theme="light"] :is(.sheet, .dock) {
-  border-color: #ffffffce #9dbfdd84 #9dbfddce #ffffffce;
-  box-shadow: inset 1px 1px 1px #fff, inset 0 -3px 18px #ffffff87, 0 16px 55px #03122520;
+  border-color: #fff #739bc159 #5684b662 #ffffffd4;
+  box-shadow: inset 1px 1px 2px #fff, inset 0 -3px 11px #ffffff94,
+    0 0 0 1px #12365718, 0 2px 5px #12365708, 0 18px 36px -18px #1236574a;
 }
 [data-theme="light"] :is(.sheet, .dock)::before {
-  background: linear-gradient(117deg, #fff, transparent 19%, transparent 76%, #f4f8fcdb) border-box;
+  background: linear-gradient(117deg, #fff, transparent 28%, transparent 60%, #f6faffb8 90%, transparent) border-box;
 }
 [data-theme="light"] .sheet::after {
-  background: radial-gradient(ellipse 86% 59% at 88% -7%, #8ec8f32e, transparent 75%),
-    linear-gradient(119deg, #ffffff56, transparent 34%);
+  background: linear-gradient(123deg, #ffffff42 6%, transparent 27%, transparent 59%, #ffffff22 59.9%, transparent 74%),
+    radial-gradient(ellipse 77% 50% at 96% -7%, #ffffff9c, transparent);
 }
 .signature {
   position: relative;
@@ -347,7 +355,21 @@ main { justify-content: space-between; position: relative; min-width: 0; }
   background: radial-gradient(ellipse, #3487cf2e, transparent 68%);
   z-index: -1;
 }
-[data-theme="light"] .signature::before { background: radial-gradient(ellipse, #12365718, transparent 68%); }
+/* Scale the floor reflections with the square board image, including in the viewer. */
+[data-theme="light"] .signature::before,
+[data-theme="light"] #chess-viewer::before {
+  content: "";
+  position: absolute;
+  inset: auto;
+  aspect-ratio: 1;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(ellipse 2.3% 11% at 50.4% 81%, #fff 8%, transparent),
+    radial-gradient(ellipse 2.5% 10% at 19.2% 70%, #ffffffeb, transparent),
+    radial-gradient(ellipse 2.5% 10% at 81.6% 70%, #ffffffeb, transparent),
+    radial-gradient(ellipse 41% 7% at 50% 73%, #235b922e, transparent),
+    radial-gradient(ellipse 49% 17% at 50% 76%, #72a6d3ad, transparent);
+}
 .chess, #chess-viewer img {
   mix-blend-mode: lighten;
   mask-image: radial-gradient(ellipse closest-side, #000 85%, transparent);
@@ -361,7 +383,7 @@ main { justify-content: space-between; position: relative; min-width: 0; }
   -webkit-mask: url(chess-mask.svg?v=2) center / contain no-repeat;
   mask: url(chess-mask.svg?v=2) center / contain no-repeat;
 }
-.chess {
+.chess, [data-theme="light"] .signature::before {
   width: min(117%, 71dvh, 720px);
   position: absolute;
 }
@@ -410,7 +432,7 @@ html:has(#chess-viewer[open]) { overflow: hidden; }
   cursor: zoom-out;
 }
 #chess-viewer[open] { display: flex; align-items: center; justify-content: center; }
-#chess-viewer img {
+#chess-viewer img, [data-theme="light"] #chess-viewer::before {
   width: min(134vw, 110dvh, 1600px);
   translate: 0 5%;
   flex: none;
@@ -785,7 +807,7 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
   :root { --width: 92vw; }
   .sheet { width: 63%; min-height: clamp(412px, 55dvh, 555px); }
   .signature { width: 37%; }
-  .chess { width: min(117%, 69dvh); }
+  .chess, [data-theme="light"] .signature::before { width: min(117%, 69dvh); }
 }
 
 @media (max-width: 950px) {
@@ -805,7 +827,7 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
   .signature { order: -1; width: 100%; height: clamp(146px, 27dvh, 380px); }
   .zoom-chess { height: 100%; width: auto; min-width: 140px; max-width: 96%; aspect-ratio: 1.22; }
   .zoom-chess .icon { bottom: 10%; }
-  .chess {
+  .chess, [data-theme="light"] .signature::before {
     width: auto;
     height: 120%;
     max-width: 95%;
@@ -817,9 +839,11 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
     background: radial-gradient(ellipse 86% 49% at 61% 35%, #0b3153 0, #031225 55%, #020914 100%);
   }
   [data-theme="light"] body::before {
-    background: radial-gradient(ellipse 86% 49% at 61% 35%, var(--frost-white) 0, var(--pearl) 55%, var(--mist) 100%);
+    background: radial-gradient(ellipse 71% 23% at 56% 16%, #4284c495, transparent),
+      linear-gradient(168deg, var(--frost-white), var(--mist) 18%, var(--snow) 34%, var(--mist) 61%, var(--pearl) 92%);
   }
   body::after { right: -24%; width: 98%; height: 19%; }
+  [data-theme="light"] body::after { right: 47%; width: 85%; height: 13%; }
 }
 
 @container (max-width: 615px) {
@@ -966,7 +990,7 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
   .hero .copy-block p { font-size: .96rem; margin-top: .65em; }
   .primary-actions { margin-top: 1em; }
   .hero .button { min-height: 44px; font-size: .86rem; padding-inline: 1em; }
-  .chess { width: min(110%, 57dvh); }
+  .chess, [data-theme="light"] .signature::before { width: min(110%, 57dvh); }
   .zoom-chess { width: min(94%, 49dvh); }
   .sheet-head { padding-top: .3rem; }
   .pager { padding: 0; min-height: 48px; }
@@ -999,7 +1023,7 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
 /* Let the text change independently of the common header and signature. */
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: no-preference) {
-  #chess-viewer[open] img { animation: enlarge .25s ease-out; }
+  #chess-viewer[open] img, [data-theme="light"] #chess-viewer[open]::before { animation: enlarge .25s ease-out; }
   .slides { view-transition-name: presentation; }
   ::view-transition-group(root) { animation-duration: .18s; }
   ::view-transition-group(presentation) { animation-duration: .36s; }
