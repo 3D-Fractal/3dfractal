@@ -61,10 +61,20 @@ function link(id, inner, style = '', active = false) {
   return `<a href="${href}" data-go="${id}"${style ? ' class="' + style + '"' : ''}${active ? ' aria-current="page"' : ''}>${inner}</a>`;
 }
 
+// Use the original letter outlines without the fine reflections inside them.
+const brand = `<img src="icons/brand.svg?v=5" width="80" height="80" alt="3D Fractal">
+      <svg viewBox="78 0 282 80" aria-hidden="true">
+        <linearGradient id="wordmark" x2="0" y2="1">
+          <stop stop-color="currentColor"/>
+          <stop offset="1" stop-color="var(--wordmark-end)"/>
+        </linearGradient>
+        <use href="icons/wordmark.svg?v=5#letters" fill="url(#wordmark)"/>
+      </svg>`;
+const talk = `<span>${text('Snakk med oss|Prata med oss|Talk to us')}</span><span>${text(sections.contact)}</span>`;
 const header = `<a class="skip" href="#main">${text('Gå til innholdet|Till innehållet|Skip to content')}</a>
   <header>
-    ${link('home', '<img src="icons/wordmark.svg?v=5" width="360" height="80" alt="3D Fractal">', 'brand')}
-    ${link('contact', text('Snakk med oss|Prata med oss|Talk to us'), 'talk')}
+    ${link('home', brand, 'brand')}
+    ${link('contact', talk, 'talk')}
     <button type="button" class="theme-toggle">${sun}${moon}</button>
     <label class="language">
       <span class="sr">${text('Språk|Språk|Language')}</span>
@@ -256,8 +266,8 @@ function page(route) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${head(route)}
-  <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-300-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=24">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-${section === 'home' ? 400 : 300}-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=25">
   <link rel="stylesheet" href="css/cookie-consent.css?v=7">
   <script id="routes" type="application/json">${JSON.stringify(targets)}</script>
   <script src="js/main.js?v=15"></script>

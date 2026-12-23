@@ -83,7 +83,7 @@
   }
   </script>
   <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-300-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=24">
+  <link rel="stylesheet" href="css/style.css?v=25">
   <link rel="stylesheet" href="css/cookie-consent.css?v=7">
   <script id="routes" type="application/json">{"privacy":"privacy","home":"home","products":"products","guides":"products","audio":"products","family":"products","idea":"products","services":"services","advisory":"services","strategy":"services","change":"services","development":"services","ai":"services","web":"digital-web","partners":"services","talk":"services","investments":"investments","capital":"investments","accelerate":"investments","opportunity":"investments","about":"about","experience":"about","program":"about","architecture":"about","perspectives":"about","personal":"about","contact":"contact"}</script>
   <script src="js/main.js?v=15"></script>
@@ -91,8 +91,15 @@
 <body>
   <a class="skip" href="#main"><span class="lang-no">Gå til innholdet</span><span class="lang-sv">Till innehållet</span><span class="lang-en">Skip to content</span></a>
   <header>
-    <a href="index.html#home" data-go="home" class="brand"><img src="icons/wordmark.svg?v=5" width="360" height="80" alt="3D Fractal"></a>
-    <a href="contact.html#contact" data-go="contact" class="talk"><span class="lang-no">Snakk med oss</span><span class="lang-sv">Prata med oss</span><span class="lang-en">Talk to us</span></a>
+    <a href="index.html#home" data-go="home" class="brand"><img src="icons/brand.svg?v=5" width="80" height="80" alt="3D Fractal">
+      <svg viewBox="78 0 282 80" aria-hidden="true">
+        <linearGradient id="wordmark" x2="0" y2="1">
+          <stop stop-color="currentColor"/>
+          <stop offset="1" stop-color="var(--wordmark-end)"/>
+        </linearGradient>
+        <use href="icons/wordmark.svg?v=5#letters" fill="url(#wordmark)"/>
+      </svg></a>
+    <a href="contact.html#contact" data-go="contact" class="talk"><span><span class="lang-no">Snakk med oss</span><span class="lang-sv">Prata med oss</span><span class="lang-en">Talk to us</span></span><span><span class="lang-no">Kontakt</span><span class="lang-sv">Kontakt</span><span class="lang-en">Contact</span></span></a>
     <button type="button" class="theme-toggle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></svg></button>
     <label class="language">
       <span class="sr"><span class="lang-no">Språk</span><span class="lang-sv">Språk</span><span class="lang-en">Language</span></span>
