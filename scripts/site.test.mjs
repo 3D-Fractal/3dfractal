@@ -18,6 +18,23 @@ test('Every section has a starting slide and an address for each language', () =
   }
 });
 
+test('Both palettes have responsive chess images and a full-size viewer wherever the board appears', () => {
+  for (const route of pages) {
+    const html = read(file(route));
+    assert.match(html, /class="theme-toggle"/);
+    const board = route !== 'privacy';
+    assert.equal(html.includes('aria-controls="chess-viewer"'), board);
+    assert.equal(html.includes('<dialog id="chess-viewer"'), board);
+    if (!board) continue;
+    for (const theme of ['', '-light']) {
+      const path = 'images/glass-chess' + theme;
+      assert.ok(html.includes(`${path}-640.webp 640w, ${path}.webp 1254w`));
+      assert.ok(html.includes(`="${path}.webp"`));
+      for (const size of ['-640', '']) assert.ok(existsSync(new URL(path + size + '.webp', root)));
+    }
+  }
+});
+
 for (const route of pages) {
   const html = read(file(route));
   test(route + ' has consistent metadata, unique IDs, and working local targets', () => {

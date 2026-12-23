@@ -71,8 +71,8 @@ export const policy = `<h1 tabindex="-1" id="privacy-title"><svg class="icon" vi
         E-post: <a href="mailto:info@3dfractal.no">info@3dfractal.no</a><br>
         Land: Norge</p>
 
-        <h2>2. Informasjonskapsler vi bruker</h2>
-        <p>Vi bruker kun informasjonskapsler du aktivt godtar. Som standard er all sporing deaktivert.</p>
+        <h2>2. Informasjonskapsler og lokal lagring</h2>
+        <p>Nettleseren husker språket og fargetemaet du velger. Som standard er all sporing deaktivert.</p>
 
         <div class="table-wrap" tabindex="0">
         <table class="priv-table">
@@ -82,6 +82,7 @@ export const policy = `<h1 tabindex="-1" id="privacy-title"><svg class="icon" vi
           <tbody>
             <tr><td>3df-consent</td><td>3D Fractal</td><td>Lagrer ditt samtykkevalg</td><td>Inntil du sletter det</td></tr>
             <tr><td>3df-lang</td><td>3D Fractal</td><td>Husker valgt språk</td><td>Inntil du sletter det</td></tr>
+            <tr><td>3df-theme</td><td>3D Fractal</td><td>Husker lyst eller mørkt tema</td><td>Til du velger enhetens tema eller sletter innstillingen</td></tr>
             <tr><td>_ga, _ga_*</td><td>Google Analytics</td><td>Anonym trafikkanalyse</td><td>2 år</td></tr>
           </tbody>
         </table>
@@ -124,8 +125,8 @@ export const policy = `<h1 tabindex="-1" id="privacy-title"><svg class="icon" vi
         E-post: <a href="mailto:info@3dfractal.no">info@3dfractal.no</a><br>
         Land: Norge</p>
 
-        <h2>2. Cookies vi använder</h2>
-        <p>Vi använder endast cookies som du aktivt godkänner. Som standard är all spårning inaktiverad.</p>
+        <h2>2. Cookies och lokal lagring</h2>
+        <p>Webbläsaren kommer ihåg det språk och färgtema du väljer. Som standard är all spårning inaktiverad.</p>
 
         <div class="table-wrap" tabindex="0">
         <table class="priv-table">
@@ -135,6 +136,7 @@ export const policy = `<h1 tabindex="-1" id="privacy-title"><svg class="icon" vi
           <tbody>
             <tr><td>3df-consent</td><td>3D Fractal</td><td>Sparar ditt samtycke</td><td>Tills du raderar det</td></tr>
             <tr><td>3df-lang</td><td>3D Fractal</td><td>Kommer ihåg valt språk</td><td>Tills du raderar det</td></tr>
+            <tr><td>3df-theme</td><td>3D Fractal</td><td>Kommer ihåg ljust eller mörkt tema</td><td>Tills du väljer enhetens tema eller raderar inställningen</td></tr>
             <tr><td>_ga, _ga_*</td><td>Google Analytics</td><td>Anonym trafikanalys</td><td>2 år</td></tr>
           </tbody>
         </table>
@@ -176,8 +178,8 @@ export const policy = `<h1 tabindex="-1" id="privacy-title"><svg class="icon" vi
         <p>3D Fractal AS is the data controller for personal data collected through this website.<br>
         Email: <a href="mailto:info@3dfractal.no">info@3dfractal.no</a><br>
         Country: Norway</p>
-        <h2>2. Cookies we use</h2>
-        <p>We only use cookies you actively consent to. By default, all tracking is disabled.</p>
+        <h2>2. Cookies and local storage</h2>
+        <p>Your browser remembers the language and colour theme you select. By default, all tracking is disabled.</p>
 
         <div class="table-wrap" tabindex="0">
         <table class="priv-table">
@@ -187,6 +189,7 @@ export const policy = `<h1 tabindex="-1" id="privacy-title"><svg class="icon" vi
           <tbody>
             <tr><td>3df-consent</td><td>3D Fractal</td><td>Stores your consent choice</td><td>Until you delete it</td></tr>
             <tr><td>3df-lang</td><td>3D Fractal</td><td>Remembers selected language</td><td>Until you delete it</td></tr>
+            <tr><td>3df-theme</td><td>3D Fractal</td><td>Remembers your choice of light or dark mode</td><td>Until you select the device theme or clear the setting</td></tr>
             <tr><td>_ga, _ga_*</td><td>Google Analytics</td><td>Anonymous traffic analysis</td><td>2 years</td></tr>
           </tbody>
         </table>

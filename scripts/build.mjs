@@ -44,6 +44,10 @@ const svg = path => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><p
 const arrow = svg('M4 12h16m-7-7 7 7-7 7');
 const back = svg('M20 12H4l7-7m-7 7 7 7');
 const external = svg('M5 19 19 5M5 5h14v14');
+const sun = svg('M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5');
+const moon = svg('M21 14A9.2 9.2 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z');
+const expand = svg('M14 4h6v6m0-6-6.5 6.5M10 20H4v-6m0 6 6.5-6.5');
+const close = svg('M6 6l12 12M6 18 18 6');
 const calendar = svg('M5 5h14a2 2 0 0 1 2 2v13H3V7a2 2 0 0 1 2-2ZM7 3v4M17 3v4M3 10h18m-13 5 3 3 5-5');
 const address = 'info@3dfractal.no';
 
@@ -61,6 +65,7 @@ const header = `<a class="skip" href="#main">${text('Gå til innholdet|Till inne
   <header>
     ${link('home', '<img src="icons/wordmark.svg?v=5" width="360" height="80" alt="3D Fractal">', 'brand')}
     ${link('contact', text('Snakk med oss|Prata med oss|Talk to us'), 'talk')}
+    <button type="button" class="theme-toggle">${sun}${moon}</button>
     <label class="language">
       <span class="sr">${text('Språk|Språk|Language')}</span>
       <select id="lang">
@@ -72,12 +77,27 @@ const header = `<a class="skip" href="#main">${text('Gå til innholdet|Till inne
     </label>
   </header>`;
 
+const chessSizes = '(orientation: portrait) min(88vw,38vh), min(43vw,740px)';
 const chess = `<div class="signature">
-      <img class="chess" src="images/glass-chess-640.webp"
-        srcset="images/glass-chess-640.webp 640w, images/glass-chess.webp 1254w"
-        sizes="(orientation: portrait) min(88vw,38vh), min(43vw,740px)"
-        width="1254" height="1254" alt="" fetchpriority="high">
+      <picture>
+        <source media="not all" srcset="images/glass-chess-light-640.webp 640w, images/glass-chess-light.webp 1254w" sizes="${chessSizes}">
+        <img class="chess" src="images/glass-chess-640.webp"
+          srcset="images/glass-chess-640.webp 640w, images/glass-chess.webp 1254w" sizes="${chessSizes}"
+          width="1254" height="1254" alt="" loading="lazy" fetchpriority="high">
+      </picture>
+      <button type="button" class="zoom-chess" aria-haspopup="dialog" aria-controls="chess-viewer">
+        <span class="sr">${text('Forstørr sjakkbrettet|Förstora schackbrädet|Enlarge the chessboard')}</span>${expand}
+      </button>
     </div>`;
+
+const viewer = `<dialog id="chess-viewer" aria-labelledby="chess-title">
+    <h2 class="sr" id="chess-title">${text('Sjakkbrett i glass på tre nivåer|Schackbräde i glas i tre nivåer|Three-level glass chessboard')}</h2>
+    <picture>
+      <source media="not all" srcset="images/glass-chess-light.webp">
+      <img width="1254" height="1254" alt="" loading="lazy" src="images/glass-chess.webp">
+    </picture>
+    <button type="button" autofocus>${close}<span class="sr">${text('Lukk|Stäng|Close')}</span></button>
+  </dialog>`;
 
 const mail = {
   no: ['Kort samtale med 3D Fractal', 'Hei!', 'Jeg vil gjerne ta en kort prat om …', 'Passer det for dere …?'],
@@ -104,6 +124,7 @@ function contact(label) {
           <div class="legal">
             ${link('privacy', text('Personvern|Integritetspolicy|Privacy policy'))}
             <button type="button" data-settings>${text('Cookieinnstillinger|Cookieinställningar|Cookie settings')}</button>
+            <button type="button" class="theme-reset" hidden>${text('Følg enhetens fargetema|Följ enhetens färgtema|Use device theme')}</button>
           </div>
         </div>`;
 }
@@ -215,7 +236,7 @@ function chooser(section) {
   <dialog id="chooser" aria-labelledby="chooser-title">
     <div class="dialog-top">
       <h2 id="chooser-title">${text(sections[section])}</h2>
-      <button type="button" data-close>${svg('M6 6l12 12M6 18 18 6')}<span class="sr">${text('Lukk|Stäng|Close')}</span></button>
+      <button type="button" data-close>${close}<span class="sr">${text('Lukk|Stäng|Close')}</span></button>
     </div>
     <div class="topic-list">
       ${links.join('\n      ')}
@@ -236,10 +257,10 @@ function page(route) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${head(route)}
   <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-300-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=23">
-  <link rel="stylesheet" href="css/cookie-consent.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=24">
+  <link rel="stylesheet" href="css/cookie-consent.css?v=7">
   <script id="routes" type="application/json">${JSON.stringify(targets)}</script>
-  <script src="js/main.js?v=14"></script>
+  <script src="js/main.js?v=15"></script>
 </head>
 <body>
   ${header}
@@ -250,6 +271,7 @@ ${head(route)}
     ${nav.join('\n    ')}
   </nav>
   ${chooser(section)}
+  ${section === 'privacy' ? '' : viewer}
   ${consent}
   <script src="js/cookie-consent.js?v=6"></script>
 </body>

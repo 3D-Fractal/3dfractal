@@ -24,3 +24,7 @@ to verify metadata, anchors and links. The deployed site does not need Node.
 For a quick review, open `/?lang=sv`, `/products.html?lang=no#audio` and
 `/services.html?lang=en#ai`. Check the arrow keys, swipe, slide chooser,
 language selector, browser history and cookie preferences before publishing.
+Check both device colour schemes and the header theme switch. Manual choices
+persist locally in `3df-theme`. Use Contact to resume following the device.
+Open the chessboard on a detail slide and check that closing it with a tap
+or Escape keeps the same slide selected.

@@ -76,16 +76,17 @@
   }
   </script>
   <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-300-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=23">
-  <link rel="stylesheet" href="css/cookie-consent.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=24">
+  <link rel="stylesheet" href="css/cookie-consent.css?v=7">
   <script id="routes" type="application/json">{"privacy":"privacy","home":"home","products":"products","guides":"products","audio":"products","family":"products","idea":"products","services":"services","advisory":"services","strategy":"services","change":"services","development":"services","ai":"services","web":"digital-web","partners":"services","talk":"services","investments":"investments","capital":"investments","accelerate":"investments","opportunity":"investments","about":"about","experience":"about","program":"about","architecture":"about","perspectives":"about","personal":"about","contact":"contact"}</script>
-  <script src="js/main.js?v=14"></script>
+  <script src="js/main.js?v=15"></script>
 </head>
 <body>
   <a class="skip" href="#main"><span class="lang-no">Gå til innholdet</span><span class="lang-sv">Till innehållet</span><span class="lang-en">Skip to content</span></a>
   <header>
     <a href="index.html#home" data-go="home" class="brand"><img src="icons/wordmark.svg?v=5" width="360" height="80" alt="3D Fractal"></a>
     <a href="contact.html#contact" data-go="contact" class="talk"><span class="lang-no">Snakk med oss</span><span class="lang-sv">Prata med oss</span><span class="lang-en">Talk to us</span></a>
+    <button type="button" class="theme-toggle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></svg></button>
     <label class="language">
       <span class="sr"><span class="lang-no">Språk</span><span class="lang-sv">Språk</span><span class="lang-en">Language</span></span>
       <select id="lang">
@@ -117,16 +118,22 @@
           <div class="legal">
             <a href="privacy.html#privacy" data-go="privacy"><span class="lang-no">Personvern</span><span class="lang-sv">Integritetspolicy</span><span class="lang-en">Privacy policy</span></a>
             <button type="button" data-settings><span class="lang-no">Cookieinnstillinger</span><span class="lang-sv">Cookieinställningar</span><span class="lang-en">Cookie settings</span></button>
+            <button type="button" class="theme-reset" hidden><span class="lang-no">Følg enhetens fargetema</span><span class="lang-sv">Följ enhetens färgtema</span><span class="lang-en">Use device theme</span></button>
           </div>
         </div>
       </article>
     </div>
     </section>
     <div class="signature">
-      <img class="chess" src="images/glass-chess-640.webp"
-        srcset="images/glass-chess-640.webp 640w, images/glass-chess.webp 1254w"
-        sizes="(orientation: portrait) min(88vw,38vh), min(43vw,740px)"
-        width="1254" height="1254" alt="" fetchpriority="high">
+      <picture>
+        <source media="not all" srcset="images/glass-chess-light-640.webp 640w, images/glass-chess-light.webp 1254w" sizes="(orientation: portrait) min(88vw,38vh), min(43vw,740px)">
+        <img class="chess" src="images/glass-chess-640.webp"
+          srcset="images/glass-chess-640.webp 640w, images/glass-chess.webp 1254w" sizes="(orientation: portrait) min(88vw,38vh), min(43vw,740px)"
+          width="1254" height="1254" alt="" loading="lazy" fetchpriority="high">
+      </picture>
+      <button type="button" class="zoom-chess" aria-haspopup="dialog" aria-controls="chess-viewer">
+        <span class="sr"><span class="lang-no">Forstørr sjakkbrettet</span><span class="lang-sv">Förstora schackbrädet</span><span class="lang-en">Enlarge the chessboard</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6.5 6.5M10 20H4v-6m0 6 6.5-6.5"/></svg>
+      </button>
     </div>
   </main>
   <nav class="dock" aria-label="3D Fractal">
@@ -137,6 +144,14 @@
     <a href="about.html#about" data-go="about"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M1.5 21v-2a6 6 0 0 1 6-5h3a6 6 0 0 1 6 5v2zM16 4a3.5 3.5 0 0 1 0 7m3 4a5 5 0 0 1 3 4.5V21h-2"/></svg><span class="lang-no">Om oss</span><span class="lang-sv">Om oss</span><span class="lang-en">About us</span></a>
     <a href="contact.html#contact" data-go="contact" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.2" width="21" height="15.6" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span class="lang-no">Kontakt</span><span class="lang-sv">Kontakt</span><span class="lang-en">Contact</span></a>
   </nav>
+  <dialog id="chess-viewer" aria-labelledby="chess-title">
+    <h2 class="sr" id="chess-title"><span class="lang-no">Sjakkbrett i glass på tre nivåer</span><span class="lang-sv">Schackbräde i glas i tre nivåer</span><span class="lang-en">Three-level glass chessboard</span></h2>
+    <picture>
+      <source media="not all" srcset="images/glass-chess-light.webp">
+      <img width="1254" height="1254" alt="" loading="lazy" src="images/glass-chess.webp">
+    </picture>
+    <button type="button" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg><span class="sr"><span class="lang-no">Lukk</span><span class="lang-sv">Stäng</span><span class="lang-en">Close</span></span></button>
+  </dialog>
   <div id="cookieBanner" class="cookie-banner" role="region" aria-labelledby="consent-title">
     <span id="consent-title" class="sr"><span class="lang-no">Cookieinnstillinger</span><span class="lang-sv">Cookieinställningar</span><span class="lang-en">Cookie settings</span></span>
     <div class="cookie-banner-main">

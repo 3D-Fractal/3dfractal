@@ -8,6 +8,46 @@
   const locales = { no: 'nb_NO', sv: 'sv_SE', en: 'en_GB' };
   const languages = Object.keys(locales);
   const tr = (no, sv, en) => ({ no, sv, en })[root.dataset.lang];
+  const deviceTheme = matchMedia('(prefers-color-scheme: dark)');
+  const themeKey = '3df-theme';
+  let preference = readTheme();
+
+  function readTheme() {
+    try {
+      const saved = localStorage.getItem(themeKey);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {}
+    return null;
+  }
+
+  // This script runs in the head. Set the palette before the first paint.
+  function applyTheme() {
+    const theme = preference || (deviceTheme.matches ? 'dark' : 'light');
+    const light = theme === 'light';
+    root.dataset.theme = theme;
+    $('meta[name="theme-color"]').content = light ? '#edf5fc' : '#020e1f';
+    const toggle = $('.theme-toggle');
+    if (!toggle) return;
+    toggle.title = light
+      ? tr('Bytt til mørkt tema', 'Byt till mörkt tema', 'Switch to dark mode')
+      : tr('Bytt til lyst tema', 'Byt till ljust tema', 'Switch to light mode');
+    toggle.setAttribute('aria-label', toggle.title);
+    const reset = $('.theme-reset');
+    if (reset) reset.hidden = !preference;
+    const media = light ? 'all' : 'not all';
+    for (const source of all('.signature source, #chess-viewer source')) {
+      if (source.media !== media) source.media = media;
+    }
+  }
+
+  function chooseTheme(value) {
+    preference = value;
+    try {
+      if (value) localStorage.setItem(themeKey, value);
+      else localStorage.removeItem(themeKey);
+    } catch {}
+    applyTheme();
+  }
 
   function readLanguage() {
     const requested = new URLSearchParams(location.search).get('lang');
@@ -71,6 +111,7 @@
 
   language(readLanguage());
   if (redirectLegacy()) return;
+  applyTheme();
 
   document.addEventListener('DOMContentLoaded', () => {
     const slides = all('.slide');
@@ -78,6 +119,7 @@
     const sheet = $('.sheet');
     const pager = $('.pager');
     const chooser = $('#chooser');
+    const viewer = $('#chess-viewer');
     const select = $('#lang');
     const banner = $('#cookieBanner');
     let index = -1;
@@ -103,6 +145,7 @@
     }
 
     function controls() {
+      applyTheme();
       select.value = root.dataset.lang;
       $('.lang-code').textContent = select.value.toUpperCase();
       select.setAttribute('aria-label', tr('Språk', 'Språk', 'Language'));
@@ -188,6 +231,7 @@
     function restore() {
       if (redirectLegacy()) return;
       chooser?.close();
+      viewer?.close();
       const code = readLanguage();
       const changed = code !== root.dataset.lang;
       if (changed) language(code);
@@ -207,8 +251,35 @@
     window.addEventListener('popstate', restore);
     window.addEventListener('hashchange', restore);
     window.addEventListener('pageshow', event => {
-      if (event.persisted) { restore(); measure(); }
+      if (event.persisted) {
+        preference = readTheme();
+        applyTheme();
+        restore();
+        measure();
+      }
     });
+
+    deviceTheme.addEventListener('change', () => { if (!preference) applyTheme(); });
+    window.addEventListener('storage', event => {
+      if (event.key !== themeKey && event.key !== null) return;
+      preference = readTheme();
+      applyTheme();
+    });
+    const toggle = $('.theme-toggle');
+    toggle.addEventListener('click', () => {
+      chooseTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+    });
+    $('.theme-reset')?.addEventListener('click', () => {
+      chooseTheme(null);
+      toggle.focus();
+    });
+
+    if (viewer) {
+      const opener = $('.zoom-chess');
+      opener.addEventListener('click', () => viewer.showModal());
+      viewer.addEventListener('click', () => viewer.close());
+      viewer.addEventListener('close', () => opener.focus({ preventScroll: true }));
+    }
 
     $('.skip').addEventListener('click', event => {
       event.preventDefault();
@@ -256,7 +327,7 @@
       if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) chooser.close();
     });
     window.addEventListener('keydown', event => {
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || chooser.open ||
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || chooser.open || viewer?.open ||
           event.target.closest('select,input,textarea,#cookieBanner')) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
