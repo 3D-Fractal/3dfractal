@@ -10,9 +10,9 @@ const pages = {
       '3D Fractal – Business coaching and product development'
     ),
     description: copy(
-      'Vi hjelper ledere med å ta bedre beslutninger, lede endring og utvikle morgendagens produkter. Utforsk tjenestene, produktene og investeringene våre.',
-      'Vi hjälper företagsledare att fatta bättre beslut, leda förändring och utveckla morgondagens produkter. Utforska våra tjänster, produkter och investeringar.',
-      'We help business leaders make better decisions, lead change and develop tomorrow’s products. Explore our services, products and investments.'
+      'Vi hjelper deg som leder med å ta bedre beslutninger, drive endring og utvikle morgendagens produkter. Utforsk våre tjenester, produkter og investeringer.',
+      'Vi hjälper dig som företagsledare att fatta bättre beslut, driva förändring och utveckla morgondagens produkter. Se våra tjänster, produkter och investeringar.',
+      'We help you make better decisions for your business, lead change and develop tomorrow’s products. Explore our services, products and investments.'
     )
   },
   products: {
