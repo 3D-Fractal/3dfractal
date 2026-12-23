@@ -119,9 +119,9 @@
     inset 0 1px 1px #fff, inset 0 -1px 2px #fffc;
   --sapphire: #073977;
   --accent-ink: #082854;
-  --accent-glass: linear-gradient(155deg, #ffffffaf 2%, #d8edfd57 39%, #8eb0d855 84%, #eef8ffb3), #d7eafd85;
-  --accent-shadow: inset 0 1px 2px #fff, inset 0 -1px 2px #fffc,
-    0 2px 4px #122d540f, 0 6px 14px -6px #21457742;
+  --accent-line: #082854ad;
+  --accent-glass: var(--control);
+  --accent-shadow: inset 0 0 0 1px var(--accent-line), var(--control-shadow);
   --title-light: linear-gradient(166deg, #132d4d 4%, #476d95 37%, #1a416b 70%, #192e47);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -293,13 +293,8 @@ header { gap: clamp(9px, 1.2vw, 20px); flex-wrap: wrap; }
   backdrop-filter: blur(6px);
 }
 .talk { --radius: 15px; }
-/* A faint reflection is always visible on the two light-theme home actions. */
 [data-theme="light"] .primary-actions {
-  --control: var(--accent-glass);
-  --control-line: #6080a984;
-  --control-shadow: var(--accent-shadow);
-  --glint-rest: .38;
-  --glint-active: .7;
+  --control-line: var(--accent-line);
   color: var(--accent-ink);
 }
 .button.primary, .priv-consent-btn {
@@ -319,11 +314,11 @@ header { gap: clamp(9px, 1.2vw, 20px); flex-wrap: wrap; }
   pointer-events: none;
   border-image: var(--glint) 0 9% fill / 0 22px / 2px;
   clip-path: inset(0 round var(--radius));
-  opacity: var(--glint-rest, 0);
+  opacity: 0;
   transition: opacity .22s ease;
 }
 :is(.button, .talk, .priv-consent-btn):is(:active, :focus-visible)::before {
-  opacity: var(--glint-active, .44);
+  opacity: .44;
 }
 .theme-toggle { color: var(--silver); font-size: 1.04rem; }
 .theme-toggle, #chess-viewer button {
@@ -902,7 +897,7 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
 .legal > a { display: inline-flex; align-items: center; }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.button, .talk, .priv-consent-btn):hover::before { opacity: var(--glint-active, .44); }
+  :is(.button, .talk, .priv-consent-btn):hover::before { opacity: .44; }
   #chess-viewer button:hover { filter: brightness(1.07); }
   .index-button:hover, .text-link:hover, .shortcuts a:hover, .email:hover, .legal > *:hover {
     color: var(--emphasis);
