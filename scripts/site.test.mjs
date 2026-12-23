@@ -18,6 +18,14 @@ test('Every section has a starting slide and an address for each language', () =
   }
 });
 
+test('Images and fonts referenced by the stylesheet are available locally', () => {
+  const stylesheet = new URL('css/style.css', root);
+  for (const [, path] of read('css/style.css').matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
+    const asset = new URL(path, stylesheet);
+    if (asset.protocol === 'file:') assert.ok(existsSync(asset), path);
+  }
+});
+
 test('Both themes share the same responsive chessboard and full-size image', () => {
   const path = 'images/glass-chess';
   for (const size of ['-640', '']) assert.ok(existsSync(new URL(path + size + '.webp', root)));

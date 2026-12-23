@@ -45,13 +45,12 @@
   --dot: #96b8d3b8;
   --active-dot: #abdafe;
   --viewer: radial-gradient(ellipse, #092646, var(--night) 60%, var(--deep));
-  --button-reflection: radial-gradient(ellipse 75% 55% at 24% -12%, #ffffff5c, transparent),
-    radial-gradient(ellipse 70% 46% at 76% 112%, #99d9ff73, transparent),
-    linear-gradient(123deg, transparent 9%, #ffffff14 27%, transparent 30% 68%, #ffffff08 82%, transparent);
-  --frost: var(--button-reflection), linear-gradient(148deg, #f6faffe8, #cde5f9e6 38%, #9dbfddda 72%, #bfdef4ea);
-  --inlay: inset 0 1px 2px #fff, inset 1px 0 5px #ffffffb3, inset -1px -2px 5px #e2f3ffc4, 0 4px 14px #00102754;
-  --pill: var(--button-reflection), linear-gradient(144deg, #5d92c050, #0d305463 50%, #06274487 75%, #6799c953);
-  --pill-inlay: inset 0 1px 1px #ffffff66, inset 0 -1px 2px #abdfff66, inset 0 0 8px #a6d8ff38, 0 4px 12px #010a1633;
+  --frost: var(--mist);
+  --pill: var(--navy);
+  --primary-glass: url("../images/glass-button-ice.webp");
+  --secondary-glass: url("../images/glass-button-navy.webp");
+  --round-glass: url("../images/glass-round-navy.webp");
+  --button-shadow: 0 4px 10px #00061744;
   --rim: linear-gradient(135deg, #deefffd6, #94c3eb4d 24%, #73a8d067 50%, #beddf79c 81%, #d0edff73);
   --glass: linear-gradient(135deg, #0d2c47a3, #04193366 32%, #03152bb8 70%, #0c2a4370);
   --width: min(90vw, 1610px);
@@ -82,10 +81,12 @@
   --viewer: radial-gradient(ellipse 66% 57% at 55% 26%, #4284c49c, transparent 96%),
     linear-gradient(175deg, var(--pearl), var(--mist) 39%, var(--frost-white) 68%, #bfdef4);
   --glass: linear-gradient(133deg, #ffffffb0, #f4f8fc63 40%, #f4f8fc8c 65%, #c9ddee4f);
-  --frost: var(--button-reflection), linear-gradient(148deg, #244f77f5, #062440f4 47%, #031225f2 78%, #153c61fa);
-  --inlay: inset 0 1px 1px #ffffff91, inset 0 -1px 2px #8ec8f39e, inset 0 0 8px #a4d9ff64, 0 4px 12px #1236573b;
-  --pill: var(--button-reflection), linear-gradient(147deg, #ffffffac, #f4f8fc58 50%, #a5caed60 81%, #deefffad);
-  --pill-inlay: inset 0 1px 2px #fff, inset 1px 0 6px #ffffffdb, inset 0 -2px 4px #ffffffde, 0 3px 9px #1236571c;
+  --frost: var(--navy);
+  --pill: var(--mist);
+  --primary-glass: url("../images/glass-button-navy.webp");
+  --secondary-glass: url("../images/glass-button-ice.webp");
+  --round-glass: url("../images/glass-round-ice.webp");
+  --button-shadow: 0 4px 10px #00162e23;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html:not([data-lang="sv"]) .lang-sv, html:not([data-lang="no"]) .lang-no,
@@ -231,7 +232,7 @@ header { gap: clamp(9px, 1.2vw, 20px); flex-wrap: wrap; }
   gap: .55em;
   border-radius: 99px;
   min-height: 44px;
-  border: 1px solid #d2e9ff90;
+  border: 1px solid transparent;
   line-height: 1.22;
   padding: .7em 1.4em;
   font-weight: 640;
@@ -239,16 +240,21 @@ header { gap: clamp(9px, 1.2vw, 20px); flex-wrap: wrap; }
   text-align: center;
 }
 .talk, .language { font-size: clamp(.92rem, 1.15vw, 1.18rem); white-space: nowrap; }
-.talk, .secondary, .theme-toggle, .arrows button, #chess-viewer button {
-  background: var(--pill);
-  box-shadow: var(--pill-inlay);
+/* Stretch the centre of the artwork while keeping the curved glass ends intact. */
+.talk, .language, .button, .dock a[aria-current], .priv-consent-btn {
+  border-image: var(--button-glass, var(--secondary-glass)) 0 14% fill / 0 min(44%, var(--cap, 1.86em));
+  background: var(--pill) padding-box;
+  box-shadow: var(--button-shadow);
 }
 .language, .primary, .dock a[aria-current], .priv-consent-btn {
-  background: var(--frost);
+  --button-glass: var(--primary-glass);
+  background: var(--frost) padding-box;
   color: var(--on-frost);
-  border-color: #f1faffbe;
-  box-shadow: var(--inlay);
   font-weight: 745;
+}
+.theme-toggle, #chess-viewer button, .arrows button, .zoom-chess .icon {
+  background: var(--round-glass) center / 100% 100% no-repeat border-box, var(--pill) padding-box;
+  box-shadow: var(--button-shadow);
 }
 .theme-toggle, #chess-viewer button {
   flex: none;
@@ -258,10 +264,6 @@ header { gap: clamp(9px, 1.2vw, 20px); flex-wrap: wrap; }
 }
 [data-theme="dark"] .theme-toggle svg:last-child,
 [data-theme="light"] .theme-toggle svg:first-child { display: none; }
-[data-theme="light"] :is(.talk, .secondary, .theme-toggle, #chess-viewer button) {
-  border-color: #6993bc5c;
-}
-[data-theme="light"] :is(.primary, .language, .priv-consent-btn) { border-color: #12365788; }
 .language {
   position: relative;
   padding-inline: 1.1em .82em;
@@ -413,8 +415,7 @@ main { justify-content: space-between; position: relative; min-width: 0; }
   height: 32px;
   padding: 6px;
   color: var(--silver);
-  border: 1px solid var(--line);
-  background: var(--pill);
+  border: 1px solid transparent;
   border-radius: 50%;
   transition: transform .2s;
 }
@@ -535,6 +536,7 @@ h1 em, h2 em { font-weight: 400; font-style: normal; color: var(--ice); }
 }
 .primary-actions { gap: 2.15cqw; margin-top: 4.7cqw; flex-wrap: wrap; }
 .button, .priv-consent-btn {
+  --cap: clamp(30px, 4.9cqw, 43px);
   min-height: clamp(48px, 7.45cqw, 66px);
   font-size: clamp(.94rem, 2.32cqw, 1.3rem);
   padding-inline: 1.6em;
@@ -696,12 +698,11 @@ output {
   display: grid;
   place-items: center;
   border-radius: 99px;
-  border: 1px solid #bedcf352;
+  border: 1px solid transparent;
   color: var(--ink);
 }
 .arrows .icon { width: min(1.4rem, 28px); height: min(1.4rem, 28px); }
 .arrows button:disabled { opacity: .34; cursor: default; }
-[data-theme="light"] .arrows button { border-color: var(--line); }
 .dock {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -722,7 +723,13 @@ output {
   border-radius: 18px;
 }
 .dock a .icon { width: 1.55em; height: 1.45em; }
-.dock a[aria-current] .icon { stroke-width: 1.9; }
+.dock a[aria-current] {
+  --cap: clamp(30px, 3.9dvh, 42px);
+  border-radius: 99px;
+  gap: .08em;
+  line-height: 1.1;
+}
+.dock a[aria-current] .icon { height: 1.27em; stroke-width: 1.9; }
 
 /* Section contents dialog */
 dialog {
@@ -897,6 +904,7 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
   .theme-toggle { width: 40px; height: 40px; min-height: 40px; }
   .zoom-chess .icon { width: 28px; height: 28px; padding: 5px; }
   .talk, .language {
+    --cap: 26px;
     min-height: 40px;
     font-size: clamp(.75rem, 3.4vw, .94rem);
     padding: .6em .63em;
@@ -905,6 +913,7 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
   .sheet { border-radius: 23px; }
   .dock { grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 20px; }
   .dock a { font-size: clamp(.71rem, 3.25vw, .9rem); min-height: 44px; border-radius: 14px; }
+  .dock a[aria-current] { --cap: 28px; }
   .sheet-head { padding-top: 6px; }
   .sheet:not(.landing) { min-height: clamp(392px, 53dvh, 565px); }
   .sheet:not(.landing) + .signature { height: clamp(90px, 15.6dvh, 160px); }
@@ -917,8 +926,8 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
     height: auto;
     padding: 12%;
     border-radius: 50%;
-    background: var(--pill);
-    box-shadow: var(--pill-inlay);
+    background: var(--round-glass) center / 100% 100% no-repeat, var(--pill);
+    box-shadow: var(--button-shadow);
   }
   .count { font-size: .75rem; letter-spacing: 0; }
   .dots { flex-wrap: wrap; }

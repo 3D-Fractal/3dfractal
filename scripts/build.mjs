@@ -257,8 +257,8 @@ function page(route) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${head(route)}
   <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-${section === 'home' ? 400 : 300}-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=31">
-  <link rel="stylesheet" href="css/cookie-consent.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=32">
+  <link rel="stylesheet" href="css/cookie-consent.css?v=9">
   <script id="routes" type="application/json">${JSON.stringify(targets)}</script>
   <script src="js/main.js?v=19"></script>
 </head>
