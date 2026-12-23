@@ -40,10 +40,6 @@
     toggle.setAttribute('aria-label', toggle.title);
     const reset = $('.theme-reset');
     if (reset) reset.hidden = !!previewTheme || !preference;
-    const media = light ? 'all' : 'not all';
-    for (const source of all('.signature source, #chess-viewer source')) {
-      if (source.media !== media) source.media = media;
-    }
   }
 
   function chooseTheme(value) {

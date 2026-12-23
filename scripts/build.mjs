@@ -85,12 +85,9 @@ const header = `<a class="skip" href="#main">${text('Gå til innholdet|Till inne
 
 const chessSizes = '(orientation: portrait) min(88vw,38vh), min(43vw,740px)';
 const chess = `<div class="signature">
-      <picture>
-        <source media="not all" srcset="images/glass-chess-light-640.webp 640w, images/glass-chess-light.webp 1254w" sizes="${chessSizes}">
-        <img class="chess" src="images/glass-chess-640.webp"
-          srcset="images/glass-chess-640.webp 640w, images/glass-chess.webp 1254w" sizes="${chessSizes}"
-          width="1254" height="1254" alt="" loading="lazy" fetchpriority="high">
-      </picture>
+      <img class="chess" src="images/glass-chess-640.webp"
+        srcset="images/glass-chess-640.webp 640w, images/glass-chess.webp 1254w" sizes="${chessSizes}"
+        width="1254" height="1254" alt="" fetchpriority="high">
       <button type="button" class="zoom-chess" aria-haspopup="dialog" aria-controls="chess-viewer">
         <span class="sr">${text('Forstørr sjakkbrettet|Förstora schackbrädet|Enlarge the chessboard')}</span>${expand}
       </button>
@@ -98,10 +95,7 @@ const chess = `<div class="signature">
 
 const viewer = `<dialog id="chess-viewer" aria-labelledby="chess-title">
     <h2 class="sr" id="chess-title">${text('Sjakkbrett i glass på tre nivåer|Schackbräde i glas i tre nivåer|Three-level glass chessboard')}</h2>
-    <picture>
-      <source media="not all" srcset="images/glass-chess-light.webp">
-      <img width="1254" height="1254" alt="" loading="lazy" src="images/glass-chess.webp">
-    </picture>
+    <img width="1254" height="1254" alt="" loading="lazy" src="images/glass-chess.webp">
     <button type="button" autofocus>${close}<span class="sr">${text('Lukk|Stäng|Close')}</span></button>
   </dialog>`;
 
@@ -263,10 +257,10 @@ function page(route) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${head(route)}
   <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-${section === 'home' ? 400 : 300}-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=27">
+  <link rel="stylesheet" href="css/style.css?v=28">
   <link rel="stylesheet" href="css/cookie-consent.css?v=8">
   <script id="routes" type="application/json">${JSON.stringify(targets)}</script>
-  <script src="js/main.js?v=17"></script>
+  <script src="js/main.js?v=18"></script>
 </head>
 <body>
   ${header}

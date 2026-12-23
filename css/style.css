@@ -44,8 +44,6 @@
   --page-text: var(--pearl);
   --dot: #96b8d3b8;
   --active-dot: #abdafe;
-  --board-blend: lighten;
-  --board-mask: 85%;
   --viewer: radial-gradient(ellipse, #092646, var(--night) 60%, var(--deep));
   --frost: linear-gradient(150deg, var(--frost-white) 0%, #cedfee 30%, var(--steel) 74%, #bfdef4);
   --inlay: inset 0 1px 2px #fff9, inset 0 -2px 6px #eefaff69, 0 4px 12px #00102754;
@@ -77,8 +75,6 @@
   --on-frost: var(--snow);
   --dot: #12365799;
   --active-dot: var(--night);
-  --board-blend: multiply;
-  --board-mask: 88%;
   --viewer: radial-gradient(ellipse, var(--frost-white), var(--pearl) 60%, var(--mist));
   --glass: linear-gradient(135deg, #f6faffd6, #f4f8fc80 32%, #f4f8fcbc 70%, #bfdef470);
   --pill: linear-gradient(142deg, #f6faffdb, #f4f8fc7a 60%, #cedfeea3);
@@ -352,13 +348,17 @@ main { justify-content: space-between; position: relative; min-width: 0; }
   z-index: -1;
 }
 [data-theme="light"] .signature::before { background: radial-gradient(ellipse, #12365718, transparent 68%); }
-.signature picture, #chess-viewer picture { display: contents; }
-/* Keep the lazy image out of layout until its source matches the saved palette. */
-html[data-theme]:not(.ready) .chess { display: none; }
 .chess, #chess-viewer img {
-  mix-blend-mode: var(--board-blend);
-  mask-image: radial-gradient(ellipse closest-side, #000 var(--board-mask), transparent);
+  mix-blend-mode: lighten;
+  mask-image: radial-gradient(ellipse closest-side, #000 85%, transparent);
   max-width: none;
+}
+/* The same photograph has a navy backdrop. Reveal the light page through
+   the spaces between the boards without changing the pieces or the crop. */
+[data-theme="light"] :is(.chess, #chess-viewer img) {
+  mix-blend-mode: normal;
+  -webkit-mask: url(chess-mask.svg) center / contain no-repeat;
+  mask: url(chess-mask.svg) center / contain no-repeat;
 }
 .chess {
   width: min(117%, 71dvh, 720px);

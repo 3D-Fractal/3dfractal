@@ -18,7 +18,10 @@ test('Every section has a starting slide and an address for each language', () =
   }
 });
 
-test('Both palettes have responsive chess images and a full-size viewer wherever the board appears', () => {
+test('Both themes share the same responsive chessboard and full-size image', () => {
+  const path = 'images/glass-chess';
+  for (const size of ['-640', '']) assert.ok(existsSync(new URL(path + size + '.webp', root)));
+  assert.ok(existsSync(new URL('css/chess-mask.svg', root)));
   for (const route of pages) {
     const html = read(file(route));
     assert.match(html, /class="theme-toggle"/);
@@ -26,12 +29,9 @@ test('Both palettes have responsive chess images and a full-size viewer wherever
     assert.equal(html.includes('aria-controls="chess-viewer"'), board);
     assert.equal(html.includes('<dialog id="chess-viewer"'), board);
     if (!board) continue;
-    for (const theme of ['', '-light']) {
-      const path = 'images/glass-chess' + theme;
-      assert.ok(html.includes(`${path}-640.webp 640w, ${path}.webp 1254w`));
-      assert.ok(html.includes(`="${path}.webp"`));
-      for (const size of ['-640', '']) assert.ok(existsSync(new URL(path + size + '.webp', root)));
-    }
+    assert.ok(html.includes(`${path}-640.webp 640w, ${path}.webp 1254w`));
+    assert.match(html, /<dialog id="chess-viewer"[^>]*>[\s\S]*?<img [^>]*src="images\/glass-chess\.webp"/);
+    assert.doesNotMatch(html, /glass-chess-light/);
   }
 });
 
