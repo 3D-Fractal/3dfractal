@@ -26,5 +26,7 @@ For a quick review, open `/?lang=sv`, `/products.html?lang=no#audio` and
 language selector, browser history and cookie preferences before publishing.
 Check both device colour schemes and the header theme switch. Manual choices
 persist locally in `3df-theme`. Use Contact to resume following the device.
+Open `/?lang=sv&theme=light` and `/?lang=sv&theme=dark` in separate tabs to
+compare themes. In these previews the switch updates the URL only.
 Open the chessboard on a detail slide and check that closing it with a tap
 or Escape keeps the same slide selected.

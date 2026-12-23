@@ -10,7 +10,13 @@
   const tr = (no, sv, en) => ({ no, sv, en })[root.dataset.lang];
   const deviceTheme = matchMedia('(prefers-color-scheme: dark)');
   const themeKey = '3df-theme';
+  let previewTheme = themeFromUrl();
   let preference = readTheme();
+
+  function themeFromUrl() {
+    const value = new URLSearchParams(location.search).get('theme');
+    return value === 'light' || value === 'dark' ? value : null;
+  }
 
   function readTheme() {
     try {
@@ -22,7 +28,7 @@
 
   // This script runs in the head. Set the palette before the first paint.
   function applyTheme() {
-    const theme = preference || (deviceTheme.matches ? 'dark' : 'light');
+    const theme = previewTheme || preference || (deviceTheme.matches ? 'dark' : 'light');
     const light = theme === 'light';
     root.dataset.theme = theme;
     $('meta[name="theme-color"]').content = light ? '#f4f8fc' : '#020e1f';
@@ -33,7 +39,7 @@
       : tr('Bytt til lyst tema', 'Byt till ljust tema', 'Switch to light mode');
     toggle.setAttribute('aria-label', toggle.title);
     const reset = $('.theme-reset');
-    if (reset) reset.hidden = !preference;
+    if (reset) reset.hidden = !!previewTheme || !preference;
     const media = light ? 'all' : 'not all';
     for (const source of all('.signature source, #chess-viewer source')) {
       if (source.media !== media) source.media = media;
@@ -93,6 +99,7 @@
     const route = routes[id];
     const url = new URL((route === 'home' ? 'index' : route) + '.html', location.href);
     url.searchParams.set('lang', root.dataset.lang);
+    if (previewTheme) url.searchParams.set('theme', previewTheme);
     if (route !== id && id !== 'web') url.hash = id;
     return url;
   }
@@ -229,13 +236,15 @@
     }
 
     function restore() {
+      const previousTheme = previewTheme;
+      previewTheme = themeFromUrl();
       if (redirectLegacy()) return;
       chooser?.close();
       viewer?.close();
       const code = readLanguage();
       const changed = code !== root.dataset.lang;
       if (changed) language(code);
-      show(changed);
+      show(changed || previousTheme !== previewTheme);
     }
 
     select.addEventListener('change', () => {
@@ -267,7 +276,15 @@
     });
     const toggle = $('.theme-toggle');
     toggle.addEventListener('click', () => {
-      chooseTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      if (!previewTheme) return chooseTheme(next);
+      // Each preview tab follows its own URL, independent of saved preferences.
+      const url = new URL(location.href);
+      url.searchParams.set('theme', next);
+      history.replaceState(history.state, '', url);
+      previewTheme = next;
+      applyTheme();
+      syncLinks();
     });
     $('.theme-reset')?.addEventListener('click', () => {
       chooseTheme(null);

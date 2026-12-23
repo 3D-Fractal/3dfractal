@@ -266,7 +266,7 @@ ${head(route)}
   <link rel="stylesheet" href="css/style.css?v=27">
   <link rel="stylesheet" href="css/cookie-consent.css?v=8">
   <script id="routes" type="application/json">${JSON.stringify(targets)}</script>
-  <script src="js/main.js?v=16"></script>
+  <script src="js/main.js?v=17"></script>
 </head>
 <body>
   ${header}
