@@ -45,13 +45,17 @@
   --dot: #96b8d3b8;
   --active-dot: #abdafe;
   --viewer: radial-gradient(ellipse, #092646, var(--night) 60%, var(--deep));
-  --frost: linear-gradient(150deg, var(--frost-white) 0%, #cedfee 30%, var(--steel) 74%, #bfdef4);
-  --inlay: inset 0 1px 2px #fff9, inset 0 -2px 6px #eefaff69, 0 4px 12px #00102754;
+  --button-reflection: radial-gradient(ellipse 75% 55% at 24% -12%, #ffffff5c, transparent),
+    radial-gradient(ellipse 70% 46% at 76% 112%, #99d9ff73, transparent),
+    linear-gradient(123deg, transparent 9%, #ffffff14 27%, transparent 30% 68%, #ffffff08 82%, transparent);
+  --frost: var(--button-reflection), linear-gradient(148deg, #f6faffe8, #cde5f9e6 38%, #9dbfddda 72%, #bfdef4ea);
+  --inlay: inset 0 1px 2px #fff, inset 1px 0 5px #ffffffb3, inset -1px -2px 5px #e2f3ffc4, 0 4px 14px #00102754;
+  --pill: var(--button-reflection), linear-gradient(144deg, #5d92c050, #0d305463 50%, #06274487 75%, #6799c953);
+  --pill-inlay: inset 0 1px 1px #ffffff66, inset 0 -1px 2px #abdfff66, inset 0 0 8px #a6d8ff38, 0 4px 12px #010a1633;
   --rim: linear-gradient(135deg, #deefffd6, #94c3eb4d 24%, #73a8d067 50%, #beddf79c 81%, #d0edff73);
   --glass: linear-gradient(135deg, #0d2c47a3, #04193366 32%, #03152bb8 70%, #0c2a4370);
   --width: min(90vw, 1610px);
   --wrap: var(--width);
-  --pill: linear-gradient(142deg, #1236578c, #0312257a 60%, #153856a3);
   --cookie-banner-height: 0px;
   scroll-padding-block: 12px calc(12px + var(--cookie-banner-height));
   font: 475 100%/1.5 Manrope, Arial, sans-serif;
@@ -78,9 +82,10 @@
   --viewer: radial-gradient(ellipse 66% 57% at 55% 26%, #4284c49c, transparent 96%),
     linear-gradient(175deg, var(--pearl), var(--mist) 39%, var(--frost-white) 68%, #bfdef4);
   --glass: linear-gradient(133deg, #ffffffb0, #f4f8fc63 40%, #f4f8fc8c 65%, #c9ddee4f);
-  --pill: linear-gradient(144deg, #ffffffeb, #f4f8fc78 58%, #bfdef489);
-  --frost: linear-gradient(150deg, #315f89, var(--marine) 32%, var(--navy) 78%, #214d78);
-  --inlay: inset 0 1px 2px #8ec8f3ac, inset 0 -2px 8px #8ec8f338, 0 4px 10px #12365724;
+  --frost: var(--button-reflection), linear-gradient(148deg, #244f77f5, #062440f4 47%, #031225f2 78%, #153c61fa);
+  --inlay: inset 0 1px 1px #ffffff91, inset 0 -1px 2px #8ec8f39e, inset 0 0 8px #a4d9ff64, 0 4px 12px #1236573b;
+  --pill: var(--button-reflection), linear-gradient(147deg, #ffffffac, #f4f8fc58 50%, #a5caed60 81%, #deefffad);
+  --pill-inlay: inset 0 1px 2px #fff, inset 1px 0 6px #ffffffdb, inset 0 -2px 4px #ffffffde, 0 3px 9px #1236571c;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html:not([data-lang="sv"]) .lang-sv, html:not([data-lang="no"]) .lang-no,
@@ -148,7 +153,10 @@ a, button, .language {
   transition: color .2s, box-shadow .25s, background-color .25s, transform .18s, filter .2s;
 }
 a:active, button:not(:disabled):active { transform: scale(.975); }
-:focus-visible, .language:focus-within { outline: 3px solid var(--ice); outline-offset: 4px; }
+:focus-visible, .language:focus-within, .zoom-chess:focus-visible .icon {
+  outline: 3px solid var(--ice);
+  outline-offset: 4px;
+}
 h1:focus, h2:focus, main:focus { outline: 0; }
 img { display: block; max-width: 100%; height: auto; }
 .icon {
@@ -231,9 +239,9 @@ header { gap: clamp(9px, 1.2vw, 20px); flex-wrap: wrap; }
   text-align: center;
 }
 .talk, .language { font-size: clamp(.92rem, 1.15vw, 1.18rem); white-space: nowrap; }
-.talk, .secondary, .theme-toggle, #chess-viewer button {
+.talk, .secondary, .theme-toggle, .arrows button, #chess-viewer button {
   background: var(--pill);
-  box-shadow: inset 0 1px 1px #ffffff28, inset 0 -2px 9px #84b9ee23;
+  box-shadow: var(--pill-inlay);
 }
 .language, .primary, .dock a[aria-current], .priv-consent-btn {
   background: var(--frost);
@@ -251,10 +259,9 @@ header { gap: clamp(9px, 1.2vw, 20px); flex-wrap: wrap; }
 [data-theme="dark"] .theme-toggle svg:last-child,
 [data-theme="light"] .theme-toggle svg:first-child { display: none; }
 [data-theme="light"] :is(.talk, .secondary, .theme-toggle, #chess-viewer button) {
-  border-color: #12365736;
-  box-shadow: inset 0 1px 2px #fff, inset 0 -1px 5px #9dbfdd54, 0 3px 7px #1236570c;
+  border-color: #6993bc5c;
 }
-[data-theme="light"] :is(.primary, .language, .dock a[aria-current], .priv-consent-btn) { border-color: var(--marine); }
+[data-theme="light"] :is(.primary, .language, .priv-consent-btn) { border-color: #12365788; }
 .language {
   position: relative;
   padding-inline: 1.1em .82em;
@@ -411,6 +418,8 @@ main { justify-content: space-between; position: relative; min-width: 0; }
   border-radius: 50%;
   transition: transform .2s;
 }
+/* Indicate keyboard focus on the icon instead of outlining the entire board. */
+.zoom-chess:focus { outline: none; }
 .zoom-chess:is(:hover, :focus-visible) .icon { color: var(--ink); transform: scale(1.12); }
 
 /* A native modal keeps keyboard navigation and touch gestures off the slides. */
@@ -789,8 +798,7 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
 
 @media (hover: hover) {
   .button:hover, .talk:hover, .language:hover, .theme-toggle:hover, #chess-viewer button:hover {
-    filter: brightness(1.1);
-    box-shadow: 0 3px 18px #70b6fb2d, inset 0 1px 7px #ffffff52;
+    filter: brightness(1.07) drop-shadow(0 2px 6px #70b6fb30);
   }
   .index-button:hover, .text-link:hover, .shortcuts a:hover, .email:hover, .legal > *:hover {
     color: var(--emphasis);
@@ -902,7 +910,16 @@ html:not(.ready) :is(.copy, [data-settings], .language, .theme-toggle, .zoom-che
   .sheet:not(.landing) + .signature { height: clamp(90px, 15.6dvh, 160px); }
   .pager { min-height: 52px; padding-block: 4px 6px; gap: 4px; }
   .arrows { gap: 0; }
-  .arrows button { height: 40px; width: 36px; border: 0; }
+  /* Keep adjacent tap areas full size, with space between the glass circles. */
+  .arrows button { height: 40px; width: 36px; border: 0; background: none; box-shadow: none; }
+  .arrows .icon {
+    width: calc(100% - 4px);
+    height: auto;
+    padding: 12%;
+    border-radius: 50%;
+    background: var(--pill);
+    box-shadow: var(--pill-inlay);
+  }
   .count { font-size: .75rem; letter-spacing: 0; }
   .dots { flex-wrap: wrap; }
   .dots .dot { min-height: 36px; }

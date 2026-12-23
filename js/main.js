@@ -288,10 +288,9 @@
     });
 
     if (viewer) {
-      const opener = $('.zoom-chess');
-      opener.addEventListener('click', () => viewer.showModal());
+      // Native dialog focus restoration avoids forcing a focus ring after a tap.
+      $('.zoom-chess').addEventListener('click', () => viewer.showModal());
       viewer.addEventListener('click', () => viewer.close());
-      viewer.addEventListener('close', () => opener.focus({ preventScroll: true }));
     }
 
     $('.skip').addEventListener('click', event => {
