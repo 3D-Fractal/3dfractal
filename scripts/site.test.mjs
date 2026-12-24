@@ -26,6 +26,14 @@ test('Images and fonts referenced by the stylesheet are available locally', () =
   }
 });
 
+test('Only the home page loads seasonal greetings, initially hidden', () => {
+  for (const route of pages) {
+    const html = read(file(route));
+    assert.equal(html.includes('class="greeting" hidden'), route === 'home');
+    assert.equal(html.includes('src="js/greetings.js'), route === 'home');
+  }
+});
+
 test('Both themes share the same responsive chessboard and full-size image', () => {
   const path = 'images/glass-chess';
   for (const size of ['-640', '']) assert.ok(existsSync(new URL(path + size + '.webp', root)));

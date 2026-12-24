@@ -67,9 +67,13 @@ const brand = `<img src="icons/wordmark.svg?v=5" width="360" height="80" alt="3D
         <use href="icons/wordmark.svg?v=5#letters"/>
       </svg>`;
 const talk = `<span>${text('Snakk med oss|Prata med oss|Talk to us')}</span><span>${text(sections.contact)}</span>`;
-const header = `<a class="skip" href="#main">${text('Gå til innholdet|Till innehållet|Skip to content')}</a>
+const greeting = `
+    <div class="greeting" hidden data-nosnippet aria-live="polite" aria-atomic="true">
+      <div><strong></strong><span></span></div>
+    </div>`;
+const header = home => `<a class="skip" href="#main">${text('Gå til innholdet|Till innehållet|Skip to content')}</a>
   <header>
-    ${link('home', brand, 'brand')}
+    ${link('home', brand, 'brand')}${home ? greeting : ''}
     ${link('contact', talk, 'talk')}
     <button type="button" class="theme-toggle">${sun}${moon}</button>
     <label class="language">
@@ -257,13 +261,14 @@ function page(route) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${head(route)}
   <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-${section === 'home' ? 400 : 300}-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=40">
+  <link rel="stylesheet" href="css/style.css?v=41">
   <link rel="stylesheet" href="css/cookie-consent.css?v=12">
   <script id="routes" type="application/json">${JSON.stringify(targets)}</script>
   <script src="js/main.js?v=20"></script>
+  ${section === 'home' ? '<script type="module" src="js/greetings.js?v=1"></script>' : ''}
 </head>
 <body>
-  ${header}
+  ${header(section === 'home')}
   <main id="main" tabindex="-1">
     ${pageBody(section)}
   </main>

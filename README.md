@@ -18,8 +18,9 @@ repository root with a local HTTP server. No packages are required.
 
 Run `node scripts/build.mjs` with Node 20 or newer and commit the generated
 HTML and sitemap alongside the sources. Run `node scripts/build.mjs --check`
-to check that the files are up to date. Run `node --test scripts/site.test.mjs`
-to verify metadata, anchors and links. The deployed site does not need Node.
+to check that the files are up to date. Run
+`node --test scripts/site.test.mjs scripts/calendar.test.mjs` with Node 22.7+
+to verify the site and calendar. The deployed site does not need Node.
 
 For a quick review, open `/?lang=sv`, `/products.html?lang=no#audio` and
 `/services.html?lang=en#ai`. Check the arrow keys, swipe, slide chooser,
@@ -30,3 +31,20 @@ Open `/?lang=sv&theme=light` and `/?lang=sv&theme=dark` in separate tabs to
 compare themes. In these previews the switch updates the URL only.
 Open the chessboard on a detail slide and check that closing it with a tap
 or Escape keeps the same slide selected.
+
+## Seasonal greetings
+
+The home page uses the visitor's local date and the selected site language.
+It checks again at local midnight, when the language changes and when a
+visitor returns to the tab. All dates are inclusive.
+
+| Languages | Display dates |
+| --- | --- |
+| All | Maundy Thursday through Easter Monday, 31 October, 20–26 December (Christmas), 27–29 December and 30 December–3 January (New Year) |
+| Swedish and Norwegian | 13 December (Lucia) |
+| Swedish | 30 April, 6 June and [Midsummer Eve](https://www.nordiskamuseet.se/utforska/hogtider/midsommar/) plus the following Saturday |
+| Norwegian | 17 May and 23 June ([Sankthans](https://snl.no/sankthans)) |
+
+Keep the event IDs in `js/calendar.js`, the translations in `js/greetings.js`
+and the artwork in `icons/occasions.svg` in sync. Test off-season dates by
+setting the browser test clock before loading the home page.
