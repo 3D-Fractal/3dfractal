@@ -162,7 +162,11 @@ const photos = ['one-sliders', 'ice-vault', 'listening-room', 'family-week', 'pr
 
 function photo(key, thumb = false) {
   if (key === 'ice-vault') {
-    return photoTag(key, thumb, 'photo dark') + photoTag(key + '-light', thumb, 'photo light');
+    // The shortcut uses a single knight. Only the detail slide shows the game library.
+    const size = thumb ? 480 : 800;
+    const fit = thumb ? '' : ' style="width:auto;aspect-ratio:auto;margin-inline:auto;object-fit:contain"';
+    const capture = (theme, suffix) => `<img class="photo ${theme}" src="images/games-overview${suffix}-${size}.webp"${fit} loading="${thumb ? 'eager' : 'lazy'}" decoding="async" alt="">`;
+    return capture('dark', '') + capture('light', '-light');
   }
   return photoTag(key, thumb);
 }
@@ -176,14 +180,15 @@ function photoTag(key, thumb, classes = 'photo') {
   return `<img class="${classes}" src="${src(small)}"${sources} loading="${loading}" decoding="async" alt="">`;
 }
 
-function productShortcut({ id, layout, title, destination }) {
+function productShortcut({ id, layout, title }) {
   const label = photo(layout, true) + '<span>' + text(title) + '</span>' + arrow;
-  // The list opens the game library directly. Keep the slide for #game and the pager.
-  if (destination === 'games/') return `<a class="game-link" href="${destination}">${label}</a>`;
   return link(id, label);
 }
 
-function visual({ layout, action, aside }) {
+function visual({ layout, action, aside, destination }) {
+  if (layout === 'ice-vault') {
+    return `<a class="visual game-link" href="${escape(destination)}"><span class="sr">${text(action)}</span>${photo(layout)}</a>`;
+  }
   if (photos.includes(layout)) return `<div class="visual ${layout}">${photo(layout)}</div>`;
   if (layout === 'contact') return contact(action);
   if (layout === 'case') return `<div class="detail">${text(aside)}</div>`;

@@ -34,7 +34,7 @@ function checkResources(entry) {
 
 const glassGames = ['crystal-chess', 'refraction', 'infinity-pinball', 'lumen', 'go', 'prisma', 'crystal-solitaire'];
 
-test('The Products shortcut opens Games, with a return route from each game', () => {
+test('Products links to the game overview, then the library, with a return route from each game', () => {
   const root = new URL('../', import.meta.url);
   const read = url => readFileSync(url, 'utf8');
   assert.doesNotMatch(read(new URL('index.html', root)), /\bgame-link\b/);
@@ -42,7 +42,15 @@ test('The Products shortcut opens Games, with a return route from each game', ()
   const slide = products.match(/<article\b[^>]* id="game"[^>]*>[\s\S]*?<\/article>/)?.[0];
   assert.ok(slide, 'Missing game slide in Products');
   assert.match(slide, /<a class="text-link game-link" href="games\/"/);
-  assert.match(products, /<a class="game-link" href="games\/"/);
+  const preview = slide.match(/<a class="visual game-link" href="games\/">([\s\S]*?)<\/a>/)?.[1];
+  assert.match(preview, /<span class="sr">/);
+  const shortcuts = products.match(/<div class="shortcuts products">([\s\S]*?)<\/div>/)?.[1];
+  assert.match(shortcuts, /<a href="products\.html#game" data-go="game">/);
+  assert.doesNotMatch(shortcuts, /href="games\//);
+  for (const theme of ['', '-light']) {
+    assert.ok(shortcuts.includes(`images/games-overview${theme}-480.webp`));
+    assert.ok(preview.includes(`images/games-overview${theme}-800.webp`));
+  }
   assert.doesNotMatch(products, /href="games\/[a-z0-9-]+\//);
   const library = new URL('games/index.html', root);
   const gallery = read(library);
@@ -65,10 +73,13 @@ test('Products and the game share a palette and have previews for both themes', 
   const game = readFileSync(new URL('games/3d-fractal/index.html', root), 'utf8');
   assert.ok(products.includes('href="css/palette.css"'));
   assert.ok(game.includes('href="../../css/palette.css"'));
-  for (const prefix of ['ice-vault', 'ice-vault-light']) {
+  const gallery = readFileSync(new URL('games/index.html', root), 'utf8');
+  for (const theme of ['', '-light']) {
     for (const size of [480, 800]) {
-      const file = `images/${prefix}-${size}.webp`;
+      const file = `images/games-overview${theme}-${size}.webp`;
       assert.ok(products.includes(file) && existsSync(new URL(file, root)), file);
+      const gameCover = `images/ice-vault${theme}-${size}.webp`;
+      assert.ok(gallery.includes('../' + gameCover) && existsSync(new URL(gameCover, root)), gameCover);
     }
   }
 });

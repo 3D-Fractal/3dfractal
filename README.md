@@ -35,10 +35,11 @@ or Escape keeps the same slide selected.
 
 ## Browser games
 
-On Products, select Games to open `games/index.html`. Each card opens a game
+On Products, select Games to see the overview at `products.html#game`.
+Select the preview or View all games to open `games/index.html`. Each card opens a game
 in its own folder. Its back link returns to the corresponding card. The
 gallery links back to Products. All links keep the selected language and
-theme preview. The old `products.html#game` slide still opens the gallery.
+theme preview.
 Keep `game/index.html` as a redirect to Fractal Explorer for existing bookmarks.
 The site and games share
 `css/palette.css`. The renderer reads these colours when the theme changes.
