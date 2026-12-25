@@ -20,7 +20,8 @@ export const worlds = [
 ][column];
 
 const words = {
-  home: ['Till produkter', 'Til produkter', 'Back to products'],
+  home: ['Till spel', 'Til spill', 'Back to games'],
+  products: ['Till produkter', 'Til produkter', 'Back to products'],
   play: ['Spela', 'Spill', 'Play'],
   explore: ['Utforska', 'Utforsk', 'Explore'],
   choose: ['Välj värld', 'Velg verden', 'Choose world'],

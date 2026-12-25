@@ -1,0 +1,44 @@
+.lumen h1 {
+  font-size: min(7vw,8.8dvh,94px);
+  letter-spacing: .055em;
+}
+.lumen #start p { font-size: 1.14em; }
+.lumen.playing h1 { margin-bottom: 3dvh; font-size: min(6vw,7dvh,80px); }
+.lumen .stats {
+  grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.4dvh 1em;
+  margin-bottom: 2dvh;
+}
+.lumen .stats > div:nth-child(n) {
+  grid-column: auto; display: block; text-align: left;
+  padding-bottom: .35em;
+  border-bottom: 1px solid var(--control-line);
+}
+.lumen .stats b, .lumen #score { font-size: clamp(22px,min(3.2vw,4.7dvh),42px); font-weight: 620; }
+#notice { min-height: 3.6em; text-wrap: balance; margin-bottom: 1.5dvh; }
+#freeze:disabled { opacity: .71; }
+#freeze svg { width: 1.52em; height: 1.52em; }
+.lumen [data-act="up"] svg { transform: rotate(-90deg); }
+.lumen [data-act="down"] svg { transform: rotate(90deg); }
+[data-theme="dark"] #notice { color: var(--snow); text-shadow: 0 1px 5px var(--night); }
+@media (pointer:coarse), (max-width:850px) {
+  .lumen.playing #controls { display: flex; grid-column: 1/3; justify-self: center; }
+  .lumen.playing main { grid-template-rows: minmax(0,1fr) auto; row-gap: 1.6dvh; }
+}
+@media (max-width:680px) and (orientation:portrait), (max-aspect-ratio:4/5) {
+  .lumen h1 { font-size: min(9vw,5.2dvh); }
+  .lumen.playing h1 { display: none; }
+  .lumen #start p { font-size: 1em; text-align: center; text-wrap: balance; }
+  .lumen.playing main { grid-template-rows: minmax(0,1fr) auto auto; }
+  .lumen.playing #controls { display: flex; grid-column: 1; justify-self: center; }
+  .lumen .stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .35em; }
+  .lumen .stats > div:nth-child(n) { text-align: center; }
+  #notice { text-align: center; min-height: 1.75em; margin-bottom: 1.1dvh; }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .lumen.playing h1 { display: none; }
+  .lumen h1 { font-size: 8dvh; }
+  .lumen .stats { gap: .4em; margin-bottom: 1.1dvh; }
+  .lumen .stats > div:nth-child(n) { padding-bottom: 0; }
+  .lumen .stats b, .lumen #score { font-size: 5.3dvh; }
+  #notice { font-size: .89em; min-height: 1.5em; }
+}

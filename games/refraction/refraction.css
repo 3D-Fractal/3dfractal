@@ -1,0 +1,50 @@
+.refraction main {
+  grid-template-columns: minmax(0,1fr) min(39%,54dvh);
+  padding-right: 2%;
+  gap: 4%;
+}
+.refraction h1 {
+  font-size: min(4.68vw,6.62dvh,74px);
+  letter-spacing: .045em;
+  margin-bottom: 3.5dvh;
+}
+#start p { font-size: 1.12em; text-wrap: pretty; }
+.playing #view { cursor: default; }
+.playing h1 { font-size: min(4.1vw,5.6dvh,66px); }
+#chapter { color: var(--ice); }
+#name { margin-top: .35em; }
+#notice { min-height: 3.4em; margin-top: .85em; text-wrap: pretty; }
+[data-theme="dark"] #notice { color: var(--snow); text-shadow: 0 1px 5px var(--night); }
+.won #notice { color: var(--gold); }
+#list { list-style: none; margin: 1em 0 0; padding: 0; }
+#list li + li { border-top: 1px solid var(--control-line); }
+#list button { width: 100%; justify-content: start; min-height: 44px; gap: .95em; padding: .42em; text-align: left; }
+#list small { color: var(--ice); }
+#list span { margin-left: auto; display: flex; align-items: center; gap: .45em; color: var(--silver); }
+#list svg { color: var(--gold); }
+@media (max-width:680px) and (orientation:portrait), (max-aspect-ratio:4/5) {
+  .refraction main { grid-template-columns: 100%; padding: 0; row-gap: 1dvh; }
+  .refraction h1 { font-size: min(9.3vw,4.65dvh); margin-bottom: 1.5dvh; }
+  .playing h1 { display: none; }
+  #start p { text-align: center; font-size: 1em; text-wrap: balance; }
+  #match { text-align: center; }
+  #chapter { margin-top: 1.2dvh; }
+  #notice { margin-top: .45em; min-height: 2.95em; line-height: 1.4; text-wrap: balance; }
+  .counts { margin: 1.1dvh 0; }
+  .pair > div { padding: .43em .68em; }
+}
+@media (max-height:670px) {
+  .refraction h1 { margin-bottom: 1.5dvh; }
+  #start p { line-height: 1.4; font-size: 1em; }
+  #notice { margin-top: .48em; font-size: .96em; min-height: 2.9em; line-height: 1.4; }
+  .counts { margin-block: 1.2dvh; }
+  .record { margin-top: 1.5dvh; padding-block: .33em; }
+  #play { margin-top: 1.5dvh; }
+  .plain { min-height: 38px; margin-top: .55dvh; }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .refraction main { grid-template-columns: minmax(0,1fr) 44%; padding: 0; }
+  .refraction h1 { font-size: min(5.15vw,9dvh); }
+  #name { font-size: 1.4em; margin-top: .2em; }
+  #notice { min-height: 2.6em; }
+}

@@ -1,15 +1,39 @@
 import * as T from './vendor/three.module.min.js';
 import { common, geometry, random, uniforms } from './ice.js';
+import { signLocations } from './signs.js';
 
 // Use absolute distances for the drifts, their normals and the grain in the
 // snow. Both sections sharing an end row then agree, even after rebasing.
-function waterline(run, s, side) {
+function sectionRow(run, s, side, inset, signs) {
+  const track = run.track(s - run.offset);
   const wave = 1.51 * Math.sin(.16 * s + side) + .62 * Math.sin(.4 * s - side)
     + .34 * Math.sin(.83 * s + 2 * side);
   // A low snow shelf under the foot of each wave of glass.
   const delta = s - 21 - 48 * Math.round((s - 21) / 48);
   const shelf = side < 0 ? 3.7 * Math.exp(-delta * delta / 35) : 0;
-  return run.track(s - run.offset).x + side * (15.3 + wave - shelf);
+  const distance = 15.3 + wave - shelf - inset;
+  const x = track.x + side * distance;
+  const sign = signs.find(mark => mark.side === side && Math.abs(s - mark.s) < 12);
+  const blend = sign ? 1 - T.MathUtils.smoothstep(Math.abs(s - sign.s), 1.5, 12) : 0;
+  const shift = blend * (distance - track.width / 2);
+  return { s, side, x, y: track.y, blend, shift };
+}
+
+// Extend only the first few metres of the drift. Its underwater toe starts
+// at the edge of the lane, so the surface breaks the ice about 28 cm out.
+function bankX(row, d) {
+  const taper = 1 - T.MathUtils.smoothstep(d, 1.36, 9);
+  return row.x + row.side * (d - row.shift * taper);
+}
+
+function bankY(row, d) {
+  const { s, side, blend } = row;
+  const natural = drift(d, s, side);
+  if (!blend || d >= 9) return natural;
+  const toe = -.65 + .42 * (1 - Math.exp(-2.94 * d));
+  const snow = row.y + .16 + .04 * Math.sin(.75 * d + .62 * s);
+  const top = T.MathUtils.lerp(toe, snow, T.MathUtils.smoothstep(d, .55, 1.36));
+  return T.MathUtils.lerp(natural, top, blend * (1 - T.MathUtils.smoothstep(d, 4.3, 9)));
 }
 
 function drift(d, s, side) {
@@ -82,21 +106,23 @@ function mesh(p, index, normals, tint, trees) {
 // A narrow apron meets the lake. More widely spaced vertices suffice behind
 // the first drifts, where the ground rises into a wooded ridge.
 const rows = [0, .55, 1.36, 2.65, 4.3, 6.4, 9, 13, 18, 24, 32, 40, 50, 55];
-function banks(run, start, trees, inset) {
+function banks(run, start, trees, inset, signs) {
   const p = [], index = [], normals = [], tint = [];
   const stride = rows.length;
   for (const side of [-1, 1]) {
     const nearby = trees.filter(t => t.side === side && t.d < 17);
+    const posts = signs.filter(mark => mark.side === side).flatMap(mark => mark.posts);
+    const sample = s => sectionRow(run, s, side, inset, signs);
     for (let z = 0; z <= 48; z++) {
-      const s = start + z, bank = waterline(run, s, side) - inset * side;
-      const slope = (waterline(run, s + .1, side) - waterline(run, s - .1, side)) * 5;
+      const s = start + z, row = sample(s), before = sample(s - .1), after = sample(s + .1);
       const fade = T.MathUtils.smoothstep(Math.min(z, 48 - z), 0, 3);
       for (const d of rows) {
-        const x = bank + side * d;
-        const y = d === 55 ? -1 : drift(d, s, side);
+        const x = bankX(row, d);
+        const y = d === 55 ? -1 : bankY(row, d);
+        const slope = (bankX(after, d) - bankX(before, d)) * 5;
         const dx = d === 55 ? -2 * side : d === 50 ? 0
-          : side * (drift(d + .1, s, side) - drift(d - .1, s, side)) * 5;
-        const ds = d === 55 ? 0 : (drift(d, s + .1, side) - drift(d, s - .1, side)) * 5;
+          : (bankY(row, d + .1) - bankY(row, d - .1)) / (bankX(row, d + .1) - bankX(row, d - .1));
+        const ds = d === 55 ? 0 : (bankY(after, d) - bankY(before, d)) * 5;
         const i = p.length / 3;
         p.push(x, y, -z);
         normals.push(-dx, 1, ds - slope * dx);
@@ -105,6 +131,10 @@ function banks(run, start, trees, inset) {
         for (const tree of nearby) {
           const r = ((d - tree.d - side * .22) ** 2 + .48 * (z - tree.z + .55) ** 2) / tree.h ** 2;
           shadow = Math.max(shadow, .73 * fade * Math.max(0, 1 - 3 * r) ** 2);
+        }
+        for (const post of posts) {
+          const r = .36 * (x - post.x - .18) ** 2 + .27 * (s - run.offset - post.s + .45) ** 2;
+          shadow = Math.max(shadow, .42 * Math.max(0, 1 - r) ** 2);
         }
         tint.push(shadow, s);
         if (z && d) {
@@ -120,8 +150,8 @@ function banks(run, start, trees, inset) {
 
 function forest(trees, rand, ground) {
   const p = [], index = [], normals = [], tint = [];
-  for (const { side, z, h, d } of trees) {
-    const near = d < 8, far = d > 17;
+  for (const { side, z, h, d, near } of trees) {
+    const far = d > 17;
     // Root each tree in the actual triangle, including the coarser far ridge.
     const row = Math.floor(z) + (side < 0 ? 0 : 49);
     const col = rows.findIndex(r => r > d) - 1;
@@ -189,9 +219,18 @@ function forest(trees, rand, ground) {
 export function shoreSection(run, s, inset = 0) {
   const group = new T.Group();
   const rand = random(Math.imul(s, 7919) + 163);
+  const signs = run.world === 0 ? signLocations(run)
+    .map(mark => ({ s: mark.s + run.offset, side: mark.side, posts: mark.posts }))
+    .filter(mark => Math.abs(mark.s - s - 24) <= 37) : [];
   const trees = [];
   for (const side of [-1, 1]) {
-    const tree = (z, d, h) => trees.push({ z, h, d, side });
+    const tree = (z, d, h) => {
+      // Move foreground trees behind the sign without changing the seeded
+      // branch patterns of the rest of the forest.
+      const near = d < 8;
+      const behind = near && signs.some(mark => mark.side === side && Math.abs(s + z - mark.s) < 13);
+      trees.push({ z, h, d: behind ? d + 9 : d, side, near });
+    };
     // Leave the middle of the bank clear for the glass sculptures.
     const at = 11 + rand() * 3;
     tree(at, 3.4 + rand(), 3.7 + rand());
@@ -203,7 +242,7 @@ export function shoreSection(run, s, inset = 0) {
         tree(2 + (i + rand()) * 2, 18 + 7 * row + 7 * rand(), 3.4 + 4 * rand());
     }
   }
-  const bank = banks(run, s, trees, inset);
+  const bank = banks(run, s, trees, inset, signs);
   group.add(bank, forest(trees, rand, bank.geometry.attributes.position));
   return group;
 }

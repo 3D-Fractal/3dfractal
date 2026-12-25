@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#020914">
+  <title>Crystal Chess · 3D Fractal</title>
+  <script src="../shared/theme.js"></script>
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/palette.css">
+  <link rel="stylesheet" href="../shared/studio.css">
+  <link rel="stylesheet" href="chess.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body class="chess">
+  <header><a id="home" href="../#crystal-chess">Till spel</a></header>
+  <main>
+    <div id="stage">
+      <canvas id="view" tabindex="0" data-label="board" aria-describedby="message"></canvas>
+      <output id="focusCell" aria-live="polite"></output>
+    </div>
+    <aside>
+      <h1>Crystal <span>Chess</span></h1>
+      <section id="start">
+        <fieldset>
+          <legend data-t="modes"></legend>
+          <div class="segment" id="mode">
+            <button data-mode="ai" data-t="ai"></button>
+            <button data-mode="local" data-t="local"></button>
+          </div>
+        </fieldset>
+        <fieldset id="colours">
+          <legend data-t="colour"></legend>
+          <div class="segment" id="side">
+            <button data-side="1"><i></i><span data-t="white"></span></button>
+            <button data-side="-1"><i></i><span data-t="blue"></span></button>
+          </div>
+        </fieldset>
+        <button class="button primary" id="play" data-icon="play" data-t="play"></button>
+        <button class="button" id="resume" data-icon="restart" data-t="resume" hidden></button>
+      </section>
+      <section id="match" hidden>
+        <div class="turn" aria-live="polite">
+          <h2 id="status"></h2>
+          <p id="message"></p>
+        </div>
+        <div class="record"><small data-t="last"></small><b id="last"></b></div>
+        <div class="pair">
+          <button class="button" id="undo" data-icon="undo" data-t="undo"></button>
+          <button class="button" id="flip" data-icon="rotate" data-t="flip"></button>
+          <button class="button primary" id="again" data-icon="restart" data-t="again" hidden></button>
+        </div>
+        <button class="plain" id="menu" data-icon="menu" data-t="menu"></button>
+      </section>
+    </aside>
+  </main>
+  <dialog id="promotion" aria-labelledby="promotionTitle">
+    <div>
+      <h2 id="promotionTitle" data-t="promote"></h2>
+      <button id="cancel" data-icon="close" data-label="close"></button>
+    </div>
+    <form method="dialog">
+      <button class="button primary" value="5"></button>
+      <button class="button" value="4"></button>
+      <button class="button" value="3"></button>
+      <button class="button" value="2"></button>
+    </form>
+  </dialog>
+</body>
+</html>

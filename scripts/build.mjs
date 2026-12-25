@@ -141,7 +141,7 @@ function action({ layout, action, destination }) {
           </div>`;
   if (destination === 'meeting') return meeting(action);
   const label = '<span>' + text(action) + '</span>';
-  if (/^games\/[a-z0-9_-]+\/$/i.test(destination))
+  if (/^games\/(?:[a-z0-9_-]+\/)?$/i.test(destination))
     return `<a class="text-link game-link" href="${escape(destination)}">${label}${arrow}</a>`;
   if (/^(https:|mailto:)/.test(destination)) {
     const outside = destination.startsWith('https:');
@@ -162,7 +162,7 @@ const photos = ['one-sliders', 'ice-vault', 'listening-room', 'family-week', 'pr
 
 function photo(key, thumb = false) {
   if (key === 'ice-vault') {
-    return photoTag(key, thumb, 'photo dark') + photoTag('ice-vault-light', thumb, 'photo light');
+    return photoTag(key, thumb, 'photo dark') + photoTag(key + '-light', thumb, 'photo light');
   }
   return photoTag(key, thumb);
 }
@@ -171,9 +171,16 @@ function photoTag(key, thumb, classes = 'photo') {
   const [small, large] = key === 'one-sliders' ? [640, 1200] : [480, 800];
   const src = size => 'images/' + key + '-' + size + '.webp';
   const sources = thumb ? '' : ` srcset="${src(small)} ${small}w, ${src(large)} ${large}w" sizes="(max-width:529px) 80vw, min(28vw,430px)"`;
-  // Keep both small game captures ready for a theme change on Products.
-  const loading = key.startsWith('ice-vault') ? 'eager' : 'lazy';
+  // Keep both themes ready in the product list, loading large previews on demand.
+  const loading = thumb ? 'eager' : 'lazy';
   return `<img class="${classes}" src="${src(small)}"${sources} loading="${loading}" decoding="async" alt="">`;
+}
+
+function productShortcut({ id, layout, title, destination }) {
+  const label = photo(layout, true) + '<span>' + text(title) + '</span>' + arrow;
+  // The list opens the game library directly. Keep the slide for #game and the pager.
+  if (destination === 'games/') return `<a class="game-link" href="${destination}">${label}</a>`;
+  return link(id, label);
 }
 
 function visual({ layout, action, aside }) {
@@ -187,7 +194,7 @@ function visual({ layout, action, aside }) {
   if (layout === 'choices' || layout === 'products') {
     const links = layout === 'choices'
       ? Object.entries(choices).map(([id, label]) => link(id, '<span>' + text(label) + '</span>' + arrow))
-      : decks.products.filter(s => photos.includes(s.layout)).map(s => link(s.id, photo(s.layout, true) + '<span>' + text(s.title) + '</span>' + arrow));
+      : decks.products.filter(s => photos.includes(s.layout)).map(productShortcut);
     return `<div class="shortcuts ${layout}">\n          ${links.join('\n          ')}\n        </div>`;
   }
   return '';
@@ -273,7 +280,7 @@ function page(route) {
 ${head(route)}
   <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-${section === 'home' ? 400 : 300}-normal.woff2" crossorigin>
   <link rel="stylesheet" href="css/palette.css">
-  <link rel="stylesheet" href="css/style.css?v=44">
+  <link rel="stylesheet" href="css/style.css?v=46">
   <link rel="stylesheet" href="css/cookie-consent.css?v=12">
   <script id="routes" type="application/json">${JSON.stringify(targets)}</script>
   <script src="js/main.js?v=23"></script>

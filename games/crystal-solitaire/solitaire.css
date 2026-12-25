@@ -1,0 +1,78 @@
+.solitaire h1 {
+  font-size: min(5.1vw,7.35dvh,76px);
+  line-height: 1.08;
+  letter-spacing: .07em;
+}
+.solitaire h1 span { display: block; font-size: .938em; letter-spacing: .04em; }
+.solitaire.playing h1 { font-size: min(4vw,5.8dvh,56px); margin-bottom: 3.7dvh; }
+.solitaire .record { margin-top: 3dvh; }
+#savedMode { font-size: .85em; font-weight: 550; color: var(--silver); }
+.solitaire.playing main {
+  width: min(100%,165dvh,1640px);
+  padding-right: 1%;
+  grid-template-columns: minmax(0,1fr) min(31%,41dvh);
+  gap: 4%;
+}
+.solitaire.playing #view { cursor: pointer; }
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  align-items: baseline;
+  border-block: 1px solid var(--control-line);
+  padding: 1em 0;
+  text-align: center;
+}
+.scoreboard > div + div { border-left: 1px solid var(--control-line); }
+.scoreboard b { font-size: clamp(18px,1.85vw,30px); font-weight: 610; letter-spacing: -.02em; }
+.scoreboard small { margin-bottom: .2em; letter-spacing: .09em; }
+#best { color: var(--gold); }
+#message {
+  margin-block: 2.1dvh;
+  min-height: 3.1em;
+  font-size: .96em;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+#finish { margin-top: .65em; }
+#summary { white-space: pre-line; }
+#state #again { margin-top: 0; }
+
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio:6/5) {
+  .solitaire.playing main { grid-template-columns: minmax(0,1fr) 34%; gap: 2.5%; }
+}
+@media (orientation: portrait) {
+  .solitaire main, .solitaire.playing main {
+    width: 100%;
+    padding-right: 0;
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(0,1fr) auto;
+    gap: 1dvh;
+    margin-top: 1dvh;
+  }
+  .solitaire h1 { text-align: center; font-size: min(7.4vw,4.25dvh); margin: .6dvh 0 2dvh; }
+  .solitaire h1 span { display: inline; font-size: inherit; letter-spacing: inherit; }
+  .solitaire.playing h1 { display: none; }
+  .solitaire .record { margin-top: 1.6dvh; padding-block: .58em; }
+  .solitaire aside { width: min(100%,480px); justify-self: center; padding: 0 2vw; }
+  .solitaire.playing #stage { margin-inline: -2vw; }
+  .scoreboard { padding-block: .42em; }
+  .scoreboard b { font-size: 1.31em; }
+  .scoreboard small { margin-bottom: 0; }
+  #message { text-align: center; font-size: .9em; margin-block: .85dvh; min-height: 1.5em; }
+  #finish { margin-top: .45em; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .solitaire main, .solitaire.playing main {
+    grid-template-columns: minmax(0,1fr) 39%;
+    padding: 0;
+    gap: 3%;
+  }
+  .solitaire h1 { font-size: 6.1dvh; text-align: center; }
+  .solitaire h1 span { display: inline; }
+  .solitaire .record { padding-block: .25em; margin-top: 1.2dvh; }
+  .solitaire .segment { margin-top: .25em; }
+  .solitaire .button { font-size: .94em; }
+  .scoreboard { padding-block: .28em; }
+  .scoreboard small { margin-bottom: 0; font-size: .71em; }
+  #message { margin-block: .9dvh; font-size: .89em; line-height: 1.4; min-height: 2.8em; }
+}

@@ -19,8 +19,8 @@ repository root with a local HTTP server. No packages are required.
 Run `node scripts/build.mjs` with Node 20 or newer and commit the generated
 HTML and sitemap alongside the sources. Run `node scripts/build.mjs --check`
 to check that the files are up to date. Run
-`node --test scripts/site.test.mjs scripts/calendar.test.mjs scripts/game.test.mjs`
-with Node 22.7+ to verify the site, calendar and game. The deployed site does
+`node --test scripts/*.test.mjs`
+with Node 22.7+ to verify the site, calendar and all eight games. The deployed site does
 not need Node.
 
 For a quick review, open `/?lang=sv`, `/products.html?lang=no#audio` and
@@ -33,23 +33,70 @@ compare themes. In these previews the switch updates the URL only.
 Open the chessboard on a detail slide and check that closing it with a tap
 or Escape keeps the same slide selected.
 
-## 3D FRACTAL game
+## Browser games
 
-Open Products and select 3D FRACTAL (`products.html?lang=sv#game`) to launch
-the game, or open `games/3d-fractal/?lang=sv` through the same static HTTP
-server. Keep `game/index.html` as a redirect for existing bookmarks.
-The back link returns to the game slide in Products. Both links preserve
-the selected language and any theme preview. The site and game share
+On Products, select Games to open `games/index.html`. Each card opens a game
+in its own folder. Its back link returns to the corresponding card. The
+gallery links back to Products. All links keep the selected language and
+theme preview. The old `products.html#game` slide still opens the gallery.
+Keep `game/index.html` as a redirect to Fractal Explorer for existing bookmarks.
+The site and games share
 `css/palette.css`. The renderer reads these colours when the theme changes.
 The two `images/ice-vault-*.webp` sizes per theme are captures from Isvalvet.
 
 For GitHub Pages publish the repository root, including `games/`, `game/`,
-`css/`, `fonts/`, `icons/` and `.nojekyll`. All game URLs are relative. Opening
+`css/`, `fonts/`, `images/`, `icons/` and `.nojekyll`. All game URLs are relative. Opening
 the HTML directly from disk may block ES modules and audio loading.
 
 Place each additional game in its own `games/<slug>/` directory alongside
-`games/3d-fractal/`. Add a slide under `products` in `scripts/slides.json`
-with `destination` set to `games/<slug>/`, then run `node scripts/build.mjs`.
+`games/3d-fractal/`. Add a card in `games/index.html`, its category in
+`games/library.js` and light and dark WebP previews at 480 and 800 pixels
+wide. The card ID matches the folder name. The game links to `../#<slug>`.
+If the game list changes, update the overview copy in `scripts/slides.json`
+and run `node scripts/build.mjs`.
+
+### Glass board games
+
+All seven board games use `games/shared/` for the glass shader, controls and
+studio styling, with Three.js, audio and language utilities from
+`games/3d-fractal/`. Keep those directories together. The games store progress
+and records on the device under `3df-<slug>-v1`.
+
+- In `games/crystal-chess/`, play against the computer or another person on
+  the same device. Tap the piece and destination, drag between them or use
+  the arrow keys and Enter. The computer uses a local web worker. Castling,
+  en passant and promotion are supported. Threefold repetition and the
+  fifty-move rule automatically end the game in a draw.
+- In `games/refraction/`, rotate mirrors and prisms to illuminate every
+  crystal at once. Each of the ten levels has a hint and a best move count.
+  Tap a piece or cycle through the optics with the arrow keys and press
+  Space to turn. Use U to undo or R to restart the level.
+- In `games/infinity-pinball/`, hold and release the launch button or Space.
+  Use the left and right arrows, Shift keys or the two sides of the table
+  to flip. Light all three gold rings to raise the multiplier. Press Escape
+  to pause and resume. The three-ball game saves its state and high score.
+- In `games/go/`, play
+  against the local computer opponent or alternate on one device. Use a
+  9×9, 13×13 or 19×19 board. Tap an intersection or use the arrow keys
+  and Enter. Two passes start area scoring. Mark dead groups before
+  confirming or resume play to settle a dispute. White receives 6.5 komi.
+- In `games/prisma/`, complete rows
+  or same-colour 2×2 squares in the eight-column well. Loose blocks settle
+  after a clear and can trigger a chain. Use the arrow keys or WASD,
+  Space to drop and Escape to pause. On touch screens, tap to rotate,
+  drag sideways to move, swipe down to drop or use the on-screen controls.
+- In `games/lumen/`, collect all the lights and reach the portal in each
+  of three glass mazes. Use the arrow keys, WASD, swipes or the on-screen
+  arrows. Space or Freeze stops the patrols for three seconds and lets you
+  pass through them. This ability recharges twelve seconds after activation.
+- In `games/crystal-solitaire/`, play Klondike with one- or three-card draws.
+  Tap or click a card and then its destination, or drag it into place.
+  Tap the same card twice for a quick move. Scores and progress save locally.
+
+### Fractal Explorer
+
+- The glass logo signs are 3D scenery. In Isvalvet their posts sit in
+  snowbanks. Other worlds have a glass shelf on the edge of the bridge.
 
 - Play starts the selected adventure or continues from a checkpoint.
   Reach the golden portal to unlock the next world. The lower-left gamepad

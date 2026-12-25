@@ -5,6 +5,7 @@ import { Course, turn } from './course.js';
 import { Landscape, glassTower } from './landscape.js';
 import { Valley } from './valley.js';
 import { iceSculpture } from './frost.js';
+import { TrackSign } from './signs.js';
 
 export class World {
   constructor(run) {
@@ -12,7 +13,9 @@ export class World {
     this.camera = new T.PerspectiveCamera(60, 1, 0.07, 480);
     this.scene = new T.Scene();
     this.terrain = run.world === 0 ? new Valley(run) : new Landscape(run);
-    this.scene.add(sky(), this.terrain, flurry(1900));
+    const mark = new T.TextureLoader().load('../../icons/wordmark.svg', () => this.terrain.invalidate?.());
+    this.sign = new TrackSign(run, mark);
+    this.scene.add(sky(), this.terrain, this.sign, flurry(1900));
     this.islands = new Map();
     this.origin = new T.Vector3();
     this.params = {
@@ -116,6 +119,7 @@ export class World {
     }
     camera.updateProjectionMatrix();
     this.terrain.update(this.origin,aspect);
+    this.sign.update(this.origin);
     this.course.update(t, dt, fly, exit);
     if (winter) this.terrain.reflect(renderer,this.scene,camera);
     renderer.clear();
@@ -130,6 +134,7 @@ export class World {
     renderer.render(this.course.scene, camera);
   }
   dispose() {
+    this.sign.dispose();
     this.terrain.dispose?.();
     this.reflection?.dispose();
     disposeGroup(this.scene);

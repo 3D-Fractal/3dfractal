@@ -678,7 +678,7 @@ h1 em, h2 em { font-weight: 400; font-style: normal; color: var(--ice); }
 @container (min-width: 616px) {
   .shortcuts.products a { padding-block: .53em; }
 }
-.ice-vault img, .shortcuts a[data-go="game"] img { object-position: 50% 84%; }
+.ice-vault img, .shortcuts .game-link img { object-position: 50% 84%; }
 html:not([data-theme="light"]) .photo.light, html[data-theme="light"] .photo.dark { display: none; }
 .slide:has(.visual) { grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr); gap: 4.35cqw; }
 .visual { min-width: 0; position: relative; }

@@ -22,9 +22,9 @@ const pages = {
       'Products and concepts – 3D Fractal'
     ),
     description: copy(
-      'Utforsk guidene fra OneSliders, spill 3D FRACTAL i nettleseren og les om høyttalerkonseptet Custom HiFi og ideen bak Familiens hverdag.',
-      'Upptäck guiderna från OneSliders, spela 3D FRACTAL i webbläsaren och läs om högtalarkonceptet Custom HiFi och idén bakom Familjens vardag.',
-      'Explore OneSliders guides, play 3D FRACTAL in your browser and learn about the Custom HiFi speaker concept and our idea for a family planner.'
+      'Spill Fractal Explorer, Crystal Chess og seks andre spill i nettleseren. Utforsk reiseguidene fra OneSliders og ideene bak Custom HiFi og Familiens hverdag.',
+      'Spela Fractal Explorer, Crystal Chess och sex andra spel i webbläsaren. Upptäck reseguiderna från OneSliders och idéerna bakom Custom HiFi och Familjens vardag.',
+      'Play Fractal Explorer, Crystal Chess and six more games in your browser. Explore OneSliders travel guides, Custom HiFi and our family planner.'
     )
   },
   services: {
@@ -139,6 +139,7 @@ function structuredData(route, url, image) {
       '@type': 'CollectionPage',
       mentions: [
         { '@type': 'WebSite', name: 'OneSliders', url: 'https://one-sliders.com/' },
+        { '@type': 'CollectionPage', name: names('Spill', 'Spel', 'Games'), url: base + 'games/' },
         { '@type': 'Thing', name: 'Custom HiFi' },
         { '@type': 'Thing', name: names('Familiens hverdag', 'Familjens vardag', 'Family planner') }
       ]

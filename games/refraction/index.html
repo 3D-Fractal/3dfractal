@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#020914">
+  <title>Refraction · 3D Fractal</title>
+  <script src="../shared/theme.js"></script>
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/palette.css">
+  <link rel="stylesheet" href="../shared/studio.css">
+  <link rel="stylesheet" href="refraction.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body class="refraction">
+  <header><a id="home" href="../#refraction">Till spel</a></header>
+  <main>
+    <div id="stage"><canvas id="view" tabindex="0" data-label="board"></canvas></div>
+    <aside>
+      <h1>Refraction</h1>
+      <section id="start">
+        <p data-t="objective"></p>
+        <div class="record"><span data-icon="trophy" data-t="progress"></span><b id="progress"></b></div>
+        <button class="button primary" id="play" data-icon="play" data-t="play"></button>
+        <button class="button" id="resume" data-icon="restart" data-t="resume" hidden></button>
+        <button class="plain" id="levels" data-icon="menu" data-t="levels"></button>
+      </section>
+      <section id="match" hidden>
+        <small id="chapter"></small>
+        <h2 id="name"></h2>
+        <p id="notice" role="status"></p>
+        <div class="pair counts">
+          <div><span data-t="targets"></span><b id="lit"></b></div>
+          <div><span data-t="moves"></span><b id="moves"></b></div>
+        </div>
+        <div class="pair">
+          <button class="button" id="undo" data-icon="undo" data-t="undo"></button>
+          <button class="button" id="reset" data-icon="restart" data-t="restart"></button>
+          <button class="button primary" id="next" hidden></button>
+        </div>
+        <div class="pair">
+          <button class="plain" id="hint" data-icon="help" data-t="hint"></button>
+          <button class="plain" id="menu" data-icon="menu" data-t="menu"></button>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <dialog id="chooser" aria-labelledby="chooserTitle">
+    <div>
+      <h2 id="chooserTitle" data-t="levels"></h2>
+      <button id="close" data-label="close" data-icon="close"></button>
+    </div>
+    <ol id="list"></ol>
+  </dialog>
+</body>
+</html>

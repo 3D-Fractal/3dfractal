@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#020914">
+  <title>Crystal Solitaire · 3D Fractal</title>
+  <script src="../shared/theme.js"></script>
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/palette.css">
+  <link rel="stylesheet" href="../shared/studio.css">
+  <link rel="stylesheet" href="solitaire.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body class="solitaire">
+  <header><a id="home" href="../#crystal-solitaire">Till spel</a></header>
+  <main>
+    <div id="stage">
+      <canvas id="view" tabindex="-1" data-label="board" aria-describedby="message"></canvas>
+    </div>
+    <aside>
+      <h1>Crystal <span>Solitaire</span></h1>
+      <section id="start">
+        <fieldset>
+          <legend data-t="draw"></legend>
+          <div class="segment" id="draw">
+            <button data-draw="1" data-t="one"></button>
+            <button data-draw="3" data-t="three"></button>
+          </div>
+        </fieldset>
+        <div class="record">
+          <span data-icon="trophy" data-t="fewest"></span>
+          <b id="record" aria-live="polite"></b>
+        </div>
+        <button class="button primary" id="play" data-icon="play" data-t="play"></button>
+        <button class="button" id="resume" data-icon="restart" hidden>
+          <span data-t="resume"></span><span id="savedMode"></span>
+        </button>
+      </section>
+      <section id="match" hidden>
+        <div class="scoreboard">
+          <div><small data-t="time"></small><b id="time" role="timer">00:00</b></div>
+          <div><small data-t="moves"></small><b id="moves">0</b></div>
+          <div><small data-t="best"></small><b id="best">—</b></div>
+        </div>
+        <p id="message" role="status"></p>
+        <div class="pair">
+          <button class="button" id="hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15c0-2.8-3-3-3-7a6 6 0 0 1 12 0c0 4-3 4.2-3 7zM9 18h6m-5 3h4" fill="none" stroke-width="1.75"/></svg>
+            <span data-t="hint"></span>
+          </button>
+          <button class="button" id="undo" data-icon="undo" data-t="undo"></button>
+        </div>
+        <button class="button primary" id="finish" data-icon="tick" data-t="finish" hidden></button>
+        <div class="pair">
+          <button class="plain" id="pause" data-icon="pause" data-t="pause"></button>
+          <button class="plain" id="menu" data-icon="menu" data-t="menu"></button>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <dialog id="state" aria-labelledby="title" aria-describedby="summary">
+    <h2 id="title"></h2>
+    <p id="summary"></p>
+    <button class="button primary" id="continue" data-icon="play" data-t="resume"></button>
+    <button class="button primary" id="again" data-icon="restart" data-t="again" hidden></button>
+    <button class="plain" id="toMenu" data-icon="menu" data-t="menu"></button>
+  </dialog>
+</body>
+</html>

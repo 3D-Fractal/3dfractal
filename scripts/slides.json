@@ -31,9 +31,9 @@
         "en": "Tomorrow’s ~products."
       },
       "body": {
-        "no": "Prøv reiseguidene våre og nettleserspillet 3D FRACTAL. Se også hva vi utvikler for musikk og familieliv.",
-        "sv": "Prova våra reseguider och webbläsarspelet 3D FRACTAL. Se också vad vi utvecklar för musik och familjeliv.",
-        "en": "Try our travel guides and play 3D FRACTAL in your browser. Explore our ideas for music and family life."
+        "no": "Utforsk reiseguidene våre, åtte nettleserspill og ideer for musikk og familieliv.",
+        "sv": "Utforska våra reseguider, åtta webbläsarspel och idéer för musik och familjeliv.",
+        "en": "Explore our travel guides, eight browser games and ideas for music and family life."
       }
     },
     {
@@ -61,22 +61,26 @@
       "id": "game",
       "layout": "ice-vault",
       "label": {
-        "no": "Nettleserspill",
-        "sv": "Webbläsarspel",
-        "en": "Browser game"
+        "no": "Rett i nettleseren",
+        "sv": "Direkt i webbläsaren",
+        "en": "In your browser"
       },
-      "title": "3D FRACTAL",
+      "title": {
+        "no": "Spill",
+        "sv": "Spel",
+        "en": "Games"
+      },
       "body": {
-        "no": "Styr en glasskule gjennom fem fraktalverdener. Samle energi, hopp over avgrunner og finn den gylne portalen.",
-        "sv": "Styr en glaskula genom fem fraktalvärldar. Samla energi, hoppa över avgrunder och hitta den gyllene portalen.",
-        "en": "Guide a glass marble through five fractal worlds. Collect energy, leap across gaps and find the golden portal."
+        "no": "Velg blant åtte spill. Spill Crystal Chess, led lyset gjennom prismer i Refraction eller slå rekorden din i Infinity Pinball.",
+        "sv": "Välj bland åtta spel. Ta ett parti Crystal Chess, led ljuset genom prismor i Refraction eller slå ditt rekord i Infinity Pinball.",
+        "en": "Pick one of eight games. Play Crystal Chess, guide light through prisms in Refraction or beat your high score in Infinity Pinball."
       },
       "action": {
-        "no": "Spill nå",
-        "sv": "Spela nu",
-        "en": "Play now"
+        "no": "Se alle spill",
+        "sv": "Visa alla spel",
+        "en": "View all games"
       },
-      "destination": "games/3d-fractal/"
+      "destination": "games/"
     },
     {
       "id": "audio",

@@ -119,7 +119,7 @@ function applyTheme() {
   uniforms.day.value = Number(light);
   const selector = panel.querySelector('select[name="theme"]');
   if (selector) selector.value = next;
-  $('home').href = '../../products.html?lang=' + lang + (preview ? '&theme=' + next : '') + '#game';
+  $('home').href = '../?lang=' + lang + (preview ? '&theme=' + next : '') + '#3d-fractal';
   $('theme')
     .querySelector('use')
     .setAttribute('href', light ? '#moon' : '#sun');
@@ -614,7 +614,7 @@ refresh();
 document.body.classList.add('loaded');
 
 function unavailable() {
-  dialog('3D FRACTAL', null);
+  dialog('Fractal Explorer', null);
   line(t('unsupported'));
   button(t('retry'), () => location.reload(), true);
   button(t('home'), () => location.assign($('home').href));

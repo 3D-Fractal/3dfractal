@@ -1,0 +1,33 @@
+.chess h1 { font-size: min(5.45vw,7.8dvh,78px); line-height: 1.04; letter-spacing: .045em; }
+.chess h1 span { display: block; font-size: 1.23em; letter-spacing: .089em; }
+.chess.playing h1 { font-size: min(4vw,5.6dvh,55px); margin-bottom: 3dvh; }
+.playing #view { cursor: pointer; }
+.chess .record { margin: 1.5dvh 0 3.5dvh; }
+#last { letter-spacing: .04em; }
+#focusCell { position: absolute; overflow: hidden; clip-path: inset(50%); width: 1px; height: 1px; }
+#side i {
+  width: 1.18em;
+  height: 1.18em;
+  border-radius: 100%;
+  background: radial-gradient(circle at 30% 20%, white, #e2eef9 19%, #7791af 66%, white);
+  box-shadow: inset 0 0 0 1px #dfedff96, 0 2px 3px #0111244a;
+}
+#side [data-side="-1"] i {
+  background: radial-gradient(circle at 35% 16%, white, #2155dc 16%, #001543 66%, #2762f5);
+}
+#promotion form { margin-top: 1.25em; }
+@media (max-width:680px) and (orientation:portrait), (max-aspect-ratio:4/5) {
+  .chess h1 { font-size: min(8.2vw,4.6dvh); }
+  .chess h1 span { display: inline; font-size: inherit; letter-spacing: inherit; }
+  .chess.playing h1 { display: none; }
+  .chess .record { padding: .5em 0; margin: .6dvh 0 1.7dvh; }
+}
+@media (max-height:670px) {
+  .chess legend { font-size: .73em; letter-spacing: .06em; margin-bottom: .3em; }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .chess h1 { font-size: 6.2dvh; text-align: center; }
+  .chess h1 span { display: inline; font-size: inherit; }
+  .chess .record { margin: .8dvh 0 2dvh; padding: .42em 0; }
+  .chess fieldset + fieldset { margin-top: 1.6dvh; }
+}

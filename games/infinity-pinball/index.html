@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#020914">
+  <title>Infinity Pinball · 3D Fractal</title>
+  <script src="../shared/theme.js"></script>
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/palette.css">
+  <link rel="stylesheet" href="../shared/studio.css">
+  <link rel="stylesheet" href="pinball.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body class="pinball">
+  <header><a id="home" href="../#infinity-pinball">Till spel</a></header>
+  <main>
+    <div id="stage"><canvas id="view" tabindex="0" data-label="board"></canvas></div>
+    <aside>
+      <h1>Infinity <span>Pinball</span></h1>
+      <section id="start">
+        <p data-t="objective"></p>
+        <div class="record"><span data-icon="trophy" data-t="record"></span><b id="best">0</b></div>
+        <button class="button primary" id="play" data-icon="play" data-t="play"></button>
+        <button class="button" id="resume" data-icon="restart" data-t="resume" hidden></button>
+      </section>
+      <section id="match" hidden>
+        <div class="readouts">
+          <div><small data-t="score"></small><b id="score">0</b></div>
+          <div><small data-t="balls"></small><b id="balls">3</b></div>
+          <div><small data-t="bonus"></small><b id="multiplier">×1</b></div>
+          <button id="pause" class="button" data-label="pause" data-icon="pause"></button>
+        </div>
+        <p id="notice" role="status"></p>
+        <div id="controls">
+          <button id="left" class="button" data-act="left" data-label="left" data-icon="back"></button>
+          <button id="launch" class="button primary" data-act="launch">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M5 20h14"/></svg>
+            <span data-t="launch"></span>
+          </button>
+          <button id="right" class="button" data-act="right" data-label="right" data-icon="right"></button>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <dialog id="state" aria-labelledby="status">
+    <h2 id="status"></h2>
+    <p id="summary"></p>
+    <button id="continue" class="button primary" data-icon="play" data-t="resume"></button>
+    <button id="restart" class="button" data-icon="restart" data-t="restart"></button>
+    <button id="menu" class="plain" data-icon="menu" data-t="menu"></button>
+  </dialog>
+</body>
+</html>

@@ -6,33 +6,55 @@ import { sponge, uniforms } from '../games/3d-fractal/ice.js';
 import { Valley } from '../games/3d-fractal/valley.js';
 import { disposeGroup } from '../games/3d-fractal/sculptures.js';
 import { glassFrame } from '../games/3d-fractal/landscape.js';
-import { Matrix4, Vector3 } from '../games/3d-fractal/vendor/three.module.min.js';
+import { signLocations, TrackSign } from '../games/3d-fractal/signs.js';
+import { shoreSection } from '../games/3d-fractal/shore.js';
+import { Matrix4, Raycaster, Texture, Vector3 } from '../games/3d-fractal/vendor/three.module.min.js';
 
-test('The Products slide links to a self-contained Pages game and back', () => {
+function checkResources(entry) {
   const root = new URL('../', import.meta.url);
   const read = url => readFileSync(url, 'utf8');
-  assert.doesNotMatch(read(new URL('index.html', root)), /\bgame-link\b/);
-  const products = read(new URL('products.html', root));
-  const slide = products.match(/<article\b[^>]* id="game"[^>]*>[\s\S]*?<\/article>/)?.[0];
-  assert.ok(slide, 'Missing game slide in Products');
-  assert.match(slide, /<a class="text-link game-link" href="games\/3d-fractal\/"/);
-  const entry = new URL('games/3d-fractal/index.html', root);
-  assert.match(read(entry), /href="\.\.\/\.\.\/products\.html#game"/);
-  const pending = [entry, new URL('audio/isvalvet.mp3', entry), new URL('audio/crystal.wav', entry)];
+  const pending = [entry, new URL('games/3d-fractal/audio/isvalvet.mp3', root),
+    new URL('games/3d-fractal/audio/crystal.wav', root)];
   const checked = new Set();
   while (pending.length) {
     const url = pending.pop();
     if (checked.has(url.href)) continue;
     checked.add(url.href);
     assert.ok(url.href.startsWith(root.href) && existsSync(url), url.href);
-    if (!url.href.startsWith(new URL('.', entry).href) || !/\.(css|html|js)$/.test(url.pathname)) continue;
-    const references = /(?:\b(?:src|href)=["']|\bfrom\s*["']|url\(["']?)([^"')\s]+)/g;
+    if (!url.href.startsWith(new URL('games/', root).href) || !/\.(css|html|js)$/.test(url.pathname)) continue;
+    const references = /(?:\b(?:src|href)=["']|\bfrom\s*["']|url\(["']?|\.load\(["']|new Worker\(new URL\(["'])([^"')\s]+)/g;
     for (const [, target] of read(url).matchAll(references)) {
       if (target.startsWith('#')) continue;
       assert.ok(!target.startsWith('/'), target);
       pending.push(new URL(target, url));
     }
   }
+  return checked;
+}
+
+const glassGames = ['crystal-chess', 'refraction', 'infinity-pinball', 'lumen', 'go', 'prisma', 'crystal-solitaire'];
+
+test('The Products shortcut opens Games, with a return route from each game', () => {
+  const root = new URL('../', import.meta.url);
+  const read = url => readFileSync(url, 'utf8');
+  assert.doesNotMatch(read(new URL('index.html', root)), /\bgame-link\b/);
+  const products = read(new URL('products.html', root));
+  const slide = products.match(/<article\b[^>]* id="game"[^>]*>[\s\S]*?<\/article>/)?.[0];
+  assert.ok(slide, 'Missing game slide in Products');
+  assert.match(slide, /<a class="text-link game-link" href="games\/"/);
+  assert.match(products, /<a class="game-link" href="games\/"/);
+  assert.doesNotMatch(products, /href="games\/[a-z0-9-]+\//);
+  const library = new URL('games/index.html', root);
+  const gallery = read(library);
+  assert.ok(gallery.includes('href="../products.html"'));
+  checkResources(library);
+  for (const name of ['3d-fractal', ...glassGames]) {
+    assert.ok(gallery.includes(`id="${name}" href="${name}/"`), name);
+    const game = read(new URL(`${name}/index.html`,library));
+    assert.ok(game.includes(`href="../#${name}"`), name);
+  }
+  const entry = new URL('games/3d-fractal/index.html', root);
+  const checked = checkResources(entry);
   for (const library of ['three.module.min.js', 'three.core.min.js'])
     assert.ok(checked.has(new URL('vendor/' + library, entry).href));
 });
@@ -50,6 +72,23 @@ test('Products and the game share a palette and have previews for both themes', 
     }
   }
 });
+
+for (const name of glassGames) {
+  test(`Games and ${name} use local Pages routes, themed captures and the shared renderer`, () => {
+    const root = new URL('../', import.meta.url);
+    const read = url => readFileSync(url, 'utf8');
+    const gallery = read(new URL('games/index.html',root));
+    const entry = new URL(`games/${name}/index.html`,root);
+    for (const mode of ['', '-light']) for (const size of [480,800]) {
+      const photo = `images/glass-${name}${mode}-${size}.webp`;
+      assert.ok(gallery.includes('../' + photo) && existsSync(new URL(photo, root)), photo);
+    }
+    const checked = checkResources(entry);
+    if (name === 'crystal-chess') assert.ok(checked.has(new URL('./worker.js',entry).href));
+    for (const path of ['css/palette.css','games/shared/glass.js','games/3d-fractal/vendor/three.module.min.js',
+      'icons/wordmark.svg',`games/${name}/rules.js`]) assert.ok(checked.has(new URL(path,root).href),path);
+  });
+}
 
 test('The two-level logo has real tunnels and no internal cube faces', () => {
   const model = sponge(2);
@@ -121,6 +160,92 @@ test('Endless origin shifts translate glass formations only along Z', () => {
     assertFrame(glassFrame(run, absoluteS), expected);
   }
 });
+
+function trackSigns(run) {
+  const before = structuredClone(run);
+  const signs = signLocations(run);
+  assert.deepEqual({ ...run }, before, 'Decorative signs changed the simulation');
+  return signs.toSorted((a, b) => a.s - b.s);
+}
+
+test('Each course has two to five spaced roadside signs clear of gaps and blocks', () => {
+  for (let world = 0; world < 5; world++) {
+    const run = new Run(world);
+    const signs = trackSigns(run);
+    assert.ok(signs.length >= 2 && signs.length <= 5);
+    signs.forEach(({ s, side }, i) => {
+      assert.ok(s > 0 && s < run.length);
+      assert.ok(side === -1 || side === 1);
+      if (i) assert.ok(s - signs[i - 1].s >= 3 * MAX_SPEED, 'Less than three seconds between signs');
+      assert.ok(run.gaps.every(g => s < g.start || s > g.end));
+      assert.ok(run.obstacles.every(b => Math.abs(s - b.s) > b.depth / 2));
+    });
+  }
+});
+
+test('Endless signs keep their absolute positions and sides across a 120 m shift', () => {
+  const run = new Run(0, 'endless');
+  const overlap = () => trackSigns(run)
+    .map(({ s, side }) => ({ s: s + run.offset, side }))
+    .filter(({ s }) => s >= 120 && s < 360);
+  const before = overlap();
+  assert.ok(before.length > 0);
+  followEnergy(run, 120);
+  assert.equal(run.offset, 120);
+  assert.deepEqual(overlap(), before);
+});
+
+test('The sign stays fixed beside the road as the player passes it', () => {
+  const origin = new Vector3();
+  for (let world = 0; world < 5; world++) {
+    const run = new Run(world);
+    const sign = new TrackSign(run, new Texture({}));
+    try {
+      for (const { s, side } of signLocations(run)) {
+        run.s = s - 15;
+        sign.update(origin);
+        assert.ok(sign.visible);
+        sign.updateMatrix();
+        const pose = sign.matrix.clone();
+        run.s = s + 1;
+        sign.update(origin);
+        sign.updateMatrix();
+        assertFrame(sign.matrix, pose);
+        const { x, angle, width } = run.track(s);
+        const lateral = sign.position.x * Math.cos(angle) + sign.position.y * Math.sin(angle);
+        assert.ok(side * (lateral - x) > width/2 + 2.75, 'Sign overlaps the lane');
+
+        sign.updateMatrixWorld(true);
+        if (world !== 0) assertPostsReachGround(sign, sign.shoulder, angle);
+        else for (const inset of [0, 5.6]) {
+          const start = Math.floor(s / 48) * 48;
+          const snow = shoreSection(run, start, inset);
+          snow.position.z = -start;
+          snow.updateMatrixWorld();
+          assertPostsReachGround(sign, snow.children[0], angle);
+          disposeGroup(snow);
+        }
+      }
+    } finally {
+      sign.dispose();
+      disposeGroup(sign);
+    }
+  }
+});
+
+function assertPostsReachGround(sign, surface, roll) {
+  const posts = sign.children.filter(child => child.name === 'sign-post');
+  assert.equal(posts.length, 2);
+  const down = new Vector3(Math.sin(roll), -Math.cos(roll), 0);
+  for (const post of posts) {
+    const length = post.geometry.parameters.height;
+    const top = post.localToWorld(new Vector3(0, length/2, 0));
+    const point = sign.worldToLocal(top.clone());
+    assert.ok(Math.abs(point.x) < 2.6 && Math.abs(point.y + .84) < .02 && Math.abs(point.z) < .03);
+    const ray = new Raycaster(top, down, 0, length);
+    assert.ok(ray.intersectObject(surface).length, 'Road sign post does not touch the ground');
+  }
+}
 
 function roll(run, ticks, x = 0, s = 0) {
   for (let i = 0; i < ticks; i++) run.tick(STEP, x, s);
