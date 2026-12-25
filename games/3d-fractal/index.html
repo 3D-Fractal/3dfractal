@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#020914">
+  <title>3D FRACTAL</title>
+  <style>
+    @view-transition { navigation: auto; }
+    html { background: var(--canvas) }
+    body:not(.loaded) #menu { visibility: hidden }
+  </style>
+  <script>
+    // Match the referring page before the browser downloads Three.js.
+    let initial = new URLSearchParams(location.search).get('theme');
+    if (!['light', 'dark'].includes(initial)) {
+      try { initial = localStorage.getItem('3df-theme'); } catch {}
+    }
+    if (!['light', 'dark'].includes(initial)) {
+      initial = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = initial;
+  </script>
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/montserrat-latin-400-normal.woff2" as="font" crossorigin>
+  <link rel="stylesheet" href="../../css/palette.css">
+  <link rel="stylesheet" href="game.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.8 3a9.2 9.2 0 1 0 11.1 11.1Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.2a1 1 0 011.5-.9l13 7.8a1 1 0 010 1.8l-13 7.8a1 1 0 01-1.5-.9z"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="m16.6 7.4-2.9 6.3-6.3 2.9 2.9-6.3zM10.3 10.3l3.4 3.4"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.2" ry="9.6"/><path d="M2.5 12h19M4 6.6q8 2.8 16 0M4 17.4q8-2.8 16 0"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="m9.5 4 .7-2h3.6l.7 2 2 .9 2-.9L21 6.6l-1 2 .8 2 1.7.6v2.7l-1.9.7-.8 1.9.8 1.9-2.6 2.5-1.9-1-1.9.8-.6 1.7h-3.2l-.6-1.7-1.9-.8-1.9 1-2.6-2.5.8-1.9-.8-1.9-1.9-.7v-2.7l1.7-.6.8-2-1-2L5.5 4l2 .9z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4M4 12l8-8 8 8"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0110 0v3m-5 5v2"/><rect x="4" y="10" width="16" height="11" rx="2"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4.6 7-4.2 6.2 0-.4 2-3.2 1.8-3.2 5m0 3h.01"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="pad" viewBox="0 0 24 24"><path d="M7 5h10c3 0 4 5 5 11 .6 4-2.6 4.4-4 2.5L15.5 16h-7L6 18.5C4.6 20.4 1.4 20 2 16 3 10 4 5 7 5Z"/><path d="M5.5 10.5h4M7.5 8.5v4m8-1h.1m2.3-2.3h.1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+  </svg>
+  <canvas id="scene" aria-label="3D FRACTAL"></canvas>
+  <div id="shade"></div>
+  <div id="menu">
+    <header>
+      <a id="home" class="plain" href="../../products.html#game"><svg><use href="#arrow"/></svg><span data-word="home">Till produkter</span></a>
+      <div class="tools">
+        <button id="theme" class="circle" aria-label="Tema"><svg><use href="#sun"/></svg></button>
+        <button id="sound" class="circle" aria-label="Ljud"><svg><use href="#speaker"/></svg></button>
+        <button id="full" class="circle" aria-label="Helskärm"><svg><use href="#expand"/></svg></button>
+      </div>
+    </header>
+    <main>
+      <h1>3D FRACTAL</h1>
+      <div class="chapter"><span id="levelName">Värld 01</span><i></i><span id="worldName">Isvalvet</span></div>
+      <div class="actions">
+        <button id="playGame" class="glass primary"><svg><use href="#play"/></svg><span data-word="play">Spela</span></button>
+        <button id="explore" class="glass"><svg><use href="#compass"/></svg><span data-word="explore">Utforska</span></button>
+        <button id="worlds" class="glass"><svg><use href="#globe"/></svg><span data-word="choose">Välj värld</span></button>
+        <button id="settings" class="glass"><svg><use href="#gear"/></svg><span data-word="settings">Inställningar</span></button>
+      </div>
+    </main>
+    <footer>
+      <button id="modes" class="plain"><svg><use href="#pad"/></svg><span id="modeName">Äventyr</span><svg><use href="#down"/></svg></button>
+      <button id="how" class="plain"><svg><use href="#help"/></svg><span data-word="controls">Kontroller</span></button>
+    </footer>
+  </div>
+  <div id="hud" hidden>
+    <header>
+      <div id="stage"><small id="stageNum"></small><b id="stageName"></b></div>
+      <time id="timer">00:00.00</time>
+      <div class="tools">
+        <div id="energy"><i></i><span id="score"></span></div>
+        <button id="stop" class="circle" aria-label="Paus"><svg><use href="#pause"/></svg></button>
+      </div>
+    </header>
+    <div id="notice" role="status"></div>
+    <div id="hint"></div>
+    <div id="touch">
+      <div id="stick"><div></div></div>
+      <button id="jump" class="circle"><svg><use href="#up"/></svg></button>
+      <button id="descend" class="circle" hidden><svg><use href="#up"/></svg></button>
+    </div>
+  </div>
+  <div id="flash"></div>
+  <dialog id="panel" aria-labelledby="heading">
+    <div class="panel-head">
+      <h2 id="heading"></h2>
+      <button id="exit" class="circle" aria-label="Stäng"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <noscript>3D FRACTAL behöver JavaScript och WebGL 2.</noscript>
+</body>
+</html>

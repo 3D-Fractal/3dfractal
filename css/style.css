@@ -31,40 +31,19 @@
 }
 
 :root {
-  /* Blue glass at night, silver glass in daylight. */
-  --deep: #020914;
-  --night: #031225;
-  --navy: #061d35;
-  --glacier: #8ec8f3;
-  --mist: #c9ddee;
-  --pearl: #e2eef9;
-  --snow: #f4f8fc;
-
-  color-scheme: dark;
-  --canvas: var(--deep);
-  --ink: var(--snow);
-  --ice: var(--glacier);
-  --silver: var(--mist);
   --line: #a9d6f231;
   --divider: #b5dbff35;
   --emphasis: #fff;
   --highlight: #a4d8fa19;
-  --on-frost: var(--night);
   --page-text: var(--pearl);
   --dot: #96b8d3b8;
   --active-dot: #abdafe;
   --viewer: radial-gradient(ellipse, #092646, var(--night) 60%, var(--deep));
   --frost: var(--mist);
-  --primary-face: linear-gradient(151deg, #e1f3ffda 4%, #c3def5d6 65%, #c0ddf8b5);
-  --primary-shadow: 0 3px 9px #00132844, inset 0 1px 2px #e7f5ffcc, inset 0 -1px 1px #c6e0ff4f;
   --primary-glass: url("../images/glass-crystal-ice.webp");
   --secondary-glass: url("../images/glass-crystal-night.webp");
-  --control: linear-gradient(153deg, #c5e3ff30, #a0d1f90a 60%, #85b9ee29), #37557528;
-  --control-line: #b6dafe59;
-  --control-shadow: 0 1px 5px #030a1833, inset 0 1px 1px #d5eaff3b, inset 0 -1px 2px #e2f7ff11;
   --accent-glass: linear-gradient(145deg, #bce2ff33, #a2d3ff0f), #37658c33;
   --accent-shadow: inset 0 0 0 1px var(--divider), inset 0 1px 1px #fff1;
-  --title-light: linear-gradient(172deg, #e8f4ff 4%, #a2c9ed 32%, #81b4e2 66%, #c6e6ff 89%);
   --rim: linear-gradient(135deg, #deefffd6, #94c3eb4d 24%, #73a8d067 50%, #beddf79c 81%, #d0edff73);
   --glass: linear-gradient(120deg, #8ec9ff0f, #09223c38 52%, #5ca9e51a);
   --edge: #c0ddff36;
@@ -84,19 +63,11 @@
   overflow-wrap: anywhere;
 }
 :root[data-theme="light"] {
-  color-scheme: light;
-  --canvas: #f5f6f7;
-  --steel: #a6b1bd;
-  --pearl: #e8ebef;
-  --ink: #0c1b2e;
   --page-text: #203044;
-  --silver: #304053;
-  --ice: #214f7d;
   --line: #182e4838;
   --divider: #182e4833;
   --emphasis: var(--night);
   --highlight: #1e355414;
-  --on-frost: var(--snow);
   --dot: #304053a6;
   --active-dot: var(--night);
   --viewer: radial-gradient(ellipse 58% 55% at 50% 36%, #85909e, transparent 92%),
@@ -109,20 +80,12 @@
   --pane-shadow: inset 0 1px 2px #fff, inset 0 -1px 3px #fffb,
     0 1px 2px #17283a1f, 0 14px 38px -9px #1e304033;
   --frost: var(--navy);
-  --primary-face: linear-gradient(150deg, #304f71, #172e49 65%, #365471);
-  --primary-shadow: 0 3px 9px #1e304033, inset 0 1px 1px #fff5;
   --primary-glass: url("../images/glass-crystal-blue.webp");
   --secondary-glass: url("../images/glass-crystal-ice.webp");
-  --control: linear-gradient(160deg, #ffffffc9, #f5f6f73d 50%, #adb1b857 86%, #f3f5f799), #b4b8be45;
-  --control-line: #60788f66;
-  --control-shadow: 0 2px 4px #172a3c0a, 0 6px 14px -6px #26385030,
-    inset 0 1px 1px #fff, inset 0 -1px 2px #fffc;
-  --sapphire: #073977;
   --accent-ink: #082854;
   --accent-line: #082854ad;
   --accent-glass: var(--control);
   --accent-shadow: inset 0 0 0 1px var(--accent-line), var(--control-shadow);
-  --title-light: linear-gradient(166deg, #132d4d 4%, #476d95 37%, #1a416b 70%, #192e47);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html:not([data-lang="sv"]) .lang-sv, html:not([data-lang="no"]) .lang-no,
@@ -712,6 +675,11 @@ h1 em, h2 em { font-weight: 400; font-style: normal; color: var(--ice); }
   object-fit: cover;
 }
 .choices .shortcuts a { padding-block: .73em; }
+@container (min-width: 616px) {
+  .shortcuts.products a { padding-block: .53em; }
+}
+.ice-vault img, .shortcuts a[data-go="game"] img { object-position: 50% 84%; }
+html:not([data-theme="light"]) .photo.light, html[data-theme="light"] .photo.dark { display: none; }
 .slide:has(.visual) { grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr); gap: 4.35cqw; }
 .visual { min-width: 0; position: relative; }
 .visual img {

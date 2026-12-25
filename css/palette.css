@@ -1,0 +1,43 @@
+/* Shared by the site, the game controls and the WebGL materials. */
+:root {
+  --deep: #020914;
+  --night: #031225;
+  --navy: #061d35;
+  --blue-glass: #073977;
+  --glacier: #8ec8f3;
+  --mist: #c9ddee;
+  --pearl: #e2eef9;
+  --snow: #f4f8fc;
+  --steel: #a6b1bd;
+
+  color-scheme: dark;
+  --canvas: var(--deep);
+  --ink: var(--snow);
+  --ice: var(--glacier);
+  --silver: var(--mist);
+  --on-frost: var(--night);
+  --primary-face: linear-gradient(151deg, #e1f3ffda 4%, #c3def5d6 65%, #c0ddf8b5);
+  --primary-shadow: 0 3px 9px #00132844, inset 0 1px 2px #e7f5ffcc, inset 0 -1px 1px #c6e0ff4f;
+  --control: linear-gradient(153deg, #c5e3ff30, #a0d1f90a 60%, #85b9ee29), #37557528;
+  --control-line: #b6dafe59;
+  --control-shadow: 0 1px 5px #030a1833, inset 0 1px 1px #d5eaff3b, inset 0 -1px 2px #e2f7ff11;
+  --title-light: linear-gradient(172deg, #e8f4ff 4%, #a2c9ed 32%, #81b4e2 66%, #c6e6ff 89%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #f5f6f7;
+  --pearl: #e8ebef;
+  --ink: #0c1b2e;
+  --silver: #304053;
+  --ice: #214f7d;
+  --sapphire: var(--blue-glass);
+  --on-frost: var(--snow);
+  --primary-face: linear-gradient(150deg, #304f71, #172e49 65%, #365471);
+  --primary-shadow: 0 3px 9px #1e304033, inset 0 1px 1px #fff5;
+  --control: linear-gradient(160deg, #ffffffc9, #f5f6f73d 50%, #adb1b857 86%, #f3f5f799), #b4b8be45;
+  --control-line: #60788f66;
+  --control-shadow: 0 2px 4px #172a3c0a, 0 6px 14px -6px #26385030,
+    inset 0 1px 1px #fff, inset 0 -1px 2px #fffc;
+  --title-light: linear-gradient(166deg, #132d4d 4%, #476d95 37%, #1a416b 70%, #192e47);
+}

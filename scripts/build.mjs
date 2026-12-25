@@ -141,6 +141,8 @@ function action({ layout, action, destination }) {
           </div>`;
   if (destination === 'meeting') return meeting(action);
   const label = '<span>' + text(action) + '</span>';
+  if (/^games\/[a-z0-9_-]+\/$/i.test(destination))
+    return `<a class="text-link game-link" href="${escape(destination)}">${label}${arrow}</a>`;
   if (/^(https:|mailto:)/.test(destination)) {
     const outside = destination.startsWith('https:');
     return `<a class="text-link" href="${escape(destination)}"${outside ? ' target="_blank" rel="noopener"' : ''}>${label}${outside ? external : arrow}</a>`;
@@ -156,13 +158,22 @@ const choices = {
   ai: 'KI-rådgivning|AI-rådgivning|AI advisory',
   web: 'Nettsteder og digitale verktøy|Webb och digitala verktyg|Websites and digital tools'
 };
-const photos = ['one-sliders', 'listening-room', 'family-week', 'prototype-session'];
+const photos = ['one-sliders', 'ice-vault', 'listening-room', 'family-week', 'prototype-session'];
 
 function photo(key, thumb = false) {
+  if (key === 'ice-vault') {
+    return photoTag(key, thumb, 'photo dark') + photoTag('ice-vault-light', thumb, 'photo light');
+  }
+  return photoTag(key, thumb);
+}
+
+function photoTag(key, thumb, classes = 'photo') {
   const [small, large] = key === 'one-sliders' ? [640, 1200] : [480, 800];
   const src = size => 'images/' + key + '-' + size + '.webp';
   const sources = thumb ? '' : ` srcset="${src(small)} ${small}w, ${src(large)} ${large}w" sizes="(max-width:529px) 80vw, min(28vw,430px)"`;
-  return `<img class="photo" src="${src(small)}"${sources} loading="lazy" decoding="async" alt="">`;
+  // Keep both small game captures ready for a theme change on Products.
+  const loading = key.startsWith('ice-vault') ? 'eager' : 'lazy';
+  return `<img class="${classes}" src="${src(small)}"${sources} loading="${loading}" decoding="async" alt="">`;
 }
 
 function visual({ layout, action, aside }) {
@@ -261,10 +272,11 @@ function page(route) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${head(route)}
   <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-${section === 'home' ? 400 : 300}-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=41">
+  <link rel="stylesheet" href="css/palette.css">
+  <link rel="stylesheet" href="css/style.css?v=44">
   <link rel="stylesheet" href="css/cookie-consent.css?v=12">
   <script id="routes" type="application/json">${JSON.stringify(targets)}</script>
-  <script src="js/main.js?v=20"></script>
+  <script src="js/main.js?v=23"></script>
   ${section === 'home' ? '<script type="module" src="js/greetings.js?v=1"></script>' : ''}
 </head>
 <body>

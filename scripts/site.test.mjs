@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
@@ -31,6 +32,42 @@ test('Only the home page loads seasonal greetings, initially hidden', () => {
     const html = read(file(route));
     assert.equal(html.includes('class="greeting" hidden'), route === 'home');
     assert.equal(html.includes('src="js/greetings.js'), route === 'home');
+  }
+});
+
+test('Old game bookmarks keep their language, theme and fragment on GitHub Pages', () => {
+  const script = read('game/index.html').match(/<script>([\s\S]*?)<\/script>/)[1];
+  const url = new URL('https://example.org/project/game/?lang=sv&theme=light#intro');
+  let destination;
+  runInNewContext(script, {
+    location: { search: url.search, hash: url.hash, replace: path => { destination = new URL(path, url); } },
+  });
+  assert.equal(destination.href, 'https://example.org/project/games/3d-fractal/?lang=sv&theme=light#intro');
+});
+
+test('The game applies the site theme before loading Three.js', () => {
+  const script = read('games/3d-fractal/index.html').match(/<script>([\s\S]*?)<\/script>/)[1];
+  for (const [search, saved, system, expected] of [
+    ['?lang=sv&theme=light', 'dark', 'dark', 'light'],
+    ['?theme=dark', 'light', 'light', 'dark'],
+    ['?theme=invalid', 'light', 'dark', 'light'],
+    ['', 'dark', 'light', 'dark'],
+    ['', null, 'light', 'light'],
+    ['', 'invalid', 'dark', 'dark'],
+    ['?theme=invalid', undefined, 'dark', 'dark'],
+  ]) {
+    const dataset = {};
+    runInNewContext(script, {
+      document: { documentElement: { dataset } },
+      location: { search },
+      URLSearchParams,
+      localStorage: { getItem(key) {
+        if (saved === undefined) throw Error('Storage disabled');
+        return key === '3df-theme' ? saved : null;
+      } },
+      matchMedia: query => ({ matches: query === '(prefers-color-scheme: ' + system + ')' }),
+    });
+    assert.equal(dataset.theme, expected);
   }
 });
 

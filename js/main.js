@@ -43,12 +43,16 @@
   }
 
   function chooseTheme(value) {
-    preference = value;
     try {
       if (value) localStorage.setItem(themeKey, value);
       else localStorage.removeItem(themeKey);
-    } catch {}
+    } catch {
+      // With storage blocked, carry a manual choice in the preview URL.
+      if (value) return false;
+    }
+    preference = value;
     applyTheme();
+    return true;
   }
 
   function readLanguage() {
@@ -91,11 +95,16 @@
     return Object.hasOwn(routes, current) ? current : null;
   }
 
-  function address(id) {
-    const route = routes[id];
-    const url = new URL((route === 'home' ? 'index' : route) + '.html', location.href);
+  function localizedUrl(path) {
+    const url = new URL(path, location.href);
     url.searchParams.set('lang', root.dataset.lang);
     if (previewTheme) url.searchParams.set('theme', previewTheme);
+    return url;
+  }
+
+  function address(id) {
+    const route = routes[id];
+    const url = localizedUrl((route === 'home' ? 'index' : route) + '.html');
     if (route !== id && id !== 'web') url.hash = id;
     return url;
   }
@@ -136,6 +145,7 @@
       const from = routeId(new URLSearchParams(location.search).get('from') || '');
       const back = $('[data-return]');
       if (back) back.href = address(from && from !== 'privacy' ? from : 'contact');
+      for (const game of all('.game-link')) game.href = localizedUrl(game.pathname);
       for (const anchor of all('a[data-go]')) {
         const id = anchor.dataset.go;
         const url = address(id);
@@ -273,7 +283,7 @@
     const toggle = $('.theme-toggle');
     toggle.addEventListener('click', () => {
       const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-      if (!previewTheme) return chooseTheme(next);
+      if (!previewTheme && chooseTheme(next)) return;
       // Each preview tab follows its own URL, independent of saved preferences.
       const url = new URL(location.href);
       url.searchParams.set('theme', next);

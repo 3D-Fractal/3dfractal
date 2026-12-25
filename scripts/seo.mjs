@@ -22,9 +22,9 @@ const pages = {
       'Products and concepts – 3D Fractal'
     ),
     description: copy(
-      'Utforsk guidene fra OneSliders og høyttalerkonseptet Custom HiFi. Se også ideen bak Familiens hverdag, en felles plan for avtaler, innkjøp og budsjett.',
-      'Upptäck guiderna från OneSliders och högtalarkonceptet Custom HiFi. Läs om idén bakom Familjens vardag, en gemensam plan för tider, inköp och budget.',
-      'Explore OneSliders guides, the Custom HiFi speaker concept and our idea for a family planner that brings schedules, shopping and budgets together.'
+      'Utforsk guidene fra OneSliders, spill 3D FRACTAL i nettleseren og les om høyttalerkonseptet Custom HiFi og ideen bak Familiens hverdag.',
+      'Upptäck guiderna från OneSliders, spela 3D FRACTAL i webbläsaren och läs om högtalarkonceptet Custom HiFi och idén bakom Familjens vardag.',
+      'Explore OneSliders guides, play 3D FRACTAL in your browser and learn about the Custom HiFi speaker concept and our idea for a family planner.'
     )
   },
   services: {

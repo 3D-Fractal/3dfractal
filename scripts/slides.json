@@ -31,9 +31,9 @@
         "en": "Tomorrow’s ~products."
       },
       "body": {
-        "no": "Hva kan gjøre reisen enklere, musikken mer levende eller hverdagen mer oversiktlig? Se hva vi utvikler.",
-        "sv": "Vad kan förenkla en resa, göra musiken mer levande eller få vardagen att gå ihop? Utforska det vi utvecklar.",
-        "en": "What could make a trip easier, bring music to life or help a family plan the week? Explore what we’re building."
+        "no": "Prøv reiseguidene våre og nettleserspillet 3D FRACTAL. Se også hva vi utvikler for musikk og familieliv.",
+        "sv": "Prova våra reseguider och webbläsarspelet 3D FRACTAL. Se också vad vi utvecklar för musik och familjeliv.",
+        "en": "Try our travel guides and play 3D FRACTAL in your browser. Explore our ideas for music and family life."
       }
     },
     {
@@ -56,6 +56,27 @@
         "en": "Visit OneSliders"
       },
       "destination": "https://one-sliders.com"
+    },
+    {
+      "id": "game",
+      "layout": "ice-vault",
+      "label": {
+        "no": "Nettleserspill",
+        "sv": "Webbläsarspel",
+        "en": "Browser game"
+      },
+      "title": "3D FRACTAL",
+      "body": {
+        "no": "Styr en glasskule gjennom fem fraktalverdener. Samle energi, hopp over avgrunner og finn den gylne portalen.",
+        "sv": "Styr en glaskula genom fem fraktalvärldar. Samla energi, hoppa över avgrunder och hitta den gyllene portalen.",
+        "en": "Guide a glass marble through five fractal worlds. Collect energy, leap across gaps and find the golden portal."
+      },
+      "action": {
+        "no": "Spill nå",
+        "sv": "Spela nu",
+        "en": "Play now"
+      },
+      "destination": "games/3d-fractal/"
     },
     {
       "id": "audio",
